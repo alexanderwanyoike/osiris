@@ -160,11 +160,9 @@ Two rules worth repeating here because they are silent when broken:
 
 ### Issue tracker
 
-GitHub Issues on alexanderwanyoike/osiris, one milestone per Unit. See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-The five triage states use their own names, beside `bug`, `enhancement` and `area:` labels. See `docs/agents/triage-labels.md`.
+GitHub Issues on alexanderwanyoike/osiris hold bug reports and ideas from
+people using Osiris; planned work is not filed there. See
+`docs/agents/issue-tracker.md`.
 
 ### Domain docs
 
