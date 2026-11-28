@@ -42,7 +42,7 @@ time.
 colour, and what it shows sits flush against it: no boxes inside boxes, no
 second background behind a file tree or a code view.
 
-**Groups of tabs, tiled (#194).** Revised on 2026-11-01 after the bolt's VM
+**Groups of tabs, tiled (#194).** Revised on 2026-11-01 after the VM
 test: one tab strip over everything read as primitive, and closing every tab
 left an empty Canvas with no way back to the files. Each kind of thing now has
 a group of tabs of its own (a Program's files in the code group, a question's
