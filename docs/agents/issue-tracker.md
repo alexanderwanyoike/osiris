@@ -17,6 +17,8 @@ planned is published here, and there are no triage states.
   and one `area:` label (`gh label list` shows them).
 - **Fix it**: the pull request says `Fixes #<number>`, so GitHub closes the
   issue when it is merged into `dev`, the default branch.
+- **Take an idea**: when an idea will be built, put it on the planning board,
+  then close the issue with a comment saying it is planned.
 - **Decline it**: comment with the reason in product terms, add `wontfix` and
   close it.
 

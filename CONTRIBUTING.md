@@ -112,3 +112,6 @@ gets `confirmed` and an `area:` label for the part of Osiris it touches. The
 pull request that fixes it closes the issue, and the fix reaches you in the
 next release. If something will not be done, the maintainer says why and
 closes it with `wontfix`.
+
+An idea that will be built is taken into the maintainer's plans, and its issue
+is closed with a comment saying so.
