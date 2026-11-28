@@ -2,8 +2,11 @@
 
 GitHub Issues on `alexanderwanyoike/osiris` hold what people using Osiris
 report: bugs and ideas, filed through the forms in `.github/ISSUE_TEMPLATE/`.
-Planned work is not filed here. Features, PRDs, HLDDs and cards live in the
-maintainer's planning board, and GitHub holds the code and pull requests.
+Planned work is not filed here. It lives on the maintainer's planning board,
+and GitHub holds the code and pull requests.
+
+The to-prd, to-issues and triage skills do not apply to this repo: nothing
+planned is published here, and there are no triage states.
 
 ## Handling a report
 
