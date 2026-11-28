@@ -104,16 +104,11 @@ and pick a form: **Something is broken** or **An idea**. Write it in your own
 words; you do not need to know how Osiris works inside. Questions go to
 [Discussions](https://github.com/alexanderwanyoike/osiris/discussions) instead.
 
-For a problem on an installed system, it also helps to include the Osiris
-version (`pacman -Q osiris`) and the output of `journalctl --user -b` around
-the time it happened.
-
 ### What happens next
 
-A maintainer reads every new issue (`needs-triage`) and moves it on: asks you
-for more (`needs-info`), marks it ready to build (`ready-for-agent` or
-`ready-for-human`), or explains why it will not be done (`wontfix`). An `area:`
-label says which part of Osiris it touches. Work that is planned sits in a
-[milestone](https://github.com/alexanderwanyoike/osiris/milestones), one per
-piece of the [roadmap](docs/ROADMAP.md). Issues marked `good first issue` are a
-good place to start contributing.
+A maintainer reads every new issue. If something is missing, they ask you for
+it and add `needs-info`. Once a problem is reproduced and a fix is planned, it
+gets `confirmed` and an `area:` label for the part of Osiris it touches. The
+pull request that fixes it closes the issue, and the fix reaches you in the
+next release. If something will not be done, the maintainer says why and
+closes it with `wontfix`.
