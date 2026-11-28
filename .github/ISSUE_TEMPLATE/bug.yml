@@ -64,6 +64,6 @@ body:
       label: Logs
       description: |
         On an installed system, run `journalctl --user -b` and paste the lines from around the time it happened.
-        If installing failed, paste `/var/log/archinstall/install.log` from the live USB stick.
+        If installing failed, open Show details in the installer before you restart, and paste or photograph the last lines. The live USB stick forgets them when it restarts.
         Check for passwords or API keys before you paste, and remove them.
       render: text
