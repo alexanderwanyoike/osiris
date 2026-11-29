@@ -31,9 +31,17 @@ class JsonLines:
         self._files.append(self._path, json.dumps(entry, ensure_ascii=False) + "\n")
 
     def entries(self) -> list[dict[str, Any]]:
+        """Every line that reads as JSON. A machine that loses power mid-write
+        can leave zero bytes in place of a line; the rest still read."""
         if not self._files.exists(self._path):
             return []
-        return [json.loads(line) for line in self._files.read(self._path).splitlines()]
+        entries = []
+        for line in self._files.read(self._path).splitlines():
+            try:
+                entries.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+        return entries
 
     def keep(self, entries: Iterable[dict[str, Any]]) -> None:
         """Write the file again with only ``entries``. A file never written is
