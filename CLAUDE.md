@@ -25,7 +25,7 @@ that rather than a base system you then configure by hand.
 The full design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Read it before making non-trivial decisions.
 
 The project's language - Theme, Skin, Harness, Engine, Program and the rest - is
-defined in [CONTEXT.md](CONTEXT.md). Use those terms as defined there.
+defined in [docs/CONTEXT.md](docs/CONTEXT.md). Use those terms as defined there.
 
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) has the iteration loop, the bash
 accounting, and a list of traps that have each cost a day. Read it before
@@ -165,4 +165,4 @@ people using Osiris; planned work is not filed there. See
 
 ### Domain docs
 
-Single-context: `CONTEXT.md` and `docs/adr/` at the root. See `docs/agents/domain.md`.
+Single-context: `docs/CONTEXT.md` and `docs/adr/`. See `docs/agents/domain.md`.

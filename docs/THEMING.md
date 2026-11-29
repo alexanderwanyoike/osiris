@@ -3,7 +3,7 @@
 How themes, icons, fonts and wallpapers are defined, shipped and switched.
 
 This describes the system as built, with the terms in
-[CONTEXT.md](../CONTEXT.md).
+[CONTEXT.md](CONTEXT.md).
 
 ## Principle
 

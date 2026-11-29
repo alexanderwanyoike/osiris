@@ -182,7 +182,7 @@ mypy and import-linter in CI, and the GTK apps are tested headless under Xvfb.
 | [HARNESS.md](docs/HARNESS.md) | The agent (the Harness, in the code): its tools, what it may do, and why |
 | [INSTALLER.md](docs/INSTALLER.md) | Building the ISO, the install flow, the guardrails |
 | [DEVELOPMENT.md](docs/DEVELOPMENT.md) | Working on Osiris: the VM, the loop, the traps |
-| [CONTEXT.md](CONTEXT.md) | The project's language: Theme, Skin, Harness, Program and the rest |
+| [docs/CONTEXT.md](docs/CONTEXT.md) | The project's language: Theme, Skin, Harness, Program and the rest |
 | [docs/adr/](docs/adr) | The architecture decisions, one per file |
 
 ## Contributing
