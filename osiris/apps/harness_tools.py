@@ -34,13 +34,12 @@ def server(
     store: ThemeStore | None = None,
     pictures: Pictures | None = None,
 ) -> SessionTools:
-    """The picture tools are offered only where pictures can be made."""
-    painting = store is not None and pictures is not None
+    painting = (store, pictures) if store is not None and pictures is not None else None
     told = f"{TOLD}\n\n{REACH[auto_mode]}" if painting else REACH[auto_mode]
     tools = SessionTools(HARNESS_TOOLS, log, told)
     logged = tools.logged
-    if store is not None and pictures is not None:
-        add_picture_tools(tools, store, pictures, logged)
+    if painting:
+        add_picture_tools(tools, *painting, logged)
 
     # A look, because it changes nothing until the person keeps the skill.
     @tools.tool(annotations=LOOK)
