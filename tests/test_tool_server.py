@@ -4,6 +4,7 @@ can call."""
 from __future__ import annotations
 
 import asyncio
+import inspect
 import json
 from pathlib import Path
 from typing import Any
@@ -459,6 +460,15 @@ def test_the_model_is_told_how_a_wallpaper_shader_is_written() -> None:
     described = tools(FakeThemeStore())["make_wallpaper"].description
     for needed in ("vec3 wallpaper(vec2 uv)", "u_time", "GLSL 1.20", "compose("):
         assert needed in described
+
+
+def test_the_osiris_tools_paint_nothing_and_say_nothing_of_its_cost() -> None:
+    """Painting needs the person's image model, so the Harness's own tools
+    offer it; the Osiris tools only name paint_theme_wallpaper in a whole look."""
+    told = " ".join(INSTRUCTIONS.split())
+    assert "costs the person money" not in told
+    assert "find_image_models" not in told
+    assert "pictures" not in inspect.signature(server).parameters
 
 
 def test_the_osiris_tools_say_nothing_of_what_asks_or_of_auto_mode() -> None:
