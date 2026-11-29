@@ -88,7 +88,7 @@ Steps: region, target disk, account, confirm, progress, restart.
 is declarative and has no bash hooks. Both true, and irrelevant: **mkosi has no
 ISO output format.** `Format=` accepts directory, tar, cpio, disk, uki, esp,
 oci, sysext, confext, portable, addon and none. It builds bootable disk images,
-which are not bootable removable media. P1.1 as written was not implementable.
+which are not bootable removable media.
 
 archiso is the tool for this. The "no bash we author" rule survives intact:
 

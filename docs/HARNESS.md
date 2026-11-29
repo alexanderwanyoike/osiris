@@ -7,8 +7,6 @@ and the agent loop are rented from an **Engine**, opencode first.
 
 ## What exists today
 
-The first slice of ROADMAP P3.5:
-
 - **Super+A**, or the button at the far right of the top panel, slides the
   Harness in as a drawer on the right edge: the conversation above, the line to
   ask in at the bottom. It floats over windows, stays put while you work
@@ -355,7 +353,7 @@ The drawer follows the split CONTEXT.md draws: the **Theme** is colour, the
   for what acts). `tests/test_skins.py` fails any
   Skin that names a colour of its own or leaves part of the drawer unstyled.
 - The Skin is chosen by name in `~/.config/osiris/harness/skin`; anything else
-  means Studio. Choosing Skins in Appearance comes with Skin sets (P3.4).
+  means Studio.
 - The drawer watches the theme engine's current-theme file and the Skin file,
   so switching either retints or reshapes it while it is open.
 

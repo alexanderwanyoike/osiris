@@ -1,4 +1,4 @@
-"""The Program manifest, and the menu entry made from it (docs/PROGRAMS.md).
+"""The Program manifest, and the menu entry made from it.
 
 The manifest is the one file in a Program's source that is Osiris's own; the
 menu entry is derived from it on install. A model writes manifests, so a bad
