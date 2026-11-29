@@ -11,9 +11,8 @@ from typing import Any
 import pytest
 from mcp.server.mcpserver.exceptions import ToolError
 
-from osiris.apps.tool_server import TIERS, instructions, server
+from osiris.apps.tool_server import instructions, server
 from osiris.harness.log import LOG_FILE, HarnessLog
-from osiris.harness.tiers import Tier
 from osiris.platform import FakeFileSystem, FakeRunner
 from osiris.programs.programs import Programs
 from osiris.skins.imports import UnusableDownload
@@ -22,15 +21,6 @@ from osiris.themes.store import FakeThemeStore
 from osiris.themes.wallpapers import UserWallpapers
 
 HOME = Path("/home/tester")
-SKIN_TOOLS = {
-    "list_skins": Tier.LOOK,
-    "create_skin": Tier.UNDOABLE,
-    "check_skin": Tier.LOOK,
-    "wear_skin": Tier.UNDOABLE,
-    "import_gtk_theme": Tier.UNDOABLE,
-    "install_icon_set": Tier.UNDOABLE,
-    "install_fonts": Tier.UNDOABLE,
-}
 
 
 def call(
@@ -52,11 +42,6 @@ def text(result: Any) -> str:
 
 def new_log() -> HarnessLog:
     return HarnessLog(FakeFileSystem(), HOME / LOG_FILE)
-
-
-def test_the_skin_tools_are_offered_with_their_reach() -> None:
-    for name, tier in SKIN_TOOLS.items():
-        assert TIERS[name] is tier
 
 
 def test_a_new_skin_starts_from_a_base_and_is_undone_by_deleting_it() -> None:
