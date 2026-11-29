@@ -482,3 +482,12 @@ def test_from_a_checkout_the_tools_start_from_its_own_copy() -> None:
         "python3",
         "/repo/apps/tools/main.py",
     ]
+
+
+def test_osiris_installs_the_command_the_tools_are_started_by() -> None:
+    """provision/themes.py writes the command; it runs as root on a machine, so
+    only its name is checked here."""
+    from osiris.apps.tools_command import COMMAND
+
+    setup = (Path(__file__).parent.parent / "provision" / "themes.py").read_text()
+    assert f'TOOLS_COMMAND = "{COMMAND}"' in setup
