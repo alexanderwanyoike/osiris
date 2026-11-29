@@ -22,11 +22,14 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import homes  # noqa: E402
 import services  # noqa: E402
 from run import run  # noqa: E402
-from harness import DRAWER_EXTENSION, PANEL_BUTTON  # noqa: E402
 from themes import DRIFT_EXTENSION, TRANSITION  # noqa: E402
 
 from osiris.provision.seeding import pins_dock  # noqa: E402
 
+# The Harness's drawer extension and panel button, enabled here by the names its
+# own setup installs them under (provision/harness.py).
+DRAWER_EXTENSION = "harness-drawer@osiris"
+PANEL_BUTTON = "harness@osiris"
 WALLPAPER = "/usr/share/backgrounds/osiris/osiris-obsidian.png"
 
 # Applet order is "panelN:side:position:uuid:instance-id". Deliberately no

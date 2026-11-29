@@ -26,3 +26,13 @@ def test_no_other_setup_script_imports_the_harness_setup() -> None:
         if path.name != "harness.py" and "harness" in imported(path)
     ]
     assert users == []
+
+
+def test_cinnamon_enables_the_harness_by_the_names_its_setup_installs() -> None:
+    harness = (PROVISION / "harness.py").read_text()
+    cinnamon = (PROVISION / "cinnamon.py").read_text()
+    for name in (
+        'DRAWER_EXTENSION = "harness-drawer@osiris"',
+        'PANEL_BUTTON = "harness@osiris"',
+    ):
+        assert name in harness and name in cinnamon
