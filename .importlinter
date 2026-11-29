@@ -100,7 +100,7 @@ ignore_imports =
     osiris.harness.media.fal -> urllib
 
 [importlinter:contract:mcp-is-confined]
-name = Only the tool server speaks MCP
+name = Only the tool servers speak MCP
 type = forbidden
 source_modules =
     osiris.model
@@ -117,6 +117,7 @@ forbidden_modules =
     mcp
 ignore_imports =
     osiris.apps.tool_server -> mcp
+    osiris.apps.session_tools -> mcp
 
 [importlinter:contract:osiris-tools-use-no-harness]
 name = The Osiris tools use none of the Harness's code

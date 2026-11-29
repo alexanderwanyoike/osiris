@@ -9,16 +9,16 @@ from __future__ import annotations
 
 import functools
 from collections.abc import Callable
-from contextvars import ContextVar
 from dataclasses import asdict
 from pathlib import Path
-from typing import Annotated, Any
+from typing import Annotated
 
-from mcp.server.mcpserver import Context, MCPServer
+from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
-from mcp.types import CallToolResult, InputRequiredResult, ToolAnnotations
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
+from osiris.apps.session_tools import Logged, SessionTools
 from osiris.harness.connectors import OWN_TOOLS
 from osiris.harness.log import HarnessLog
 from osiris.harness.media.error import MediaError
@@ -170,57 +170,7 @@ def explained[**P, R](tool: Callable[P, R]) -> Callable[P, R]:
     return call
 
 
-#: Where the Engine names, on each tool call, the session it makes it for.
-SESSION_META = "ai.opencode/sessionID"
-
-_asking: ContextVar[str | None] = ContextVar("asking", default=None)
-
-
-def _session_of(context: Context | None) -> str | None:
-    try:
-        meta = context.request_context.meta if context is not None else None
-    except ValueError:  # called outside a request, as the tests do
-        return None
-    session = meta.get(SESSION_META) if meta else None
-    return session if isinstance(session, str) else None
-
-
-class _Tools(MCPServer):
-    """Keeps, for the length of each call, the session that made it: one
-    server serves every Conversation in a Project."""
-
-    #: Where each call is logged as it runs; set once the log is known.
-    ran: _Logged | None = None
-
-    async def call_tool(
-        self,
-        name: str,
-        arguments: dict[str, Any],
-        context: Context | None = None,
-    ) -> CallToolResult | InputRequiredResult:
-        token = _asking.set(_session_of(context))
-        try:
-            # Said here, by the server that runs it, so the Harness shows every
-            # call however the model's code reached it.
-            if self.ran is not None:
-                self.ran.write("ran", tool=f"{NAME}_{name}")
-            return await super().call_tool(name, arguments, context)
-        finally:
-            _asking.reset(token)
-
-
-class _Logged:
-    """The log, each entry naming the session whose call wrote it."""
-
-    def __init__(self, log: HarnessLog) -> None:
-        self._log = log
-
-    def write(self, kind: str, **fields: object) -> None:
-        session = _asking.get()
-        self._log.write(kind, **({"session": session} if session else {}), **fields)
-
-
-def _made_theme(logged: _Logged, store: ThemeStore, name: str) -> None:
+def _made_theme(logged: Logged, store: ThemeStore, name: str) -> None:
     """A Theme made, logged as a change undone by deleting it."""
     logged.write(
         "changed",
@@ -230,7 +180,7 @@ def _made_theme(logged: _Logged, store: ThemeStore, name: str) -> None:
 
 
 def _wallpaper_tool(
-    tools: MCPServer, store: ThemeStore, wallpapers: UserWallpapers, logged: _Logged
+    tools: MCPServer, store: ThemeStore, wallpapers: UserWallpapers, logged: Logged
 ) -> None:
     @tools.tool(annotations=UNDOABLE)
     @explained
@@ -277,7 +227,7 @@ def _wallpaper_tool(
         return f"Made the {label} wallpaper and applied it as {theme_label}."
 
 
-def _pair_tools(tools: MCPServer, store: ThemeStore, logged: _Logged) -> None:
+def _pair_tools(tools: MCPServer, store: ThemeStore, logged: Logged) -> None:
     @tools.tool(annotations=UNDOABLE)
     @explained
     def make_theme_pair(label: str, seed: Seed, harmony: Harmony, mood: Mood) -> str:
@@ -323,13 +273,15 @@ def server(
 ) -> MCPServer:
     """The tools, acting on ``store``; every change they make is written to
     ``log`` with the step that undoes it."""
-    logged = _Logged(log)
-    tools = _Tools(
+    logged = Logged(log)
+    tools = SessionTools(
         NAME,
         instructions=instructions(auto_mode=auto_mode),
         log_level="WARNING",
     )
-    tools.ran = logged
+    # Said here, by the server that runs it, so the Harness shows every call
+    # however the model's code reached it.
+    tools.on_call = lambda name: logged.write("ran", tool=f"{NAME}_{name}")
 
     @tools.tool(annotations=LOOK)
     @explained
@@ -476,7 +428,7 @@ def server(
 
 
 def _propose_tool(
-    tools: MCPServer, logged: _Logged, taken: Callable[[str], bool]
+    tools: MCPServer, logged: Logged, taken: Callable[[str], bool]
 ) -> None:
     # A look, because it changes nothing until the person keeps the skill.
     @tools.tool(annotations=LOOK)
@@ -509,7 +461,7 @@ def _propose_tool(
 
 
 def _picture_tool(
-    tools: MCPServer, store: ThemeStore, pictures: Pictures | None, logged: _Logged
+    tools: MCPServer, store: ThemeStore, pictures: Pictures | None, logged: Logged
 ) -> None:
     if pictures is None:
         return
@@ -601,7 +553,7 @@ def _picture_tool(
         return f"Made {label} with {used} from a new picture at {kept} and applied it."
 
 
-def _skin_tools(tools: MCPServer, skins: SkinStore, logged: _Logged) -> None:
+def _skin_tools(tools: MCPServer, skins: SkinStore, logged: Logged) -> None:
     @tools.tool(annotations=LOOK)
     @explained
     def list_skins() -> list[dict[str, object]]:
