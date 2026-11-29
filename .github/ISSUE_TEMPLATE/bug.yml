@@ -1,12 +1,17 @@
 name: Something is broken
 description: Osiris, or something in it, does not work the way it should.
-labels: ["bug", "needs-triage"]
+labels: ["bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Write it in your own words; you do not need to know how Osiris works inside.
+        Please check the [open issues](https://github.com/alexanderwanyoike/osiris/issues) first, in case someone has already reported it.
   - type: textarea
     id: what-happened
     attributes:
       label: What happened?
-      description: Say it in your own words. A screenshot helps.
+      description: Say it in your own words. Drag a screenshot or a short video in here if you can.
     validations:
       required: true
   - type: textarea
@@ -18,13 +23,47 @@ body:
     attributes:
       label: How can we see it happen?
       description: The steps that lead to it, if you know them.
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where was it?
+      options:
+        - Installing Osiris, or the live USB stick
+        - Starting up or logging in
+        - The desktop, panel or dock
+        - Themes, Skins or the Appearance app
+        - Asking Osiris, or a Program it built
+        - Updates
+        - Something else
+    validations:
+      required: true
   - type: input
     id: version
     attributes:
       label: Which Osiris?
-      description: The name of the ISO you installed from, such as osiris-0.5.0-x86_64.iso, if you know it.
+      description: Run `pacman -Q osiris` in a terminal and paste what it prints. If you could not install, the name of the ISO you used, such as osiris-0.5.0-x86_64.iso.
+  - type: dropdown
+    id: machine
+    attributes:
+      label: Is it on a real computer or a virtual machine?
+      options:
+        - A real computer
+        - A virtual machine
   - type: textarea
     id: hardware
     attributes:
       label: Your computer
       description: The make and model, and the graphics card, drawing tablet or audio interface involved, if any.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        On an installed system, run `journalctl --user -b` and paste the lines from around the time it happened.
+        If installing failed, open Show details in the installer before you restart, and paste or photograph the last lines. The live USB stick forgets them when it restarts.
+        Check for passwords or API keys before you paste, and remove them.
+      render: text
