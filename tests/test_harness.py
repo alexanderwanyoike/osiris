@@ -783,6 +783,20 @@ def test_the_tools_are_attached_where_the_session_runs_once_each() -> None:
     assert engine.attached == [("osiris", HOME), ("osiris", POMODORO)]
 
 
+def test_every_tool_server_is_attached_where_the_session_runs() -> None:
+    """The Osiris tools and the Harness's own tools run side by side."""
+    engine, files = FakeEngine(), FakeFileSystem()
+    subject = Harness(
+        engine,
+        HarnessLog(files, HOME / LOG_FILE, clock=lambda: NOON),
+        GPT,
+        directory=HOME,
+        tools=(("osiris", ["serve"]), ("osiris_harness", ["serve-own"])),
+    )
+    subject.ask("hello")
+    assert engine.attached == [("osiris", HOME), ("osiris_harness", HOME)]
+
+
 def test_a_question_after_the_engine_forgot_the_tools_attaches_them_again() -> None:
     """The Engine unloads a folder left idle and forgets what was attached
     there; a running server is left alone, so no tool call is cut off."""
