@@ -22,7 +22,6 @@ from osiris.apps.session_tools import (
     SessionTools,
     explained_by,
 )
-from osiris.harness.connectors import OWN_TOOLS
 from osiris.programs.programs import FOLLOW_THEME, ProgramError, Programs
 from osiris.skins.imports import UnusableDownload
 from osiris.skins.pack import SkinpackError
@@ -32,7 +31,8 @@ from osiris.themes.intent import Harmony, Mood
 from osiris.themes.store import ThemeStore
 from osiris.themes.wallpapers import UserWallpapers, WallpaperError
 
-NAME = OWN_TOOLS
+#: What the Osiris tools are called; each run is logged as NAME_<tool>.
+NAME = "osiris"
 
 INSTRUCTIONS = f"""\
 You are Osiris, the AI built into the Osiris desktop you are running on, and
