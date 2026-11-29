@@ -1,7 +1,7 @@
 """Runs the Harness's own tools on stdio.
 
 The Engine spawns this when the Harness registers it; what the tools do is in
-osiris/apps/harness_tools.py and osiris/apps/picture_tools.py, where it is
+thoth/apps/harness_tools.py and thoth/apps/picture_tools.py, where it is
 tested.
 """
 import os
@@ -15,6 +15,10 @@ for candidate in ("/usr/share/osiris/lib", REPO):
     if os.path.isdir(os.path.join(candidate, "osiris")):
         sys.path.insert(0, candidate)
         break
+for candidate in ("/usr/share/thoth/lib", REPO):
+    if os.path.isdir(os.path.join(candidate, "thoth")):
+        sys.path.insert(0, candidate)
+        break
 from osiris.apps.tools_command import folder  # noqa: E402
 from osiris.platform import RealFileSystem  # noqa: E402
 
@@ -23,15 +27,15 @@ sys.path.insert(0, str(folder(RealFileSystem(), Path(REPO))))
 
 from theme_store import EngineStore  # noqa: E402
 
-from osiris.apps.harness_tools import server  # noqa: E402
-from osiris.harness.log import LOG_FILE, HarnessLog  # noqa: E402
-from osiris.harness.media.catalog import FalCatalog  # noqa: E402
-from osiris.harness.media.connected import ConnectedFal  # noqa: E402
-from osiris.harness.media.fal import FalImages  # noqa: E402
-from osiris.harness.media.key import fal_key  # noqa: E402
-from osiris.harness.media.pictures import Pictures  # noqa: E402
-from osiris.harness.proposals import SKILLS  # noqa: E402
-from osiris.harness.trust import auto_mode_on  # noqa: E402
+from thoth.apps.harness_tools import server  # noqa: E402
+from thoth.log import LOG_FILE, HarnessLog  # noqa: E402
+from thoth.media.catalog import FalCatalog  # noqa: E402
+from thoth.media.connected import ConnectedFal  # noqa: E402
+from thoth.media.fal import FalImages  # noqa: E402
+from thoth.media.key import fal_key  # noqa: E402
+from thoth.media.pictures import Pictures  # noqa: E402
+from thoth.proposals import SKILLS  # noqa: E402
+from thoth.trust import auto_mode_on  # noqa: E402
 from osiris.platform import SystemIdentity, UrllibClient  # noqa: E402
 
 if __name__ == "__main__":

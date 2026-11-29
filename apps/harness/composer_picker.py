@@ -1,7 +1,7 @@
 """The / and @ picker on the message box (#153).
 
 What opens it, what it lists and where picked entries stand in the text are
-decided in osiris/harness/picker.py; this draws the list as a card over the
+decided in thoth/picker.py; this draws the list as a card over the
 message box and puts the chosen entry into the message.
 """
 from collections.abc import Callable
@@ -12,7 +12,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gdk, Gtk, Pango  # noqa: E402
 from list_moves import move  # noqa: E402
 
-from osiris.harness.picker import (  # noqa: E402
+from thoth.picker import (  # noqa: E402
     SIGN,
     Entry,
     Reference,

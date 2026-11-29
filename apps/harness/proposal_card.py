@@ -7,7 +7,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk  # noqa: E402
 
-from osiris.harness.proposals import Proposal  # noqa: E402
+from thoth.proposals import Proposal  # noqa: E402
 
 #: The tallest the skill's text stands before it scrolls, in pixels.
 TALLEST = 260

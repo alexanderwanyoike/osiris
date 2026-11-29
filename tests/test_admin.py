@@ -11,7 +11,8 @@ from dataclasses import replace
 
 import pytest
 
-from osiris.harness.admin import (
+from osiris.platform.processes import FakeProcesses, Process
+from thoth.admin import (
     AGENT_SUDO_SCRIPT,
     ASK_TIMEOUT,
     HARNESS_GIVES_UP,
@@ -37,7 +38,6 @@ from osiris.harness.admin import (
     judge,
     request_of,
 )
-from osiris.platform.processes import FakeProcesses, Process
 
 ME = 1000
 PROMPT = "[sudo] password for tester: "

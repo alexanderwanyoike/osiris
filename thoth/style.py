@@ -13,8 +13,8 @@ from dataclasses import dataclass
 from typing import Any
 from xml.sax.saxutils import quoteattr
 
-from osiris.harness.markdown import InlineStyle
 from osiris.model.colour import Colour
+from thoth.markdown import InlineStyle
 
 #: One id whatever the Theme, so switching rewrites the scheme in place.
 SCHEME_ID = "osiris"

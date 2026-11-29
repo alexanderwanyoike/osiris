@@ -1,6 +1,6 @@
 """The card an action outside the Action tier waits on (#150): what it is,
 exactly, and the person's answer. What it shows is decided in
-osiris/harness/detail.py and activity.py; what an answer does, in the Harness."""
+thoth/detail.py and activity.py; what an answer does, in the Harness."""
 from collections.abc import Callable
 
 import gi
@@ -8,9 +8,9 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, Pango  # noqa: E402
 
-from osiris.harness.activity import Step  # noqa: E402
-from osiris.harness.detail import detail  # noqa: E402
-from osiris.harness.harness import Answer  # noqa: E402
+from thoth.activity import Step  # noqa: E402
+from thoth.detail import detail  # noqa: E402
+from thoth.harness import Answer  # noqa: E402
 
 
 class ApprovalCard(Gtk.Box):

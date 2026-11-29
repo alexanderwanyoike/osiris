@@ -11,8 +11,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from osiris.harness.engine import ModelRef
 from osiris.platform import FileSystem
+from thoth.engine import ModelRef
 
 #: Relative to the home.
 MODELS_FILE = ".config/osiris/harness/models"

@@ -3,7 +3,7 @@ reports how much is used, not by what."""
 
 from __future__ import annotations
 
-from osiris.harness.context import Slice, slices
+from thoth.context import Slice, slices
 
 
 def test_what_is_used_is_shared_by_size_and_the_rest_is_free() -> None:
@@ -30,7 +30,7 @@ def test_what_the_messages_do_not_account_for_is_the_engines_instructions() -> N
 
 
 def test_the_grid_gives_each_kind_its_share_of_squares() -> None:
-    from osiris.harness.context import grid
+    from thoth.context import grid
 
     shared = [
         Slice("instructions", 30),
@@ -48,14 +48,14 @@ def test_the_grid_gives_each_kind_its_share_of_squares() -> None:
 
 
 def test_a_kind_with_any_tokens_gets_at_least_one_square() -> None:
-    from osiris.harness.context import grid
+    from thoth.context import grid
 
     shared = [Slice("instructions", 1), Slice("free", 999)]
     assert grid(shared, 10).count("instructions") == 1
 
 
 def test_how_full_the_window_is_never_passes_full() -> None:
-    from osiris.harness.context import filled
+    from thoth.context import filled
 
     assert filled(used=25_000, window=100_000) == 0.25
     assert filled(used=120_000, window=100_000) == 1.0
@@ -63,7 +63,7 @@ def test_how_full_the_window_is_never_passes_full() -> None:
 
 
 def test_the_ring_warns_only_as_the_window_nears_full() -> None:
-    from osiris.harness.context import FULL, WARM, alarm
+    from thoth.context import FULL, WARM, alarm
 
     assert alarm(used=50, window=100) == 0.0
     assert alarm(used=round(WARM * 100), window=100) == 0.0

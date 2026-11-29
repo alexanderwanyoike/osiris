@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from gi.repository import Graphene, Gtk
 
-from osiris.harness.picker import Entry
+from thoth.picker import Entry
 
 README = Entry("file", "/home/tester/Code/timer/README.md", "README.md", "")
 CLOCK = Entry("file", "/home/tester/Code/timer/clock.py", "clock.py", "")
@@ -69,7 +69,7 @@ def test_escape_closes_the_picker_and_leaves_what_was_typed() -> None:
 def test_a_completed_entry_is_sent_as_a_reference_where_it_stands() -> None:
     from gi.repository import Gdk
 
-    from osiris.harness.picker import Reference
+    from thoth.picker import Reference
 
     picker = typed("fix @")
     press(picker, Gdk.KEY_Tab)

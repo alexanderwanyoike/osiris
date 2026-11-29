@@ -5,8 +5,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from osiris.harness.conversation import Turn
-from osiris.harness.titles import title_of
+from thoth.conversation import Turn
+from thoth.titles import title_of
 
 
 @dataclass(frozen=True)

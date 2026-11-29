@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from osiris.harness.rail import Tick
+from thoth.rail import Tick
 
 from .conftest import texts
 
@@ -81,7 +81,7 @@ def test_clicking_a_tick_jumps_to_its_question() -> None:
 def test_ticks_stand_evenly_in_a_column_centred_on_the_rail() -> None:
     from gi.repository import Graphene, Gtk
 
-    from osiris.harness.rail import column
+    from thoth.rail import column
 
     from .test_composer_picker import settle
 

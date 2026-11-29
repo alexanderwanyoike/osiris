@@ -5,8 +5,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from osiris.harness.engine import Past
-from osiris.harness.history import Project, group, misplaced, project_program
+from thoth.engine import Past
+from thoth.history import Project, group, misplaced, project_program
 
 HOME = Path("/home/tester")
 POMODORO = HOME / "Code" / "pomodoro"

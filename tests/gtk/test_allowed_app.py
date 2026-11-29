@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
-from osiris.harness.log import LOG_FILE
-from osiris.harness.saved_rules import SavedRule
 from tests.test_harness import HOME
+from thoth.log import LOG_FILE
+from thoth.saved_rules import SavedRule
 
 from .test_side_by_side import app
 

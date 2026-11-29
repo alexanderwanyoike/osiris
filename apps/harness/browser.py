@@ -10,7 +10,7 @@ gi.require_version("Adw", "1")
 gi.require_version("WebKit", "6.0")
 from gi.repository import Adw, Gtk, WebKit  # noqa: E402
 
-from osiris.harness.web import address  # noqa: E402
+from thoth.web import address  # noqa: E402
 
 
 class Page(Gtk.Box):

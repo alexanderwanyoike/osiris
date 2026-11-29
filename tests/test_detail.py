@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from osiris.harness.activity import Step
-from osiris.harness.detail import FOLD, Kind, Line, detail, folded
+from thoth.activity import Step
+from thoth.detail import FOLD, Kind, Line, detail, folded
 
 
 def test_a_command_shows_its_command_line_and_output() -> None:

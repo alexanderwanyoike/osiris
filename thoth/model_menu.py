@@ -3,8 +3,8 @@
 
 from __future__ import annotations
 
-from osiris.harness.accounts import FEATURED, ModelInfo
-from osiris.harness.engine import ModelRef
+from thoth.accounts import FEATURED, ModelInfo
+from thoth.engine import ModelRef
 
 #: Each maker by the families of models it makes, as the Engine names them.
 #: A family is a maker's when it is the prefix or starts with it and a dash.

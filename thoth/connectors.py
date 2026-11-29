@@ -12,9 +12,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
-from osiris.harness.engine_config import ENGINE_CONFIG, edit, read
-from osiris.harness.picker import Entry
 from osiris.platform import FileSystem
+from thoth.engine_config import ENGINE_CONFIG, edit, read
+from thoth.picker import Entry
 
 #: The name Osiris attaches the Osiris tools under.
 OWN_TOOLS = "osiris"

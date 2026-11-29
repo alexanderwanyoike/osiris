@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from osiris.harness.engine import ModelRef
-from osiris.harness.settings import (
+from osiris.platform import FakeFileSystem
+from thoth.engine import ModelRef
+from thoth.settings import (
     MODELS_FILE,
     Models,
     load_models,
@@ -13,7 +14,6 @@ from osiris.harness.settings import (
     save_models,
     write_models,
 )
-from osiris.platform import FakeFileSystem
 
 
 def test_the_default_model_is_read_as_provider_slash_model() -> None:

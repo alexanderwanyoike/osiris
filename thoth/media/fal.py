@@ -7,9 +7,9 @@ import json
 from collections.abc import Callable
 from urllib.parse import urlsplit
 
-from osiris.harness.media.error import MediaError
-from osiris.harness.media.model_spec import ModelSpec
 from osiris.platform import HttpClient, HttpError
+from thoth.media.error import MediaError
+from thoth.media.model_spec import ModelSpec
 
 RUN = "https://fal.run"
 _CHARGED = (

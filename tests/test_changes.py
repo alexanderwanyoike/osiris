@@ -6,10 +6,10 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from pathlib import Path
 
-from osiris.harness.changes import credit_shell_commits
-from osiris.harness.engine import FileChange
-from osiris.harness.log import Change, HarnessLog
 from osiris.platform import FakeFileSystem
+from thoth.changes import credit_shell_commits
+from thoth.engine import FileChange
+from thoth.log import Change, HarnessLog
 
 ASKED = datetime(2026, 11, 9, 10, 0, tzinfo=UTC)
 
@@ -118,7 +118,7 @@ GONE = "\n".join(
 
 
 def test_each_file_a_commit_touched_is_a_change_named_under_its_program() -> None:
-    from osiris.harness.changes import file_changes
+    from thoth.changes import file_changes
 
     assert file_changes("coin-flip", "\n".join((TIDIED, NOTES, GONE))) == (
         FileChange("coin-flip/main.py", "modified", 2, 1, TIDIED),
@@ -128,14 +128,14 @@ def test_each_file_a_commit_touched_is_a_change_named_under_its_program() -> Non
 
 
 def test_a_commit_that_changed_nothing_gives_no_changes() -> None:
-    from osiris.harness.changes import file_changes
+    from thoth.changes import file_changes
 
     assert file_changes("coin-flip", "") == ()
 
 
 def test_a_binary_file_is_a_change_with_no_lines_counted() -> None:
     """git names a changed picture but gives no lines for it."""
-    from osiris.harness.changes import file_changes
+    from thoth.changes import file_changes
 
     icon = "\n".join(
         (

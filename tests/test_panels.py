@@ -3,7 +3,7 @@ tiled side by side in the order they opened."""
 
 from __future__ import annotations
 
-from osiris.harness.panels import Kind, Panels, Tab
+from thoth.panels import Kind, Panels, Tab
 
 MAIN = Tab(Kind.CODE, "pomodoro/main.py", "main.py")
 README = Tab(Kind.CODE, "pomodoro/README.md", "README.md")

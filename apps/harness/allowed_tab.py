@@ -9,7 +9,7 @@ gi.require_version("Adw", "1")
 gi.require_version("Gtk", "4.0")
 from gi.repository import Adw, Gtk  # noqa: E402
 
-from osiris.harness.saved_rules import SavedRule  # noqa: E402
+from thoth.saved_rules import SavedRule  # noqa: E402
 
 
 class AllowedTab(Gtk.Box):

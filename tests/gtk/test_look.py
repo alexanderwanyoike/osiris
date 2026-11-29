@@ -184,7 +184,7 @@ def test_the_pickers_chosen_entry_keeps_its_name_in_the_text_colour_in_every_loo
     from composer_picker import Picker
     from gi.repository import Gdk
 
-    from osiris.harness.picker import Entry
+    from thoth.picker import Entry
 
     readme = Entry("file", "/home/tester/Code/timer/README.md", "README.md", "")
     for skin in ("studio", "bubbles", "transcript"):
@@ -212,7 +212,7 @@ def test_a_working_connector_says_so_in_the_themes_success_colour_in_every_look(
     from connectors_page import ConnectorsPage
     from gi.repository import Gdk
 
-    from osiris.harness.connectors import Connector, State
+    from thoth.connectors import Connector, State
 
     from .conftest import now
 
@@ -245,7 +245,7 @@ def test_a_question_waiting_on_the_person_ticks_in_the_themes_warning_in_every_l
     from gi.repository import Gdk
     from rail import Rail
 
-    from osiris.harness.rail import Tick
+    from thoth.rail import Tick
 
     for skin in ("studio", "bubbles", "transcript"):
         (tmp_path / ".config/osiris/harness").mkdir(parents=True, exist_ok=True)
@@ -271,7 +271,7 @@ def test_a_question_that_changed_something_ticks_in_the_themes_accent(
     from gi.repository import Gdk
     from rail import Rail
 
-    from osiris.harness.rail import Tick
+    from thoth.rail import Tick
 
     for skin in ("studio", "bubbles", "transcript"):
         (tmp_path / ".config/osiris/harness").mkdir(parents=True, exist_ok=True)

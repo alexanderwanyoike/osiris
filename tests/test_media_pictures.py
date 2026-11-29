@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from osiris.harness.media.pictures import Pictures, keep_picture
 from osiris.platform import FakeFileSystem
 from tests.test_picture_theme_tool import Catalog
+from thoth.media.pictures import Pictures, keep_picture
 
 HOME = Path("/home/tester")
 FOLDER = HOME / "Pictures/Osiris"

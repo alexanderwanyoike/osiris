@@ -10,7 +10,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from enum import Enum
 
-from osiris.harness.activity import Step, tool_name
+from thoth.activity import Step, tool_name
 
 
 class Kind(Enum):

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Protocol, runtime_checkable
 
-from osiris.harness.media.image_model import ImageModel
-from osiris.harness.media.model_spec import ModelSpec
+from thoth.media.image_model import ImageModel
+from thoth.media.model_spec import ModelSpec
 
 
 @runtime_checkable

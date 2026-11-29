@@ -7,12 +7,12 @@ from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 
-from osiris.harness.media.error import MediaError
-from osiris.harness.media.key import fal_key
-from osiris.harness.media.limit import DailyLimit
-from osiris.harness.media.limit_setting import daily_limit
-from osiris.harness.media.maker import ImageMaker
 from osiris.platform import FileSystem
+from thoth.media.error import MediaError
+from thoth.media.key import fal_key
+from thoth.media.limit import DailyLimit
+from thoth.media.limit_setting import daily_limit
+from thoth.media.maker import ImageMaker
 
 USAGE_FILE = ".config/osiris/media/images"
 

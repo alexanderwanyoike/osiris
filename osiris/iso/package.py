@@ -25,7 +25,15 @@ URL = "https://github.com/alexanderwanyoike/osiris"
 SOURCE_DIR = "/usr/share/osiris/source"
 
 #: Directories of the repository that make up that tree.
-PAYLOAD = ("osiris", "provision", "apps", "branding", "shell/themes", "shell/skins")
+PAYLOAD = (
+    "osiris",
+    "thoth",
+    "provision",
+    "apps",
+    "branding",
+    "shell/themes",
+    "shell/skins",
+)
 
 SETUP = "/usr/bin/osiris-setup"
 

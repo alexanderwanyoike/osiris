@@ -7,7 +7,7 @@ import pytest
 from askpass import AdminDialog
 from gi.repository import Gtk
 
-from osiris.harness.admin import request_of
+from thoth.admin import request_of
 
 from .conftest import find, texts
 

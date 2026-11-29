@@ -5,16 +5,16 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from osiris.harness.media.image_model import ImageModel
-from osiris.harness.media.maker import ImageMaker
-from osiris.harness.media.model_catalog import ModelCatalog
-from osiris.harness.media.model_setting import (
+from osiris.platform import FileSystem
+from thoth.media.image_model import ImageModel
+from thoth.media.maker import ImageMaker
+from thoth.media.model_catalog import ModelCatalog
+from thoth.media.model_setting import (
     DEFAULT_IMAGE_MODEL,
     clear_model,
     save_model,
     saved_model,
 )
-from osiris.platform import FileSystem
 
 PICTURES = "Pictures/Osiris"
 

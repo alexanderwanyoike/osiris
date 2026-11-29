@@ -10,8 +10,9 @@ from pathlib import Path
 
 import pytest
 
-from osiris.harness.admin import Request
-from osiris.harness.engine import (
+from osiris.platform import FakeFileSystem, HttpError
+from thoth.admin import Request
+from thoth.engine import (
     Answered,
     Event,
     Failed,
@@ -29,7 +30,7 @@ from osiris.harness.engine import (
     ToolCalled,
     ToolRequested,
 )
-from osiris.harness.harness import (
+from thoth.harness import (
     DENIED,
     REFUSED,
     Allowed,
@@ -38,9 +39,8 @@ from osiris.harness.harness import (
     Harness,
     Refused,
 )
-from osiris.harness.log import LOG_FILE, HarnessLog
-from osiris.harness.picker import Entry, Reference
-from osiris.platform import FakeFileSystem, HttpError
+from thoth.log import LOG_FILE, HarnessLog
+from thoth.picker import Entry, Reference
 
 HOME = Path("/home/tester")
 NOON = datetime(2026, 10, 17, 12, 0, tzinfo=UTC)
