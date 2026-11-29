@@ -19,6 +19,9 @@ from osiris.platform import FileSystem
 #: The name Osiris attaches its own tool server under, which no connector of
 #: the person's may take.
 OWN_TOOLS = "osiris"
+#: The name the Harness attaches its own tools under. It starts "osiris_" so
+#: the starting rules' allow for the Osiris tools covers it as well.
+HARNESS_TOOLS = "osiris_harness"
 
 
 @dataclass(frozen=True)

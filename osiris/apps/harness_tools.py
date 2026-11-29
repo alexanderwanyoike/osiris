@@ -1,0 +1,52 @@
+"""The Harness's own tools: what its model may do that the Harness offers, not
+Osiris. It speaks MCP over stdio beside the Osiris tools."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+from mcp.server.mcpserver.exceptions import ToolError
+from mcp.types import ToolAnnotations
+
+from osiris.apps.session_tools import Logged, SessionTools
+from osiris.harness.connectors import HARNESS_TOOLS
+from osiris.harness.log import HarnessLog
+from osiris.harness.proposals import plain
+
+
+def server(
+    log: HarnessLog, *, skill_taken: Callable[[str], bool] = lambda _name: False
+) -> SessionTools:
+    logged = Logged(log)
+    tools = SessionTools(HARNESS_TOOLS, log_level="WARNING")
+    tools.on_call = lambda name: logged.write("ran", tool=f"{HARNESS_TOOLS}_{name}")
+
+    # A look, because it changes nothing until the person keeps the skill.
+    @tools.tool(annotations=ToolAnnotations(read_only_hint=True))
+    def propose_skill(name: str, description: str, body: str) -> str:
+        """Propose a skill: how to do a kind of task again, worked out while
+        doing it. The person reads it in full and keeps it or not; nothing is
+        written until they keep it. Propose one only after a long or hard
+        task whose way of working is worth keeping, and say so in a line.
+
+        name: its id, lower-case words joined by hyphens: "tidy-imports".
+        description: one line saying when to use it.
+        body: the skill itself, in Markdown: the steps, checks and pitfalls.
+        """
+        if not plain(name):
+            raise ToolError(
+                f"{name!r} cannot name a skill: use lower-case words joined by "
+                "hyphens, such as tidy-imports."
+            )
+        if skill_taken(name):
+            raise ToolError(
+                f"There is already a skill called {name}; propose it under another "
+                "name."
+            )
+        logged.write("proposed-skill", name=name, description=description, body=body)
+        return (
+            f"Proposed the {name} skill. The person will read it and keep it or "
+            "not; do not write it yourself."
+        )
+
+    return tools
