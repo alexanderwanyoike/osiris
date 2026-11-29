@@ -41,7 +41,10 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["osiris*", "thoth*"]
+# thoth is the Harness, moving to its own repository, which installs osiris
+# as a dependency; carrying thoth here too would give it two copies. The
+# checks here still find it from the repository root.
+include = ["osiris*"]
 
 [tool.setuptools.package-data]
 "osiris.resources" = ["**/*"]
