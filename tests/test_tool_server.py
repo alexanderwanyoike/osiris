@@ -16,9 +16,6 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from osiris.apps.tool_server import INSTRUCTIONS, server
 from osiris.harness.log import LOG_FILE, Change, HarnessLog
-from osiris.harness.media.image_model import ImageModel
-from osiris.harness.media.model_spec import ModelSpec
-from osiris.harness.media.pictures import Pictures
 from osiris.platform import FakeFileSystem, FakeRunner
 from osiris.platform.process import Result
 from osiris.programs.manifest import MANIFEST_FILE
@@ -105,23 +102,9 @@ LOOKS = {
     "list_themes",
     "list_programs",
     "check_program",
-    "find_image_models",
     "list_skins",
     "check_skin",
 }
-
-
-class _NoPictures:
-    def make(self, description: str, model: str) -> bytes:
-        raise AssertionError("no picture is made by listing the tools")
-
-
-class _NoModels:
-    def search(self, words: str) -> list[ImageModel]:
-        return []
-
-    def spec(self, model: str) -> ModelSpec:
-        raise AssertionError("no model is looked up by listing the tools")
 
 
 def every_tool() -> dict[str, Any]:
@@ -132,14 +115,13 @@ def every_tool() -> dict[str, Any]:
         new_log(),
         new_wallpapers(files),
         skins=FakeSkinStore(),
-        pictures=Pictures(_NoPictures(), files, HOME, _NoModels()),
     )
     return {tool.name: tool for tool in asyncio.run(subject.list_tools())}
 
 
 def test_every_tool_tells_the_model_whether_it_only_looks() -> None:
     offered = every_tool()
-    assert len(offered) == 21
+    assert len(offered) == 17
     assert offered.keys() >= LOOKS
     for name, tool in offered.items():
         looks = name in LOOKS

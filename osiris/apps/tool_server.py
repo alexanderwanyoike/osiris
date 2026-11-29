@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import functools
 from collections.abc import Callable
-from dataclasses import asdict
 from pathlib import Path
 from typing import Annotated
 
@@ -21,8 +20,6 @@ from pydantic import Field
 from osiris.apps.session_tools import Logged, SessionTools
 from osiris.harness.connectors import OWN_TOOLS
 from osiris.harness.log import HarnessLog
-from osiris.harness.media.error import MediaError
-from osiris.harness.media.pictures import Pictures
 from osiris.programs.programs import FOLLOW_THEME, ProgramError, Programs
 from osiris.skins.imports import UnusableDownload
 from osiris.skins.pack import SkinpackError
@@ -40,14 +37,7 @@ the person knows you by that name. You can list its themes, make a new
 one and apply it. You never choose a theme's colours: describe what the person
 asked for as a seed colour, a harmony, a mood and light or dark, and Osiris
 derives a harmonious, legible palette from that. Applying a theme repaints the
-whole desktop at once, and the person can ask you to change it back. When they
-describe a picture for their desktop, make_picture_theme generates it and makes
-the theme from it. Each picture costs the person money, so make one unless they
-ask for more; if it says FAL is not connected, tell them where to add a key.
-It uses their default image model. When they name another, get its exact id
-from find_image_models and pass it as image_model; never pick a different model
-yourself, because prices differ. If they want to keep using a model,
-set_default_image_model saves it.
+whole desktop at once, and the person can ask you to change it back.
 
 You can also build Programs: anything the person wants to keep and use. Start
 one with create_program, which makes its folder as a git repository and tells
@@ -114,12 +104,6 @@ failed, and leave the person to keep or undo it. The wallpaper is theirs, so
 never write or draw one yourself. Leave the person's Skin as it is. Apply the
 half that matches the Theme the person has on now, light or dark."""
 
-#: Added to a half's description, so a pair's pictures suit their Themes.
-LIGHT_PICTURE = "A light picture, bright enough to sit behind a light desktop"
-DARK_PICTURE = "A dark picture, deep enough to sit behind a dark desktop"
-#: Added to each description, so the picture works behind a desktop.
-PICTURE_STYLE = "wide desktop wallpaper, no text"
-
 #: A seed as the model must give it; words like "dusk blue" are refused.
 Seed = Annotated[str, Field(pattern="^#[0-9a-fA-F]{6}$")]
 
@@ -135,7 +119,6 @@ EXPLAINED = (
     SkinpackError,
     UnusableDownload,
     WallpaperError,
-    MediaError,
 )
 
 
@@ -250,7 +233,6 @@ def server(
     wallpapers: UserWallpapers,
     *,
     skins: SkinStore | None = None,
-    pictures: Pictures | None = None,
 ) -> MCPServer:
     """The tools, acting on ``store``; every change they make is written to
     ``log`` with the step that undoes it."""
@@ -396,101 +378,7 @@ def server(
     _pair_tools(tools, store, logged)
     if skins is not None:
         _skin_tools(tools, skins, logged)
-    _picture_tool(tools, store, pictures, logged)
     return tools
-
-
-def _picture_tool(
-    tools: MCPServer, store: ThemeStore, pictures: Pictures | None, logged: Logged
-) -> None:
-    if pictures is None:
-        return
-
-    @tools.tool(annotations=LOOK)
-    @explained
-    def find_image_models(search: str = "") -> dict[str, object]:
-        """FAL's image models and the person's default one. The search matches
-        model names better than styles; leave it empty to see a selection.
-        """
-        return {
-            "default": pictures.default_image_model(),
-            "models": [asdict(model) for model in pictures.find(search)],
-        }
-
-    @tools.tool(annotations=UNDOABLE)
-    @explained
-    def set_default_image_model(model: str = "") -> str:
-        """Make a model the person's default for pictures, when they ask to keep
-        using it.
-
-        model: its exact id from find_image_models; empty goes back to the
-            default Osiris ships.
-        """
-        previous = pictures.saved_choice()
-        pictures.choose(model)
-        model = model or pictures.default_image_model()
-        logged.write(
-            "changed",
-            summary=f"Made {model} the default image model",
-            undo={"action": "set_default_image_model", "model": previous},
-        )
-        return f"{model} now makes the person's pictures unless they name another."
-
-    @tools.tool(annotations=UNDOABLE)
-    @explained
-    def paint_theme_wallpaper(name: str, picture: str, image_model: str = "") -> str:
-        """Paint a wallpaper for a theme with the person's image model and give
-        it to the theme: a light picture for a light theme, a dark one for a
-        dark theme. Each call can cost the person money.
-
-        name: the theme's name from list_themes.
-        picture: what the picture shows, in a sentence or two.
-        image_model: a model's exact id from find_image_models, only when the
-            person asked for that model; leave it out to use their default.
-        """
-        theme = actions.find(store, name)
-        used = image_model or pictures.default_image_model()
-        tone = DARK_PICTURE if theme["dark"] else LIGHT_PICTURE
-        data = pictures.make(f"{picture}. {tone}. {PICTURE_STYLE}", used)
-        previous = actions.wear_painting(store, name, data, pictures.keep)
-        logged.write(
-            "changed",
-            summary=f"Painted a wallpaper for {theme['label']} with {used}",
-            undo={"action": "set_wallpaper", "name": name, "wallpaper": previous or ""},
-        )
-        return f"Painted a wallpaper for {theme['label']} with {used}."
-
-    @tools.tool(annotations=UNDOABLE)
-    @explained
-    def make_picture_theme(label: str, picture: str, image_model: str = "") -> str:
-        """Generate a picture, make a theme from it and apply it to the desktop.
-        The picture is the wallpaper and Osiris takes the colours from it. Each
-        call can cost the person money, so make one unless they ask for more.
-
-        label: what the person will see it called, such as "Misty Forest".
-        picture: what the picture shows, in a sentence or two.
-        image_model: a model's exact id from find_image_models, only when the
-            person asked for that model; leave it out to use their default.
-        """
-        actions.unused_name(store, label)
-        used = image_model or pictures.default_image_model()
-        data = pictures.make(f"{picture}. {PICTURE_STYLE}", used)
-        name = actions.create_picture_theme(
-            store, label=label, picture=data, keep=pictures.keep
-        )
-        logged.write(
-            "changed",
-            summary=f"Made {label} with {used}",
-            undo={"action": "delete_theme", "name": name},
-        )
-        previous = actions.apply_theme(store, name)
-        logged.write(
-            "changed",
-            summary=f"Applied {label}",
-            undo={"action": "apply_theme", "name": previous} if previous else None,
-        )
-        kept = actions.find(store, name)["wallpaper"]
-        return f"Made {label} with {used} from a new picture at {kept} and applied it."
 
 
 def _skin_tools(tools: MCPServer, skins: SkinStore, logged: Logged) -> None:

@@ -133,5 +133,3 @@ ignore_imports =
     # leave the Osiris tools needing its code.
     osiris.apps.tool_server -> osiris.harness.connectors
     osiris.apps.tool_server -> osiris.harness.log
-    osiris.apps.tool_server -> osiris.harness.media.error
-    osiris.apps.tool_server -> osiris.harness.media.pictures
