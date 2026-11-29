@@ -465,3 +465,20 @@ def test_every_tool_the_server_runs_is_logged_for_its_question() -> None:
     log.write("sent", session="ses_1", text="list my themes")
     call(FakeThemeStore(), "list_themes", {}, log)
     assert log.ran_by_question("ses_1") == [["osiris_list_themes"]]
+
+
+def test_the_tools_start_from_the_command_osiris_installs() -> None:
+    from osiris.apps.tool_server import COMMAND, command
+
+    files = FakeFileSystem()
+    files.write(Path(COMMAND), "")
+    assert command(files, "python3", Path("/repo")) == [COMMAND]
+
+
+def test_from_a_checkout_the_tools_start_from_its_own_copy() -> None:
+    from osiris.apps.tool_server import command
+
+    assert command(FakeFileSystem(), "python3", Path("/repo")) == [
+        "python3",
+        "/repo/apps/tools/main.py",
+    ]
