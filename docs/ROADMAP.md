@@ -72,7 +72,7 @@ Everything that makes Osiris feel like a product, not a project.
 | P2.2 | Public installation and customisation documentation | Someone who has not seen the repo can install Osiris and write a theme | |
 | P2.3 | First-run welcome: what Osiris is, where Appearance lives | A fresh install explains itself once, briefly | |
 | P2.4 | Distribution channel: GitHub releases or osiris.sh | ISO downloadable from a stable URL with checksums | |
-| P2.5 | Package the tree properly | Installing is pacman installing packages, not a script copying files | `osiris` package exists; a hosted repository for updates does not |
+| P2.5 | Package the tree properly | Installing is pacman installing packages, not a script copying files | `osiris` package exists; installed systems update it from the hosted repository (P4.1) |
 | P2.6 | Theme the remaining surfaces: Plymouth splash, greeter | The boot-to-desktop sequence is one palette, not three | moved to P3.3 |
 
 ---
@@ -159,6 +159,5 @@ rolled back if an update goes wrong, and listens on nothing it does not need.
 - No reproducible-build infrastructure (Nix-style). archiso is enough.
 - No manual partitioning in the installer. Encrypting beside a shared EFI
   system partition waits on archinstall supporting an encrypted /boot.
-- No hosted package repository until P4.1. The medium carries Osiris's own:
-  the `osiris` package and what it bundles because no official repository has
-  it (Plank Reloaded). Nothing depends on the AUR.
+- Nothing depends on the AUR. What no official repository has (the `osiris`
+  package and Plank Reloaded) comes from Osiris's own repository (P4.1).
