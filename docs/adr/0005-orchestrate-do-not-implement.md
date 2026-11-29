@@ -46,3 +46,8 @@ the alternative is a maintenance burden the project cannot carry.
 The rule has teeth. When a feature appears to require writing a component, the
 answer is to find what upstream already ships. Folder tinting looked like it
 needed an icon theme; Papirus already had the icons.
+
+## Note: amended by ADR 0022
+
+This record is about the desktop. TV mode is Osiris's own big-screen menu, a
+web frontend and a small backend that Osiris writes (ADR 0022).
