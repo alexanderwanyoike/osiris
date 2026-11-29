@@ -157,7 +157,7 @@ def make_programs_menu_folder() -> None:
     """The folder installed Programs put their menu entries in, in /etc/skel and
     for existing users. Cinnamon watches it only if it exists when the session
     starts, so the first Program installed would otherwise not appear."""
-    for home in ["/etc/skel"] + [p.pw_dir for p in homes.desktop_users()]:
+    for home in ["/etc/skel"] + [p.pw_dir for p in desktop_users()]:
         owner = None if home == "/etc/skel" else homes.owner_of(home)
         homes.makedirs(os.path.join(home, ".local", "share", "applications"), owner)
 

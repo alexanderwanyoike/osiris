@@ -69,7 +69,7 @@ from sidebar import Sidebar  # noqa: E402
 from skills_tab import SkillsTab  # noqa: E402
 from terminal import Terminal  # noqa: E402
 
-from osiris.apps.tools_command import command as osiris_tools  # noqa: E402
+from osiris.apps import tools_command  # noqa: E402
 from osiris.apps.user_css import UserCss  # noqa: E402
 
 from thoth import admin  # noqa: E402
@@ -1782,7 +1782,7 @@ class Application(Adw.Application):
                     ToolRecord(files, me.home / RECORD_FILE),))
                 self.harness = Harness(engine, self.log, self.models.default,
                                        directory=me.home,
-                                       tools=((TOOLS, osiris_tools(files, sys.executable, Path(REPO))),
+                                       tools=((TOOLS, tools_command.command(files, sys.executable, Path(REPO))),
                                               (HARNESS_TOOLS,
                                                [sys.executable, HARNESS_TOOL_SERVER])),
                                        auto_mode=lambda: auto_mode_on(

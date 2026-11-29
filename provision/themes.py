@@ -33,7 +33,9 @@ THEMES_DIR = f"{SHARE}/themes"
 APP_DIR = f"{SHARE}/appearance"
 SWITCHER_DIR = f"{SHARE}/switcher"
 # The Osiris tools: whichever assistant attaches them starts this command.
-TOOLS_DIR = f"{SHARE}/tools"
+# Written out, not built from SHARE, so a test can hold it to
+# osiris/apps/tools_command.py, where the Harness looks.
+TOOLS_DIR = "/usr/share/osiris/tools"
 TOOLS_COMMAND = "/usr/bin/osiris-tools"
 # The osiris package itself. Everything on the target that wants the tested
 # code imports it from here; shell/themes/*.py are shims that put this on
@@ -58,7 +60,7 @@ import runpy
 import sys
 
 sys.argv[0] = "osiris-tools"
-runpy.run_path("/usr/share/osiris/tools/main.py", run_name="__main__")
+runpy.run_path("{main}", run_name="__main__")
 """
 
 SWITCHER_LAUNCHER = """#!/usr/bin/env python3
@@ -226,7 +228,7 @@ def main() -> None:
     print("installing the Osiris tools")
     copy_tree(os.path.join(args.repo, "apps", "tools"), TOOLS_DIR, (".py",))
     with open(TOOLS_COMMAND, "w") as fh:
-        fh.write(TOOLS_LAUNCHER)
+        fh.write(TOOLS_LAUNCHER.format(main=f"{TOOLS_DIR}/main.py"))
     os.chmod(TOOLS_COMMAND, 0o755)
     print(f"  {TOOLS_COMMAND}")
 

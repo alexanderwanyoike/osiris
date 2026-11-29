@@ -14,6 +14,7 @@ def imported(path: Path) -> set[str]:
     for node in ast.walk(ast.parse(path.read_text(), str(path))):
         if isinstance(node, ast.ImportFrom) and node.module:
             modules.add(node.module)
+            modules.update(f"{node.module}.{alias.name}" for alias in node.names)
         elif isinstance(node, ast.Import):
             modules.update(alias.name for alias in node.names)
     return modules
@@ -24,6 +25,26 @@ def test_no_other_setup_script_imports_the_harness_setup() -> None:
         path.name
         for path in sorted(PROVISION.glob("*.py"))
         if path.name != "harness.py" and "harness" in imported(path)
+    ]
+    assert users == []
+
+
+def test_no_osiris_entry_point_imports_the_harness() -> None:
+    """import-linter sees only the osiris package; Osiris's own apps, ISO
+    build and setup scripts sit outside it."""
+    root = PROVISION.parent
+    entry_points = [
+        *(p for p in root.glob("apps/*/*.py") if p.parent.name != "harness"),
+        *root.glob("iso/*.py"),
+        *(p for p in PROVISION.glob("*.py") if p.name != "harness.py"),
+    ]
+    users = [
+        str(path.relative_to(root))
+        for path in sorted(entry_points)
+        if any(
+            name == "osiris.harness" or name.startswith("osiris.harness.")
+            for name in imported(path)
+        )
     ]
     assert users == []
 

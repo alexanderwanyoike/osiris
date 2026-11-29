@@ -465,29 +465,3 @@ def test_every_tool_the_server_runs_is_logged_for_its_question() -> None:
     log.write("sent", session="ses_1", text="list my themes")
     call(FakeThemeStore(), "list_themes", {}, log)
     assert log.ran_by_question("ses_1") == [["osiris_list_themes"]]
-
-
-def test_the_tools_start_from_the_command_osiris_installs() -> None:
-    from osiris.apps.tools_command import COMMAND, command
-
-    files = FakeFileSystem()
-    files.write(Path(COMMAND), "")
-    assert command(files, "python3", Path("/repo")) == [COMMAND]
-
-
-def test_from_a_checkout_the_tools_start_from_its_own_copy() -> None:
-    from osiris.apps.tools_command import command
-
-    assert command(FakeFileSystem(), "python3", Path("/repo")) == [
-        "python3",
-        "/repo/apps/tools/main.py",
-    ]
-
-
-def test_osiris_installs_the_command_the_tools_are_started_by() -> None:
-    """provision/themes.py writes the command; it runs as root on a machine, so
-    only its name is checked here."""
-    from osiris.apps.tools_command import COMMAND
-
-    setup = (Path(__file__).parent.parent / "provision" / "themes.py").read_text()
-    assert f'TOOLS_COMMAND = "{COMMAND}"' in setup
