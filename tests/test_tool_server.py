@@ -15,11 +15,15 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from osiris.apps.tool_server import TIERS, instructions, server
 from osiris.harness.log import LOG_FILE, Change, HarnessLog
+from osiris.harness.media.image_model import ImageModel
+from osiris.harness.media.model_spec import ModelSpec
+from osiris.harness.media.pictures import Pictures
 from osiris.harness.tiers import Tier
 from osiris.platform import FakeFileSystem, FakeRunner
 from osiris.platform.process import Result
 from osiris.programs.manifest import MANIFEST_FILE
 from osiris.programs.programs import Programs
+from osiris.skins.store import FakeSkinStore
 from osiris.themes.store import FakeThemeStore
 from osiris.themes.wallpapers import UserWallpapers
 
@@ -123,6 +127,53 @@ def test_listing_and_checking_are_looks_and_the_rest_undoable_changes() -> None:
         # It changes nothing: the person reads it and decides.
         "propose_skill": Tier.LOOK,
     }
+
+
+#: The tools that change nothing; propose_skill too, as the person decides.
+LOOKS = {
+    "list_themes",
+    "list_programs",
+    "check_program",
+    "find_image_models",
+    "list_skins",
+    "check_skin",
+    "propose_skill",
+}
+
+
+class _NoPictures:
+    def make(self, description: str, model: str) -> bytes:
+        raise AssertionError("no picture is made by listing the tools")
+
+
+class _NoModels:
+    def search(self, words: str) -> list[ImageModel]:
+        return []
+
+    def spec(self, model: str) -> ModelSpec:
+        raise AssertionError("no model is looked up by listing the tools")
+
+
+def every_tool() -> dict[str, Any]:
+    files = FakeFileSystem()
+    subject = server(
+        FakeThemeStore(),
+        new_programs(files),
+        new_log(),
+        new_wallpapers(files),
+        skins=FakeSkinStore(),
+        pictures=Pictures(_NoPictures(), files, HOME, _NoModels()),
+    )
+    return {tool.name: tool for tool in asyncio.run(subject.list_tools())}
+
+
+def test_every_tool_tells_the_model_whether_it_only_looks() -> None:
+    offered = every_tool()
+    assert len(offered) == 22
+    for name, tool in offered.items():
+        assert tool.annotations.read_only_hint is (name in LOOKS), name
+        if name not in LOOKS:
+            assert tool.annotations.destructive_hint is False, name
 
 
 def test_only_listing_is_marked_as_a_look() -> None:
