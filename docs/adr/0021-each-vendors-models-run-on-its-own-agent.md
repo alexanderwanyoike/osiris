@@ -65,7 +65,7 @@ included. Each model and each **Provider** belongs to one Engine.
   twice.
 - **Gemini through Google's Antigravity agent** was looked at and left out.
   Google's FAQ says wrapping it in third-party apps is not supported on consumer
-  plans, only a Google staff reply on GitHub says otherwise, and people report
+  plans. Only a Google staff reply on GitHub says otherwise. People report
   losing access to their accounts. It waits until Google publishes the rule.
 
 ## Consequences
