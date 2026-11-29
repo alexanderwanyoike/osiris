@@ -12,17 +12,15 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from PIL import Image
 
-from osiris.apps.tool_server import INSTRUCTIONS, server
+from osiris.apps.harness_tools import server
 from osiris.harness.log import LOG_FILE, Change, HarnessLog
 from osiris.harness.media.error import MediaError
 from osiris.harness.media.image_model import ImageModel
 from osiris.harness.media.model_setting import DEFAULT_IMAGE_MODEL, saved_model
 from osiris.harness.media.model_spec import ModelSpec
 from osiris.harness.media.pictures import Pictures
-from osiris.platform import FakeFileSystem, FakeRunner
-from osiris.programs.programs import Programs
+from osiris.platform import FakeFileSystem
 from osiris.themes.store import FakeThemeStore
-from osiris.themes.wallpapers import UserWallpapers
 
 HOME = Path("/home/tester")
 FOREST = {"label": "Misty Forest", "picture": "A misty forest at dawn"}
@@ -61,14 +59,8 @@ class Catalog:
 def tool_server(
     store: FakeThemeStore, maker: Maker, log: HarnessLog, files: FakeFileSystem
 ) -> MCPServer:
-    runner = FakeRunner()
-    return server(
-        store,
-        Programs(files, runner, HOME),
-        log,
-        UserWallpapers(files, runner, HOME / "wallpapers", ""),
-        pictures=Pictures(maker, files, HOME, Catalog()),
-    )
+    """The Harness's own tools: painting needs the person's image model."""
+    return server(log, store=store, pictures=Pictures(maker, files, HOME, Catalog()))
 
 
 def nord() -> FakeThemeStore:
@@ -266,15 +258,22 @@ def test_a_failed_picture_reaches_the_model_with_its_reason() -> None:
     assert store.current() == "nord"
 
 
+def told_by_the_harness() -> str:
+    files = FakeFileSystem()
+    log = HarnessLog(files, HOME / LOG_FILE)
+    told = tool_server(nord(), Maker(), log, files).instructions or ""
+    return " ".join(told.split())
+
+
 def test_the_model_is_told_when_to_generate_a_picture_and_that_it_costs() -> None:
-    told = " ".join(INSTRUCTIONS.split())
+    told = told_by_the_harness()
 
     assert "make_picture_theme" in told
     assert "costs the person money" in told
 
 
 def test_the_model_only_changes_the_image_model_when_asked() -> None:
-    told = " ".join(INSTRUCTIONS.split())
+    told = told_by_the_harness()
 
     assert "find_image_models" in told
     assert "never pick a different model yourself" in told
