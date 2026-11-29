@@ -2,7 +2,7 @@
 context and its changes, as cards floating on its left.
 
 What fills the context and how a connector's state is said are decided in
-osiris/harness; this draws them.
+thoth; this draws them.
 """
 from collections.abc import Callable
 

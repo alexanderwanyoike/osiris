@@ -14,7 +14,7 @@ The app stays resident, like the theme switcher: started at login or by D-Bus
 with --gapplication-service, and Super+A runs
 `gapplication action dev.osiris.Harness show`.
 
-The conversation logic lives in osiris/harness, where it is tested; this file
+The conversation logic lives in thoth, where it is tested; this file
 only draws it. The Engine's events arrive on a thread and are handed to the
 main loop one at a time.
 """
