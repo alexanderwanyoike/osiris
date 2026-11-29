@@ -7,7 +7,7 @@ Osiris tools write no file of the Harness's.
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -34,6 +34,7 @@ class ToolRecord:
     def entries(self) -> list[dict[str, Any]]:
         return self._lines.entries()
 
-    def forget(self, session: str) -> None:
-        """Erase what was done for a deleted Conversation."""
-        self._lines.keep(e for e in self.entries() if e.get("session") != session)
+    def keep(self, entries: Iterable[dict[str, Any]]) -> None:
+        """Write the record again with only ``entries``, as when the Harness
+        erases a deleted Conversation."""
+        self._lines.keep(entries)
