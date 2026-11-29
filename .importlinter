@@ -128,14 +128,6 @@ ignore_imports =
     thoth.apps.harness_tools -> mcp
     thoth.apps.picture_tools -> mcp
 
-[importlinter:contract:osiris-tools-use-no-harness]
-name = The Osiris tools use none of the Harness's code
-type = forbidden
-source_modules =
-    osiris.apps.tool_server
-forbidden_modules =
-    thoth
-
 [importlinter:contract:osiris-uses-no-harness]
 name = Osiris uses none of the Harness's code
 type = forbidden
