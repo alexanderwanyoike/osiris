@@ -13,10 +13,10 @@ TOOLS_DIR = "/usr/share/osiris/tools"
 
 
 def command(files: FileSystem, python: str, repo: Path) -> list[str]:
-    """Osiris's command, or a checkout's own copy where Osiris is not installed."""
+    """Osiris's command, or else the launcher in the tools' folder."""
     if files.exists(Path(COMMAND)):
         return [COMMAND]
-    return [python, str(repo / "apps" / "tools" / "main.py")]
+    return [python, str(folder(files, repo) / "main.py")]
 
 
 def folder(files: FileSystem, repo: Path) -> Path:
