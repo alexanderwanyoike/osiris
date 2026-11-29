@@ -17,12 +17,12 @@ from pydantic import Field
 from osiris.apps.session_tools import (
     LOOK,
     UNDOABLE,
+    Log,
     Logged,
     SessionTools,
     explained_by,
 )
 from osiris.harness.connectors import OWN_TOOLS
-from osiris.harness.log import HarnessLog
 from osiris.programs.programs import FOLLOW_THEME, ProgramError, Programs
 from osiris.skins.imports import UnusableDownload
 from osiris.skins.pack import SkinpackError
@@ -218,7 +218,7 @@ def _pair_tools(tools: MCPServer, store: ThemeStore, logged: Logged) -> None:
 def server(
     store: ThemeStore,
     programs: Programs,
-    log: HarnessLog,
+    log: Log,
     wallpapers: UserWallpapers,
     *,
     skins: SkinStore | None = None,
