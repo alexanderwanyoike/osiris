@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 
-from osiris.harness.connectors import HARNESS_TOOLS, OWN_TOOLS
+from osiris.harness.connectors import OWN_SERVERS
 
 
 def _path(resource: str) -> str:
@@ -155,8 +155,8 @@ def elapsed(seconds: float) -> str:
 
 def tool_name(action: str) -> str:
     """An action in words, without the name of the server that offers it.
-    The Harness's own tools go first, as their name starts with the other."""
-    for server in (HARNESS_TOOLS, OWN_TOOLS):
+    Longest first, as the Harness's own tools' name starts with the other."""
+    for server in sorted(OWN_SERVERS, key=len, reverse=True):
         if action.startswith(f"{server}_"):
             return action.removeprefix(f"{server}_").replace("_", " ")
     return action.replace("_", " ")
