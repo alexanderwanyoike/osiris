@@ -63,11 +63,6 @@ def test_a_step_on_several_files_names_the_first_and_counts_the_rest() -> None:
         ("commit_program", "Saving a change", "Saved a change"),
         ("check_program", "Checking the program", "Checked the program"),
         ("make_wallpaper", "Making a wallpaper", "Made a wallpaper"),
-        (
-            "make_picture_theme",
-            "Making a theme from a picture",
-            "Made a theme from a picture",
-        ),
     ],
 )
 def test_an_osiris_tool_is_named_by_what_it_does(
@@ -75,6 +70,15 @@ def test_an_osiris_tool_is_named_by_what_it_does(
 ) -> None:
     step = Step(f"osiris_{tool}", ("*",))
     assert (step.doing, step.record) == (doing, record)
+
+
+def test_a_picture_theme_is_named_by_what_it_does() -> None:
+    """The Harness's own tools make it, as painting needs the image model."""
+    step = Step("osiris_harness_make_picture_theme", ("*",))
+    assert (step.doing, step.record) == (
+        "Making a theme from a picture",
+        "Made a theme from a picture",
+    )
 
 
 @pytest.mark.parametrize("action", ["bash", "shell"])
