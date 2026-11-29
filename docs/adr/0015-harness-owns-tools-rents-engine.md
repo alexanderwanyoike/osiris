@@ -81,3 +81,9 @@ running program rather than its documentation:
 Policy is no longer the Harness's own: the Engine's permission rules decide
 what runs and what asks, and the Harness keeps the card, the log and the admin
 password card (ADR 0020).
+
+## Note: amended by ADR 0021
+
+opencode is no longer the only Engine: each vendor's models run on that
+vendor's own agent, and a routing Engine passes each Conversation to its one
+Engine (ADR 0021).
