@@ -21,8 +21,9 @@ action names had leaked past it into the Harness.
 ## Decision
 
 A vendor's models run on that vendor's own agent, behind its own **Engine**
-adapter. Today that is opencode for what it reaches, and Claude Code through
-the Python Agent SDK for Claude.
+adapter. Today that is Claude Code, through the Python Agent SDK, for Claude
+on a plan, and opencode for everything else, Claude through an API key
+included. Each model and each **Provider** belongs to one Engine.
 
 - A router in the Harness, not an Engine itself, holds the Engines and passes
   each call on. A new **Conversation** goes to the Engine of its model; every
