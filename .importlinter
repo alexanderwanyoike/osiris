@@ -135,3 +135,24 @@ source_modules =
     osiris
 forbidden_modules =
     thoth
+
+[importlinter:contract:thoth-uses-osiris-from-below]
+name = The Harness uses Osiris's lower layers, not its apps, setup or features
+type = forbidden
+source_modules =
+    thoth
+forbidden_modules =
+    osiris.apps
+    osiris.iso
+    osiris.provision
+    osiris.themes
+    osiris.skins
+    osiris.programs
+ignore_imports =
+    # The Harness's own tool servers share the session-aware server, and the
+    # picture tools change Themes as the Osiris tools do.
+    thoth.apps.harness_tools -> osiris.apps.session_tools
+    thoth.apps.harness_tools -> osiris.themes.store
+    thoth.apps.picture_tools -> osiris.apps.session_tools
+    thoth.apps.picture_tools -> osiris.themes.actions
+    thoth.apps.picture_tools -> osiris.themes.store
