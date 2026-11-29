@@ -48,6 +48,8 @@ include = ["osiris*"]
 
 [tool.setuptools.package-data]
 "osiris.resources" = ["**/*"]
+# PEP 561: the thoth repository type-checks its use of osiris.
+"osiris" = ["py.typed"]
 
 # --------------------------------------------------------------------------- #
 
