@@ -163,8 +163,6 @@ Osiris is alpha. Missing so far:
 - Changing the shape of the desktop (window style, panel and dock layout), not
   just its colours, is planned but not built.
 
-[ROADMAP.md](docs/ROADMAP.md) has the plan.
-
 ## How it is built
 
 Osiris doesn't write its own window theme, icon set or desktop components. It

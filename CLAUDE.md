@@ -24,8 +24,6 @@ that rather than a base system you then configure by hand.
 
 The full design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Read it before making non-trivial decisions.
 
-The build order and priorities are in [docs/ROADMAP.md](docs/ROADMAP.md). Refer to it before starting new work.
-
 The project's language - Theme, Skin, Harness, Engine, Program and the rest - is
 defined in [CONTEXT.md](CONTEXT.md). Use those terms as defined there.
 

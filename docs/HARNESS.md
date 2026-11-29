@@ -7,8 +7,6 @@ and the agent loop are rented from an **Engine**, opencode first.
 
 ## What exists today
 
-The first slice of ROADMAP P3.5:
-
 - **Super+A**, or the button at the far right of the top panel, slides the
   Harness in as a drawer on the right edge: the conversation above, the line to
   ask in at the bottom. It floats over windows, stays put while you work

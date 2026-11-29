@@ -2,10 +2,8 @@
 
 How themes, icons, fonts and wallpapers are defined, shipped and switched.
 
-This describes the system as built. Where it is going - a **Theme** that is
-colours only, **Skins** for shape, Boot screens that follow a **System theme**,
-and themes made from a wallpaper or a sentence - is roadmap phase P3, with the
-terms in [CONTEXT.md](../CONTEXT.md) and the decisions in ADRs 0013 and 0014.
+This describes the system as built, with the terms in
+[CONTEXT.md](../CONTEXT.md).
 
 ## Principle
 
@@ -634,8 +632,7 @@ being a font that was never installed.
    half dark, is probably right.
 2. ~~**Do splash and greeter follow the theme, or stay branded?**~~ Resolved:
    the **Boot screens** take the colours of one **System theme** per machine,
-   chosen with administrator approval, and keep the Osiris mark (CONTEXT.md,
-   roadmap P3.3).
+   chosen with administrator approval, and keep the Osiris mark (CONTEXT.md).
 3. **Accent independent of theme?** COSMIC and GNOME let you pick an accent
    colour separately from light/dark. It is a nice affordance but multiplies the
    combinations every generated file has to cover.
