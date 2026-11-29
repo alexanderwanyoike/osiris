@@ -35,6 +35,7 @@ from osiris.harness.admin import (  # noqa: E402
 )
 
 HARNESS_DIR = "/usr/share/osiris/harness"
+MOVED_TO_TOOLS = ("tool_server.py", "theme_store.py", "skin_store.py")
 LAUNCHER_PATH = "/usr/bin/osiris-harness"
 # Enabled in provision/cinnamon.py.
 DRAWER_EXTENSION = "harness-drawer@osiris"
@@ -104,6 +105,12 @@ def main() -> None:
     print("installing the Harness bar")
     source = os.path.join(args.repo, "apps", "harness")
     os.makedirs(HARNESS_DIR, exist_ok=True)
+    # Moved to /usr/share/osiris/tools with the Osiris tools; an older
+    # install still has them here.
+    for name in MOVED_TO_TOOLS:
+        path = os.path.join(HARNESS_DIR, name)
+        if os.path.exists(path):
+            os.remove(path)
     for name in sorted(os.listdir(source)):
         if name.endswith(".py"):
             shutil.copy(os.path.join(source, name), os.path.join(HARNESS_DIR, name))

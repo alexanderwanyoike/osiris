@@ -11,6 +11,8 @@ Lays down:
     /usr/bin/osiris-appearance       launcher
     /usr/share/osiris/switcher/      the theme switcher (Super+T)
     /usr/bin/osiris-switcher         launcher
+    /usr/share/osiris/tools/         the Osiris tools, an MCP server
+    /usr/bin/osiris-tools            launcher
     /usr/share/applications/         menu entry
     /usr/share/backgrounds/osiris/   generated wallpapers
 
@@ -30,6 +32,9 @@ SHARE = "/usr/share/osiris"
 THEMES_DIR = f"{SHARE}/themes"
 APP_DIR = f"{SHARE}/appearance"
 SWITCHER_DIR = f"{SHARE}/switcher"
+# The Osiris tools: whichever assistant attaches them starts this command.
+TOOLS_DIR = f"{SHARE}/tools"
+TOOLS_COMMAND = "/usr/bin/osiris-tools"
 # The osiris package itself. Everything on the target that wants the tested
 # code imports it from here; shell/themes/*.py are shims that put this on
 # sys.path. Until the whole legacy tree has moved across, both are installed.
@@ -46,6 +51,14 @@ import sys
 
 sys.argv[0] = "osiris-appearance"
 runpy.run_path("/usr/share/osiris/appearance/main.py", run_name="__main__")
+"""
+
+TOOLS_LAUNCHER = """#!/usr/bin/env python3
+import runpy
+import sys
+
+sys.argv[0] = "osiris-tools"
+runpy.run_path("/usr/share/osiris/tools/main.py", run_name="__main__")
 """
 
 SWITCHER_LAUNCHER = """#!/usr/bin/env python3
@@ -209,6 +222,13 @@ def main() -> None:
     with open("/etc/xdg/autostart/osiris-switcher.desktop", "w") as fh:
         fh.write(SWITCHER_AUTOSTART)
     print("  /usr/bin/osiris-switcher")
+
+    print("installing the Osiris tools")
+    copy_tree(os.path.join(args.repo, "apps", "tools"), TOOLS_DIR, (".py",))
+    with open(TOOLS_COMMAND, "w") as fh:
+        fh.write(TOOLS_LAUNCHER)
+    os.chmod(TOOLS_COMMAND, 0o755)
+    print(f"  {TOOLS_COMMAND}")
 
     print("installing the theme transition")
     target = os.path.join(EXTENSIONS_DIR, TRANSITION)
