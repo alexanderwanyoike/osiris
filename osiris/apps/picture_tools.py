@@ -9,9 +9,8 @@ from collections.abc import Callable
 from dataclasses import asdict
 
 from mcp.server.mcpserver import MCPServer
-from mcp.types import ToolAnnotations
 
-from osiris.apps.session_tools import Logged, explained_by
+from osiris.apps.session_tools import LOOK, UNDOABLE, Logged, explained_by
 from osiris.harness.media.error import MediaError
 from osiris.harness.media.pictures import Pictures
 from osiris.themes import actions
@@ -31,9 +30,6 @@ LIGHT_PICTURE = "A light picture, bright enough to sit behind a light desktop"
 DARK_PICTURE = "A dark picture, deep enough to sit behind a dark desktop"
 #: Added to each description, so the picture works behind a desktop.
 PICTURE_STYLE = "wide desktop wallpaper, no text"
-
-LOOK = ToolAnnotations(read_only_hint=True)
-UNDOABLE = ToolAnnotations(read_only_hint=False, destructive_hint=False)
 
 
 def explained[**P, R](tool: Callable[P, R]) -> Callable[P, R]:

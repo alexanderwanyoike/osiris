@@ -7,16 +7,20 @@ annotations here only tell a client which tools are looks.
 
 from __future__ import annotations
 
-import functools
 from collections.abc import Callable
 from pathlib import Path
 from typing import Annotated
 
 from mcp.server.mcpserver import MCPServer
-from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import Field
 
-from osiris.apps.session_tools import LOOK, UNDOABLE, Logged, SessionTools
+from osiris.apps.session_tools import (
+    LOOK,
+    UNDOABLE,
+    Logged,
+    SessionTools,
+    explained_by,
+)
 from osiris.harness.connectors import OWN_TOOLS
 from osiris.harness.log import HarnessLog
 from osiris.programs.programs import FOLLOW_THEME, ProgramError, Programs
@@ -118,17 +122,7 @@ EXPLAINED = (
 
 
 def explained[**P, R](tool: Callable[P, R]) -> Callable[P, R]:
-    """Give the model a tool's anticipated failure with its reason; the SDK
-    withholds the reason of any exception that is not a ToolError."""
-
-    @functools.wraps(tool)
-    def call(*args: P.args, **kwargs: P.kwargs) -> R:
-        try:
-            return tool(*args, **kwargs)
-        except EXPLAINED as error:
-            raise ToolError(str(error)) from error
-
-    return call
+    return explained_by(EXPLAINED, tool)
 
 
 def _made_theme(logged: Logged, store: ThemeStore, name: str) -> None:
