@@ -10,9 +10,10 @@ opencode on the vendor's terms:
 
 - A Claude plan is used through Claude Code. Anthropic's Agent SDK drives
   Claude Code from a program, with the person's own sign-in and settings.
-  Anthropic's Agent SDK overview says: "Unless previously approved, Anthropic
-  does not allow third party developers to offer claude.ai login or rate limits
-  for their products, including agents built on the Claude Agent SDK."
+  Anthropic's legal and compliance page does not let an app offer its own
+  claude.ai login or send requests with a person's plan on their behalf. It
+  does let a person sign in to the unmodified Claude Code program with their
+  own plan. Other desktop clients (T3 Code, MonoCode) reach Claude this way.
 - A Gemini plan is used through Google's Antigravity agent, which speaks the
   Agent Client Protocol (ACP). Google allows this when the agent is unmodified,
   signs in natively, and one person is typing.
@@ -38,7 +39,8 @@ Python Agent SDK for Claude, Antigravity over ACP for Gemini.
   **Auto mode** answers it like any other.
 - Neither Claude Code nor Antigravity is bundled on the ISO. A vendor's agent
   is installed when the person asks, with that vendor's own installer, signed
-  in with that vendor's own sign-in, and kept current by that vendor. A copy the person already has is
+  in with that vendor's own sign-in (`claude auth login`, the first run of
+  `agy`), and kept current by that vendor. Osiris shows no sign-in of its own. A copy the person already has is
   used as it is, with its settings. Osiris never stores their tokens.
 - Each Engine's own permission rules decide what asks (ADR 0020). Every request
   that asks reaches the Harness's approval card, unless Auto mode is on.
@@ -64,5 +66,7 @@ Python Agent SDK for Claude, Antigravity over ACP for Gemini.
   at its own pace.
 - Moving a Conversation to another vendor's model means a new Conversation.
 - A cross-Engine **Fallback model** is not built; failures say why instead.
-- The Claude Engine with a person's plan needs Anthropic's approval first.
-  Without it, Claude in Thoth can only use an API key.
+- Anthropic's pages also say products built on the Agent SDK should use API
+  keys. Osiris reads that as aimed at products that handle a person's login,
+  which Osiris does not. If Anthropic says otherwise, the Claude Engine falls
+  back to an API key the person enters.
