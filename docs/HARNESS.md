@@ -1,6 +1,6 @@
 # The Harness
 
-The AI built into Osiris (the terms are in [CONTEXT.md](../CONTEXT.md); the
+The AI built into Osiris (the terms are in [CONTEXT.md](CONTEXT.md); the
 decision is [ADR 0015](adr/0015-harness-owns-tools-rents-engine.md)). Osiris owns
 what the Harness may do, how it shows its work and what it keeps; model access
 and the agent loop are rented from an **Engine**, opencode first.

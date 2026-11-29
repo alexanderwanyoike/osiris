@@ -28,7 +28,7 @@ yours to `dev`.
 
 ## Before you open a pull request
 
-Read [CONTEXT.md](CONTEXT.md) for the project's language, and the part of
+Read [CONTEXT.md](docs/CONTEXT.md) for the project's language, and the part of
 [docs/](docs) your change touches. [DEVELOPMENT.md](docs/DEVELOPMENT.md) has
 the development loop and the traps that have each cost someone a day; read it
 before touching a user's home directory, a disk or a GTK widget.
