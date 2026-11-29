@@ -201,6 +201,13 @@ and the agent loop are rented from an **Engine**, opencode first.
   ~/.local/share/osiris/harness/log.jsonl
   ```
 
+  What the Osiris tools run and change goes to their own record, which Osiris
+  keeps, and the Harness reads it as part of the log in time order:
+
+  ```
+  ~/.local/share/osiris/tools/record.jsonl
+  ```
+
 - **Providers.** The model named in the drawer's header opens the Providers
   page: every Provider the Engine can reach, with "Sign in with ChatGPT" and
   other sign-in pages opened in the browser, or a field for an API key
@@ -238,7 +245,8 @@ osiris/harness/harness        its sessions: the log, and requests held for the p
 osiris/harness/rules          the careful starting rules, written into the Engine's config
 osiris/harness/unread         the Conversations with an answer not yet seen, kept
 osiris/harness/notice         what the desktop is told when an answer ends unread
-osiris/harness/log            the Harness log
+osiris/harness/log            the Harness log, read with the Osiris tools' record
+osiris/records/tools          the Osiris tools' record, which Osiris keeps
 osiris/harness/engine         the Engine port and its events
 osiris/harness/accounts       the Accounts port: Providers, signing in, models
 osiris/harness/settings       the Default and Fallback models, as plain text
@@ -304,8 +312,9 @@ The model never writes a
 colour: the seed is a hex colour whose hue alone counts, and harmony and mood
 are fixed choices.
 
-Each change the tool server makes is written to the Harness log with the step
-that would reverse it. When an answer finishes, the drawer reads the changes
+Each change a tool server makes is written with the step that would reverse
+it: the Harness's own tools to the Harness log, the Osiris tools to their
+record. When an answer finishes, the drawer reads the changes
 logged since the question and shows them.
 
 ### Admin passwords

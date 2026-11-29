@@ -44,7 +44,7 @@ mean something else.
 | **Auto mode** | The person's choice to allow whatever the Permission rules ask about. Shown as **Allow everything**. Deny rules and sudo still hold. | yolo |
 | **Admin password card** | Where the Harness asks for the administrator password when a command uses sudo. | sudo prompt |
 | **Form card** | Where the Harness asks the person what the model needs to know before it goes on. | question card |
-| **Harness log** | The kept record of everything sent to a model and every action taken. | history (for this), audit trail |
+| **Harness log** | The kept record of everything sent to a model and every action taken. What the Osiris tools do is kept in their own record and read as part of it. | history (for this), audit trail |
 | **Harness memory** | What the Harness has learned about the person, as lines they can edit. | profile |
 | **Program** | Anything the Harness builds for the person to keep, installed and shared as one thing: an app, a script, a command, a website, a new tool. | app (for all of these), plugin |
 | **Program manifest** | What a Program is, what it may touch and how it runs, read before install. | metadata |
@@ -90,8 +90,8 @@ mean something else.
   it.
 - The Canvas shows code for reading; editing happens in the code editor Osiris
   ships (ADR 0016).
-- Deleting a Conversation erases it from the Engine and the Harness log, and
-  asks first. What it did stays done.
+- Deleting a Conversation erases it from the Engine, the Harness log and the
+  Osiris tools' record, and asks first. What it did stays done.
 - The admin password goes to sudo only: never to a model, the log or a file.
   Every command asks again.
 - The Default and Fallback models are settings, never code. The Harness falls
