@@ -1,9 +1,8 @@
 """The Osiris tool server: what the Harness's model may ask Osiris to do.
 
 It speaks MCP over stdio, and the Harness registers it with the Engine when it
-starts. Every call still raises a permission request in the Engine, which the
-Harness decides by Action tier; the annotations here only tell a client which
-tools are looks.
+starts. The Engine's permission rules decide which calls ask (ADR 0020); the
+annotations here only tell a client which tools are looks.
 """
 
 from __future__ import annotations
