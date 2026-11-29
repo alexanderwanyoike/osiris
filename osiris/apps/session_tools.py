@@ -7,10 +7,13 @@ by it.
 
 from __future__ import annotations
 
+import functools
+from collections.abc import Callable
 from contextvars import ContextVar
 from typing import Any, Protocol
 
 from mcp.server.mcpserver import Context, MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, InputRequiredResult
 
 #: Where the Engine names, on each tool call, the session it makes it for.
@@ -65,3 +68,19 @@ class Logged:
     def write(self, kind: str, **fields: object) -> None:
         session = _asking.get()
         self._log.write(kind, **({"session": session} if session else {}), **fields)
+
+
+def explained_by[**P, R](
+    errors: tuple[type[Exception], ...], tool: Callable[P, R]
+) -> Callable[P, R]:
+    """``tool``, giving the model any of ``errors`` with its reason; the SDK
+    withholds the reason of any exception that is not a ToolError."""
+
+    @functools.wraps(tool)
+    def call(*args: P.args, **kwargs: P.kwargs) -> R:
+        try:
+            return tool(*args, **kwargs)
+        except errors as error:
+            raise ToolError(str(error)) from error
+
+    return call
