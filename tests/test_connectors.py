@@ -112,10 +112,17 @@ def test_only_connected_servers_are_offered_and_not_osiris_own() -> None:
         "tracker": State("needs_auth", "sign in", "mcp-tracker"),
         "files": State("disabled"),
         "osiris": State("connected"),
+        "osiris_harness": State("connected"),
     }
-    assert offered_servers(states, own="osiris") == [
-        Entry("connector", "wiki", "wiki", "MCP server")
-    ]
+    assert offered_servers(states) == [Entry("connector", "wiki", "wiki", "MCP server")]
+
+
+def test_the_persons_servers_leave_out_both_of_osiris_own() -> None:
+    from osiris.harness.connectors import State, theirs
+
+    wiki = State("connected")
+    states = {"wiki": wiki, "osiris": wiki, "osiris_harness": wiki}
+    assert theirs(states) == {"wiki": wiki}
 
 
 def test_a_typed_command_is_split_as_a_shell_would_without_running_one() -> None:
