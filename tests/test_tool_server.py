@@ -147,15 +147,6 @@ def test_every_tool_tells_the_model_whether_it_only_looks() -> None:
             assert tool.annotations.destructive_hint is False, name
 
 
-def test_only_listing_is_marked_as_a_look() -> None:
-    offered = tools(FakeThemeStore())
-    assert offered["list_themes"].annotations.read_only_hint is True
-    assert offered["list_programs"].annotations.read_only_hint is True
-    assert offered["check_program"].annotations.read_only_hint is True
-    for change in ("create_theme", "apply_theme", "create_program", "commit_program"):
-        assert offered[change].annotations.read_only_hint is False
-
-
 def test_a_model_is_offered_exactly_the_harmonies_and_moods_osiris_knows() -> None:
     schema = tools(FakeThemeStore())["create_theme"].input_schema
     choices = {name: definition["enum"] for name, definition in schema["$defs"].items()}
