@@ -304,3 +304,25 @@ def test_a_clock_stepped_back_never_reorders_the_logs_own_lines() -> None:
     subject.write("sent", session="ses_1", text="and warmer")
     subject.write("changed", session="ses_1", summary="Made Ember", undo=None)
     assert subject.changes_by_question("ses_1") == [[], [Change("Made Ember", None)]]
+
+
+def test_a_recorded_change_shows_in_no_other_conversation() -> None:
+    subject, tools = with_the_record(FakeFileSystem())
+    subject.write("sent", session="ses_1", text="make it calm")
+    subject.write("sent", session="ses_2", text="build a timer")
+    tools.write("changed", session="ses_1", summary="Made Calm", undo=None)
+    assert subject.changes_by_question("ses_1") == [[Change("Made Calm", None)]]
+    assert subject.changes_by_question("ses_2") == [[]]
+
+
+def test_changes_logged_before_the_record_existed_still_show() -> None:
+    """The Osiris tools wrote into the log itself before they kept a record."""
+    subject, tools = with_the_record(FakeFileSystem())
+    subject.write("sent", session="ses_1", text="make it calm")
+    subject.write("changed", session="ses_1", summary="Made Calm", undo=None)
+    subject.write("sent", session="ses_1", text="and warmer")
+    tools.write("changed", session="ses_1", summary="Made Ember", undo=None)
+    assert subject.changes_by_question("ses_1") == [
+        [Change("Made Calm", None)],
+        [Change("Made Ember", None)],
+    ]
