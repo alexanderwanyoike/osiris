@@ -158,8 +158,6 @@ has the details and how to boot the result in QEMU.
 
 Osiris is alpha. Missing so far:
 
-- Installed systems get Arch updates, but not Osiris updates yet: there is no
-  Osiris package repository online.
 - Apps the agent writes run with your full user permissions; they are not
   sandboxed. Osiris tells you this before you install one.
 - Changing the shape of the desktop (window style, panel and dock layout), not

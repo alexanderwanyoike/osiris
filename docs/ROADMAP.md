@@ -160,6 +160,5 @@ rolled back if an update goes wrong, and listens on nothing it does not need.
 - No reproducible-build infrastructure (Nix-style). archiso is enough.
 - No manual partitioning in the installer. Encrypting beside a shared EFI
   system partition waits on archinstall supporting an encrypted /boot.
-- No hosted package repository until P4.1. The medium carries Osiris's own:
-  the `osiris` package and what it bundles because no official repository has
-  it (Plank Reloaded). Nothing depends on the AUR.
+- Nothing depends on the AUR. What no official repository has (the `osiris`
+  package and Plank Reloaded) comes from Osiris's own repository (P4.1).
