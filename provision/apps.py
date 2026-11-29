@@ -7,6 +7,7 @@ Covers the parts that are configuration rather than packages:
   * ghostty: a config naming the theme the engine writes
   * fastfetch configured to show the Osiris logo
   * Chromium named the default browser
+  * the menu folder installed Programs put their entries in
 
 oh-my-zsh is not packaged in any official repository, so it is cloned to
 /usr/share/oh-my-zsh and owned by us - the same shape as shipping it in an
@@ -152,6 +153,15 @@ def install_branding_assets(repo: str) -> None:
         print(f"  installed {BRANDING_DIR}/{dest}")
 
 
+def make_programs_menu_folder() -> None:
+    """The folder installed Programs put their menu entries in, in /etc/skel and
+    for existing users. Cinnamon watches it only if it exists when the session
+    starts, so the first Program installed would otherwise not appear."""
+    for home in ["/etc/skel"] + [p.pw_dir for p in homes.desktop_users()]:
+        owner = None if home == "/etc/skel" else homes.owner_of(home)
+        homes.makedirs(os.path.join(home, ".local", "share", "applications"), owner)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true",
@@ -169,6 +179,7 @@ def main() -> None:
     configure_shell()
     configure_terminal()
     configure_apps()
+    make_programs_menu_folder()
     print("APPS_CONFIGURED")
 
 
