@@ -4,10 +4,10 @@ name: CI
 # around 8GB of scratch space; it has no business in a pull request check and
 # is run from a development machine instead.
 #
-# Markdown alone never runs it, except under osiris/, where the .md files are
-# prompts and skills that ship and are tested. "**" may not match paths that
-# start with a dot, so those are named. Nothing requires this check: a skipped
-# workflow leaves a required check pending and would block the merge.
+# Markdown under osiris/ ships as prompts and skills and is tested, so it
+# still runs CI. "**" may not match paths that start with a dot, so those are
+# named. Do not make this a required check, because a skipped workflow leaves
+# it pending and blocks the merge.
 on:
   push:
     branches: [main, dev, "refactor/**", "feature/**", "fix/**", "docs/**"]
