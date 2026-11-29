@@ -41,10 +41,14 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["osiris*", "thoth*"]
+# Only osiris is installed. The checks here still find thoth from the
+# repository root.
+include = ["osiris*"]
 
 [tool.setuptools.package-data]
 "osiris.resources" = ["**/*"]
+# PEP 561: osiris ships inline types.
+"osiris" = ["py.typed"]
 
 # --------------------------------------------------------------------------- #
 
