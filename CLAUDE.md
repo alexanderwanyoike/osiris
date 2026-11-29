@@ -71,7 +71,7 @@ Osiris ships no GTK theme, no icon set and no desktop component of its own.
 Each would be a permanent maintenance cost against a moving upstream, and the
 packaged options are good. When a feature seems to need one of those, the
 answer is almost always to configure or generate against what upstream already
-ships. See docs/THEMING.md. The rule is about the desktop: TV mode is Osiris's
+ships. See docs/THEMING.md. The rule is about the desktop. TV mode is Osiris's
 own big-screen menu (docs/adr/0022).
 
 ### Never hand-roll critical system machinery
