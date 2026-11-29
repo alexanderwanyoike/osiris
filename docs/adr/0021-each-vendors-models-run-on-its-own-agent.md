@@ -30,10 +30,14 @@ the Python Agent SDK for Claude.
   the Engine of the account's **Provider**.
 - A Conversation runs on one Engine for its whole life. The model picker shows
   only models of that Engine.
-- Osiris names the actions (read, edit, list, find, search, fetch, search the
-  web, run a command). Each Engine adapter translates its own tool names into
-  them. An action it cannot name asks, even where its rules would allow it;
-  **Auto mode** answers it like any other.
+- Osiris names the actions, such as read, edit, run a command, ask a question,
+  use a skill, start a subagent and update the task list. Osiris's own tools
+  keep their names. Each Engine adapter translates its tool names into these.
+- An action Osiris cannot name asks. The Claude Code adapter checks every call
+  before it runs, so this holds even where Claude Code's rules allow it.
+  opencode raises only what its rules ask about, so its careful starting rules
+  ask about anything they do not list. **Auto mode** answers these like any
+  other.
 - Claude Code is not bundled on the ISO, and Osiris does not ship the copy the
   Agent SDK carries inside it. The adapter points the SDK at the person's own
   `claude`. Claude Code is installed when the person asks, with Anthropic's own

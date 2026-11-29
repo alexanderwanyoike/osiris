@@ -63,6 +63,6 @@ looks.
 
 ## Note: amended by ADR 0021
 
-There can be an Engine per vendor, each with its own rules. An action an Engine
-cannot name for Osiris asks even where its rules allow it, and careful
-starting rules are written only for opencode (ADR 0021).
+There can be an Engine per vendor, each with its own rules. An action Osiris
+cannot name asks, and ADR 0021 says how each Engine makes it ask. Careful
+starting rules are written only for opencode.
