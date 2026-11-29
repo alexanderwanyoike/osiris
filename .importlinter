@@ -117,3 +117,19 @@ forbidden_modules =
     mcp
 ignore_imports =
     osiris.apps.tool_server -> mcp
+
+[importlinter:contract:osiris-tools-use-no-harness]
+name = The Osiris tools use none of the Harness's code
+type = forbidden
+source_modules =
+    osiris.apps.tool_server
+forbidden_modules =
+    osiris.harness
+ignore_imports =
+    # Each goes before the Harness moves to its own repository, which cannot
+    # leave the Osiris tools needing its code.
+    osiris.apps.tool_server -> osiris.harness.connectors
+    osiris.apps.tool_server -> osiris.harness.log
+    osiris.apps.tool_server -> osiris.harness.media.error
+    osiris.apps.tool_server -> osiris.harness.media.pictures
+    osiris.apps.tool_server -> osiris.harness.proposals
