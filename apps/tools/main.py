@@ -8,6 +8,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
+# /usr/bin/osiris-tools runs this with runpy, which leaves this folder off the
+# path; the adapters beside it are imported from here.
+sys.path.insert(0, HERE)
 for candidate in ("/usr/share/osiris/lib", REPO):
     if os.path.isdir(os.path.join(candidate, "osiris")):
         sys.path.insert(0, candidate)
