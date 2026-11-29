@@ -70,8 +70,8 @@ One JSON file per theme in `shell/themes/<name>.json`.
 }
 ```
 
-The `ui` block and `requires` describe shape, not colour: under P3.2 they move
-out of the theme into **Skins** (see CONTEXT.md).
+The `ui` block and `requires` describe shape, not colour; they belong
+to **Skins** (see CONTEXT.md).
 
 Two fields matter more than they look:
 

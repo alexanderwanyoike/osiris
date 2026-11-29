@@ -627,7 +627,7 @@ class Drawer(Gtk.ApplicationWindow):
         self.canvas_toggle.set_active(True)
 
     def _canvas_toggled(self, toggle) -> None:
-        # As in the prototype: the Canvas takes the sidebar's room.
+        # The Canvas takes the sidebar's room.
         self._show_canvas_if_toggled()
         self.sidebar_toggle.set_active(not toggle.get_active())
 
