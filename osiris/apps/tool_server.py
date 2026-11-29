@@ -23,7 +23,6 @@ from osiris.harness.connectors import OWN_TOOLS
 from osiris.harness.log import HarnessLog
 from osiris.harness.media.error import MediaError
 from osiris.harness.media.pictures import Pictures
-from osiris.harness.proposals import ProposalError, plain
 from osiris.programs.programs import FOLLOW_THEME, ProgramError, Programs
 from osiris.skins.imports import UnusableDownload
 from osiris.skins.pack import SkinpackError
@@ -151,7 +150,6 @@ EXPLAINED = (
     SkinpackError,
     UnusableDownload,
     WallpaperError,
-    ProposalError,
     MediaError,
 )
 
@@ -269,7 +267,6 @@ def server(
     skins: SkinStore | None = None,
     pictures: Pictures | None = None,
     auto_mode: bool = False,
-    skill_taken: Callable[[str], bool] = lambda _name: False,
 ) -> MCPServer:
     """The tools, acting on ``store``; every change they make is written to
     ``log`` with the step that undoes it."""
@@ -420,44 +417,10 @@ def server(
 
     _wallpaper_tool(tools, store, wallpapers, logged)
     _pair_tools(tools, store, logged)
-    _propose_tool(tools, logged, skill_taken)
     if skins is not None:
         _skin_tools(tools, skins, logged)
     _picture_tool(tools, store, pictures, logged)
     return tools
-
-
-def _propose_tool(
-    tools: MCPServer, logged: Logged, taken: Callable[[str], bool]
-) -> None:
-    # A look, because it changes nothing until the person keeps the skill.
-    @tools.tool(annotations=LOOK)
-    @explained
-    def propose_skill(name: str, description: str, body: str) -> str:
-        """Propose a skill: how to do a kind of task again, worked out while
-        doing it. The person reads it in full and keeps it or not; nothing is
-        written until they keep it. Propose one only after a long or hard
-        task whose way of working is worth keeping, and say so in a line.
-
-        name: its id, lower-case words joined by hyphens: "tidy-imports".
-        description: one line saying when to use it.
-        body: the skill itself, in Markdown: the steps, checks and pitfalls.
-        """
-        if not plain(name):
-            raise ProposalError(
-                f"{name!r} cannot name a skill: use lower-case words joined by "
-                "hyphens, such as tidy-imports."
-            )
-        if taken(name):
-            raise ProposalError(
-                f"There is already a skill called {name}; propose it under another "
-                "name."
-            )
-        logged.write("proposed-skill", name=name, description=description, body=body)
-        return (
-            f"Proposed the {name} skill. The person will read it and keep it or "
-            "not; do not write it yourself."
-        )
 
 
 def _picture_tool(

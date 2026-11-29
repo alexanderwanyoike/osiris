@@ -134,4 +134,3 @@ ignore_imports =
     osiris.apps.tool_server -> osiris.harness.log
     osiris.apps.tool_server -> osiris.harness.media.error
     osiris.apps.tool_server -> osiris.harness.media.pictures
-    osiris.apps.tool_server -> osiris.harness.proposals

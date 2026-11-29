@@ -24,7 +24,6 @@ from osiris.harness.media.connected import ConnectedFal  # noqa: E402
 from osiris.harness.media.fal import FalImages  # noqa: E402
 from osiris.harness.media.key import fal_key  # noqa: E402
 from osiris.harness.media.pictures import Pictures  # noqa: E402
-from osiris.harness.proposals import SKILLS  # noqa: E402
 from osiris.harness.trust import auto_mode_on  # noqa: E402
 from osiris.platform import (  # noqa: E402
     RealFileSystem,
@@ -47,5 +46,4 @@ if __name__ == "__main__":
     server(EngineStore(), programs, HarnessLog(files, home / LOG_FILE), wallpapers,
            skins=EngineSkinStore(),
            pictures=Pictures(fal, files, home, catalog),
-           auto_mode=auto_mode_on(files, home),
-           skill_taken=lambda name: files.exists(home / SKILLS / name)).run()
+           auto_mode=auto_mode_on(files, home)).run()
