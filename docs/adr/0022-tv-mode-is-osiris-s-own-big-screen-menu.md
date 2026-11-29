@@ -35,7 +35,9 @@ and a small backend.
   Theme's colours. It never touches the system itself.
 - Every TV Skin uses the same set of Theme colour names, so switching the
   Theme keeps the Skin and switching the Skin keeps the Theme.
-- The Harness makes TV Skins when asked. Each one is the person's code in `~/Code`.
+- The Harness makes TV Skins when asked. Each one is the person's code in
+  `~/Code`, so it is a **Program** (ADR 0017). A TV Skin from someone else
+  needs that ADR's trust story; sharing them is not decided here.
 
 ## Consequences
 
