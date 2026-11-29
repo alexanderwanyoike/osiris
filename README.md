@@ -180,7 +180,6 @@ mypy and import-linter in CI, and the GTK apps are tested headless under Xvfb.
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | The stack and why each piece was chosen |
 | [THEMING.md](docs/THEMING.md) | How Themes work, how to write one, how the creator works |
 | [HARNESS.md](docs/HARNESS.md) | The agent (the Harness, in the code): its tools, what it may do, and why |
-| [PROGRAMS.md](docs/PROGRAMS.md) | How Osiris builds, tries and installs Programs |
 | [INSTALLER.md](docs/INSTALLER.md) | Building the ISO, the install flow, the guardrails |
 | [DEVELOPMENT.md](docs/DEVELOPMENT.md) | Working on Osiris: the VM, the loop, the traps |
 | [CONTEXT.md](CONTEXT.md) | The project's language: Theme, Skin, Harness, Program and the rest |
