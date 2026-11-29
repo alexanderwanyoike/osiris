@@ -13,7 +13,7 @@ type = layers
 layers =
     osiris.apps
     osiris.iso | osiris.provision | osiris.themes | osiris.skins | osiris.harness | osiris.programs
-    osiris.resources
+    osiris.resources | osiris.records
     osiris.platform
     osiris.model
 
