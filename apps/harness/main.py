@@ -70,6 +70,7 @@ from osiris.apps.user_css import UserCss  # noqa: E402
 from osiris.harness import admin  # noqa: E402
 from osiris.harness.changes import credit_shell_commits, file_changes  # noqa: E402
 from osiris.harness.connectors import (  # noqa: E402
+    HARNESS_TOOLS,
     OWN_TOOLS as TOOLS,
     Connector,
     Servers,
@@ -157,6 +158,7 @@ UNTITLED = "New conversation"
 
 #: Run by the Engine for every session; it acts through the theme engine.
 TOOL_SERVER = os.path.join(HERE, "tool_server.py")
+HARNESS_TOOL_SERVER = os.path.join(HERE, "harness_tools.py")
 
 DRAWER_BUS = "dev.osiris.HarnessDrawer"
 DRAWER_PATH = "/dev/osiris/HarnessDrawer"
@@ -1774,7 +1776,9 @@ class Application(Adw.Application):
                 self.log = HarnessLog(files, me.home / LOG_FILE)
                 self.harness = Harness(engine, self.log, self.models.default,
                                        directory=me.home,
-                                       tools=((TOOLS, [sys.executable, TOOL_SERVER]),),
+                                       tools=((TOOLS, [sys.executable, TOOL_SERVER]),
+                                              (HARNESS_TOOLS,
+                                               [sys.executable, HARNESS_TOOL_SERVER])),
                                        auto_mode=lambda: auto_mode_on(
                                            self.files, self.home))
                 self.accounts = OpencodeAccounts(UrllibClient(), service)
