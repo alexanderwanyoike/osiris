@@ -252,6 +252,8 @@ osiris/apps/tool_server       the Osiris tools as an MCP server, each with its A
 osiris/apps/harness_tools     the Harness's own tools, such as proposing a skill, and what
                               auto mode lets run
 osiris/apps/session_tools     a tool server that knows which session made each call
+osiris/apps/picture_tools     the picture tools, among the Harness's own: they need its image
+                              model, and check the Theme before anything is painted
 osiris/themes/actions         what the tools do with Themes, behind osiris/themes/store
 apps/harness/tool_server.py   runs the tool server on stdio over the theme engine
 apps/harness/harness_tools.py runs the Harness's own tools on stdio
@@ -276,6 +278,12 @@ question the Harness asks whether `osiris` and `osiris_harness` still run
 there and attaches again only the one that does not. The timeout is left as
 it is, since turning it off would keep every folder's servers running until
 the Engine restarts.
+
+The picture tools (`find_image_models`, `set_default_image_model`,
+`make_picture_theme` and `paint_theme_wallpaper`) are among the Harness's own
+tools, `osiris_harness`, because painting needs the person's image model and
+FAL key; they change Themes through `osiris/themes/actions` as the Osiris
+tools do.
 
 | Tool | Action tier | What it does | Logged step to reverse it |
 |---|---|---|---|
