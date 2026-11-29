@@ -125,10 +125,10 @@ from osiris.harness.status import Status, status_of  # noqa: E402
 from osiris.harness.style import ring_colours, token_colours  # noqa: E402
 from osiris.harness.settings import Models, load_models, save_models  # noqa: E402
 from osiris.harness.trust import auto_mode_on, turn_auto_mode  # noqa: E402
-from osiris.records.tools import RECORD_FILE, ToolRecord  # noqa: E402
 from osiris.harness.unread import Unread  # noqa: E402
 from osiris.programs.programs import ProgramError, Programs  # noqa: E402
 from osiris.provision.upgrade import Upgrade  # noqa: E402
+from osiris.records.tools import RECORD_FILE, ToolRecord  # noqa: E402
 from osiris.platform import (  # noqa: E402
     CommandError,
     HttpError,
@@ -1774,7 +1774,6 @@ class Application(Adw.Application):
                 # A restarted service has a new password, so the Harness is
                 # rebuilt around the new connection; the next question opens
                 # a new session.
-                # The Osiris tools keep their own record, read as part of it.
                 self.log = HarnessLog(files, me.home / LOG_FILE, records=(
                     ToolRecord(files, me.home / RECORD_FILE),))
                 self.harness = Harness(engine, self.log, self.models.default,
