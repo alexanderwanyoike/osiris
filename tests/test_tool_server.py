@@ -96,7 +96,6 @@ def test_the_server_offers_the_theme_and_program_actions_and_nothing_else() -> N
         "commit_program",
         "check_program",
         "make_wallpaper",
-        "propose_skill",
     }
 
 
@@ -108,7 +107,6 @@ LOOKS = {
     "find_image_models",
     "list_skins",
     "check_skin",
-    "propose_skill",
 }
 
 
@@ -140,7 +138,7 @@ def every_tool() -> dict[str, Any]:
 
 def test_every_tool_tells_the_model_whether_it_only_looks() -> None:
     offered = every_tool()
-    assert len(offered) == 22
+    assert len(offered) == 21
     assert offered.keys() >= LOOKS
     for name, tool in offered.items():
         looks = name in LOOKS
