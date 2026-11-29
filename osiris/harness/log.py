@@ -41,9 +41,10 @@ def _made_by(change: Mapping[str, Any], asking: str) -> str:
 def _in_time_order(
     sources: Sequence[list[dict[str, Any]]],
 ) -> list[tuple[dict[str, Any], int]]:
-    """Every entry with the index of the source it came from, in time order.
-    Merged, never sorted, so each source keeps its own order even when a clock
-    stepped back, and entries from one instant come in the sources' order."""
+    """Every entry with the index of the source it came from, merged by time.
+    Merged, never sorted, so each source keeps the order it was written in even
+    when a clock stepped back, and entries from one instant come in the
+    sources' order."""
     tagged = [[(entry, at) for entry in entries] for at, entries in enumerate(sources)]
     return list(heapq.merge(*tagged, key=lambda pair: str(pair[0]["time"])))
 
@@ -103,7 +104,7 @@ class HarnessLog:
         each record: what its questions show, by the same rule (_made_by), so
         an entry naming no session goes with the question asked last before
         it, in whichever file that is."""
-        sources = [self._lines.entries(), *(r.entries() for r in self._records)]
+        sources = self._sources()
         kept: list[list[dict[str, Any]]] = [[] for _ in sources]
         asking = ""
         for entry, source in _in_time_order(sources):
@@ -127,10 +128,11 @@ class HarnessLog:
         )
 
     def _entries(self) -> list[dict[str, Any]]:
-        if not self._records:
-            return self._lines.entries()
-        sources = [self._lines.entries(), *(r.entries() for r in self._records)]
-        return [entry for entry, _source in _in_time_order(sources)]
+        return [entry for entry, _source in _in_time_order(self._sources())]
+
+    def _sources(self) -> list[list[dict[str, Any]]]:
+        """The log's own entries first, then each record's."""
+        return [self._lines.entries(), *(r.entries() for r in self._records)]
 
     def asked_at(self, session: str) -> datetime | None:
         """When the session was last asked a question."""
