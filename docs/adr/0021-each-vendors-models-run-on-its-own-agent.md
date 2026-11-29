@@ -68,5 +68,5 @@ Python Agent SDK for Claude, Antigravity over ACP for Gemini.
 - A cross-Engine **Fallback model** is not built; failures say why instead.
 - Anthropic's pages also say products built on the Agent SDK should use API
   keys. Osiris reads that as aimed at products that handle a person's login,
-  which Osiris does not. If Anthropic says otherwise, the Claude Engine falls
-  back to an API key the person enters.
+  which Osiris does not. If Anthropic says otherwise, this decision is
+  revisited for Claude.
