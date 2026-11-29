@@ -97,6 +97,8 @@ def main() -> None:
 
     print("installing the thoth package")
     package = os.path.join(args.repo, "thoth")
+    if not os.path.isdir(package):
+        sys.exit(f"missing {package}")
     target = os.path.join(LIB_DIR, "thoth")
     if os.path.isdir(target):
         shutil.rmtree(target)
