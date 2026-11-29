@@ -7,7 +7,6 @@ by it.
 
 from __future__ import annotations
 
-from collections.abc import Callable
 from contextvars import ContextVar
 from typing import Any, Protocol
 
@@ -29,11 +28,17 @@ def _session_of(context: Context | None) -> str | None:
     return session if isinstance(session, str) else None
 
 
-class SessionTools(MCPServer):
-    """Keeps, for the length of each call, the session that made it."""
+class Log(Protocol):
+    def write(self, kind: str, **fields: object) -> None: ...
 
-    #: Told each tool's name as its call starts; set once the log is known.
-    on_call: Callable[[str], None] | None = None
+
+class SessionTools(MCPServer):
+    """Keeps, for the length of each call, the session that made it, and logs
+    each call as it starts. Only warnings reach the Engine's output."""
+
+    def __init__(self, name: str, log: Log, instructions: str) -> None:
+        super().__init__(name, instructions=instructions, log_level="WARNING")
+        self.logged = Logged(log)
 
     async def call_tool(
         self,
@@ -43,15 +48,12 @@ class SessionTools(MCPServer):
     ) -> CallToolResult | InputRequiredResult:
         token = _asking.set(_session_of(context))
         try:
-            if self.on_call is not None:
-                self.on_call(name)
+            # Said here, by the server that runs it, so the Harness shows every
+            # call however the model's code reached it.
+            self.logged.write("ran", tool=f"{self.name}_{name}")
             return await super().call_tool(name, arguments, context)
         finally:
             _asking.reset(token)
-
-
-class Log(Protocol):
-    def write(self, kind: str, **fields: object) -> None: ...
 
 
 class Logged:

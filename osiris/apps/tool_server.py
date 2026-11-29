@@ -254,15 +254,8 @@ def server(
 ) -> MCPServer:
     """The tools, acting on ``store``; every change they make is written to
     ``log`` with the step that undoes it."""
-    logged = Logged(log)
-    tools = SessionTools(
-        NAME,
-        instructions=INSTRUCTIONS,
-        log_level="WARNING",
-    )
-    # Said here, by the server that runs it, so the Harness shows every call
-    # however the model's code reached it.
-    tools.on_call = lambda name: logged.write("ran", tool=f"{NAME}_{name}")
+    tools = SessionTools(NAME, log, INSTRUCTIONS)
+    logged = tools.logged
 
     @tools.tool(annotations=LOOK)
     @explained

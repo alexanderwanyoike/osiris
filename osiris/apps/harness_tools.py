@@ -8,7 +8,7 @@ from collections.abc import Callable
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from osiris.apps.session_tools import Logged, SessionTools
+from osiris.apps.session_tools import SessionTools
 from osiris.harness.connectors import HARNESS_TOOLS
 from osiris.harness.log import HarnessLog
 from osiris.harness.proposals import plain
@@ -30,11 +30,8 @@ def server(
     skill_taken: Callable[[str], bool] = lambda _name: False,
     auto_mode: bool = False,
 ) -> SessionTools:
-    logged = Logged(log)
-    tools = SessionTools(
-        HARNESS_TOOLS, instructions=REACH[auto_mode], log_level="WARNING"
-    )
-    tools.on_call = lambda name: logged.write("ran", tool=f"{HARNESS_TOOLS}_{name}")
+    tools = SessionTools(HARNESS_TOOLS, log, REACH[auto_mode])
+    logged = tools.logged
 
     # A look, because it changes nothing until the person keeps the skill.
     @tools.tool(annotations=ToolAnnotations(read_only_hint=True))
