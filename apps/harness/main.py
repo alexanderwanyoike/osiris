@@ -66,11 +66,11 @@ from skills_tab import SkillsTab  # noqa: E402
 from terminal import Terminal  # noqa: E402
 
 from osiris.apps.user_css import UserCss  # noqa: E402
-from osiris.apps.tool_server import NAME as TOOLS  # noqa: E402
 
 from osiris.harness import admin  # noqa: E402
 from osiris.harness.changes import credit_shell_commits, file_changes  # noqa: E402
 from osiris.harness.connectors import (  # noqa: E402
+    OWN_TOOLS as TOOLS,
     Connector,
     Servers,
     State as ConnectorState,
