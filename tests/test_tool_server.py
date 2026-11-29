@@ -141,10 +141,11 @@ def every_tool() -> dict[str, Any]:
 def test_every_tool_tells_the_model_whether_it_only_looks() -> None:
     offered = every_tool()
     assert len(offered) == 22
+    assert offered.keys() >= LOOKS
     for name, tool in offered.items():
-        assert tool.annotations.read_only_hint is (name in LOOKS), name
-        if name not in LOOKS:
-            assert tool.annotations.destructive_hint is False, name
+        looks = name in LOOKS
+        assert tool.annotations.read_only_hint is looks, name
+        assert tool.annotations.destructive_hint is (None if looks else False), name
 
 
 def test_a_model_is_offered_exactly_the_harmonies_and_moods_osiris_knows() -> None:
