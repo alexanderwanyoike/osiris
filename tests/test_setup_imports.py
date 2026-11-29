@@ -41,10 +41,7 @@ def test_no_osiris_entry_point_imports_the_harness() -> None:
     users = [
         str(path.relative_to(root))
         for path in sorted(entry_points)
-        if any(
-            name == "osiris.harness" or name.startswith("osiris.harness.")
-            for name in imported(path)
-        )
+        if any(name == "thoth" or name.startswith("thoth.") for name in imported(path))
     ]
     assert users == []
 
