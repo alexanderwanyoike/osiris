@@ -15,7 +15,7 @@ from gi.repository import Adw, Gtk, Pango  # noqa: E402
 
 from osiris.harness.accounts import SignIn, SignInState  # noqa: E402
 from osiris.harness.connectors import (  # noqa: E402
-    OWN_TOOLS,
+    OWN_SERVERS,
     Connector,
     State,
     connector_of,
@@ -109,7 +109,7 @@ class ConnectorsPage(Gtk.Box):
         self.add.set_visible(False)
 
     def _finish(self) -> None:
-        if self.name.get_text().strip() == OWN_TOOLS:
+        if self.name.get_text().strip() in OWN_SERVERS:
             self._say("Osiris uses that name for its own tools; give this one "
                       "another.")
             return
