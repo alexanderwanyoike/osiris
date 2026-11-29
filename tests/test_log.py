@@ -287,3 +287,20 @@ def test_a_record_entry_naming_no_session_goes_with_the_conversation_before_it()
     subject.forget("ses_1")
     assert tools.entries() == []
     assert subject.changes_by_question("ses_0") == [[]]
+
+
+def test_a_clock_stepped_back_never_reorders_the_logs_own_lines() -> None:
+    """A clock can step back, after a suspend or a time correction; the log's
+    own lines stay in the order they were written."""
+    seconds = iter([0, 10, 5])
+
+    def clock() -> datetime:
+        return datetime(2026, 11, 29, 12, 0, next(seconds), tzinfo=UTC)
+
+    files = FakeFileSystem()
+    tools = ToolRecord(files, HOME / RECORD_FILE)
+    subject = HarnessLog(files, HOME / LOG_FILE, clock=clock, records=(tools,))
+    subject.write("sent", session="ses_1", text="make it calm")
+    subject.write("sent", session="ses_1", text="and warmer")
+    subject.write("changed", session="ses_1", summary="Made Ember", undo=None)
+    assert subject.changes_by_question("ses_1") == [[], [Change("Made Ember", None)]]
