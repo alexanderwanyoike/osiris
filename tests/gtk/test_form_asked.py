@@ -3,9 +3,9 @@ answer reaches the Engine (the question tool hung without one)."""
 
 from __future__ import annotations
 
-from osiris.harness.engine import Choice, FormAsked, FormField
-from osiris.harness.status import Status
 from osiris.platform import HttpError
+from thoth.engine import Choice, FormAsked, FormField
+from thoth.status import Status
 
 from .test_form_card import choice, send
 from .test_side_by_side import app, asked, heard

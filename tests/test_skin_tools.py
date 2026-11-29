@@ -12,13 +12,13 @@ import pytest
 from mcp.server.mcpserver.exceptions import ToolError
 
 from osiris.apps.tool_server import INSTRUCTIONS, server
-from osiris.harness.log import LOG_FILE, HarnessLog
 from osiris.platform import FakeFileSystem, FakeRunner
 from osiris.programs.programs import Programs
 from osiris.skins.imports import UnusableDownload
 from osiris.skins.store import FakeSkinStore
 from osiris.themes.store import FakeThemeStore
 from osiris.themes.wallpapers import UserWallpapers
+from thoth.log import LOG_FILE, HarnessLog
 
 HOME = Path("/home/tester")
 

@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from osiris.harness.media.key import fal_key
-from osiris.harness.media.limit_setting import daily_limit
 from tests.gtk.conftest import now, texts
 from tests.gtk.test_providers_page import FakeAccounts
 from tests.test_harness import HOME
+from thoth.media.key import fal_key
+from thoth.media.limit_setting import daily_limit
 
 from .test_drawer import drawer
 from .test_side_by_side import app

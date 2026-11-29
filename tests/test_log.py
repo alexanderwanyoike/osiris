@@ -8,9 +8,9 @@ from datetime import UTC, datetime
 from itertools import count
 from pathlib import Path
 
-from osiris.harness.log import LOG_FILE, Change, HarnessLog
 from osiris.platform import FakeFileSystem
 from osiris.records.tools import RECORD_FILE, ToolRecord
+from thoth.log import LOG_FILE, Change, HarnessLog
 
 HOME = Path("/home/tester")
 
@@ -208,7 +208,7 @@ def test_a_change_goes_to_the_question_of_the_session_that_made_it() -> None:
 
 
 def test_each_question_gets_back_the_skills_proposed_while_answering_it() -> None:
-    from osiris.harness.proposals import Proposal
+    from thoth.proposals import Proposal
 
     subject = log()
     subject.write("sent", session="ses_1", text="tidy my imports")

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from osiris.harness.engine import Choice, FormAsked, FormField, PastTurn, ToolRequested
 from tests.test_harness import GPT
+from thoth.engine import Choice, FormAsked, FormField, PastTurn, ToolRequested
 
 from .test_form_card import choice, send
 from .test_side_by_side import app, asked

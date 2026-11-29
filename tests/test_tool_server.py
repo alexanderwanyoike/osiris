@@ -15,7 +15,6 @@ from mcp.server.mcpserver import Context, MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
 from osiris.apps.tool_server import INSTRUCTIONS, server
-from osiris.harness.log import LOG_FILE, Change, HarnessLog
 from osiris.platform import FakeFileSystem, FakeRunner
 from osiris.platform.process import Result
 from osiris.programs.manifest import MANIFEST_FILE
@@ -23,6 +22,7 @@ from osiris.programs.programs import Programs
 from osiris.skins.store import FakeSkinStore
 from osiris.themes.store import FakeThemeStore
 from osiris.themes.wallpapers import UserWallpapers
+from thoth.log import LOG_FILE, Change, HarnessLog
 
 HARBOUR = {
     "label": "Harbour",

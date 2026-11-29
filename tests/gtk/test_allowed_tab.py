@@ -7,7 +7,7 @@ from pathlib import Path
 
 from gi.repository import Gtk
 
-from osiris.harness.saved_rules import SavedRule
+from thoth.saved_rules import SavedRule
 
 from .conftest import now, texts, widgets
 

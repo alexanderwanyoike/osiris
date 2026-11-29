@@ -9,8 +9,9 @@ from dataclasses import asdict, dataclass
 from enum import Enum
 from pathlib import Path
 
-from osiris.harness.admin import Request
-from osiris.harness.engine import (
+from osiris.platform import HttpError
+from thoth.admin import Request
+from thoth.engine import (
     Answered,
     Engine,
     Event,
@@ -26,10 +27,9 @@ from osiris.harness.engine import (
     ToolCalled,
     ToolRequested,
 )
-from osiris.harness.log import HarnessLog
-from osiris.harness.picker import Reference
-from osiris.harness.titles import title_of
-from osiris.platform import HttpError
+from thoth.log import HarnessLog
+from thoth.picker import Reference
+from thoth.titles import title_of
 
 #: Passed to the model with every action the person denies.
 REFUSED = (

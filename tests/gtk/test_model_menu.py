@@ -1,14 +1,14 @@
 """The model menu under the message box (#222): a search, about eight rows
 that scroll, each model with its maker's icon, and Providers pinned below.
-What it lists and in what order is osiris/harness/model_menu.py's."""
+What it lists and in what order is thoth/model_menu.py's."""
 
 from __future__ import annotations
 
 from gi.repository import Gdk, Gtk
 from model_menu import ModelMenu
 
-from osiris.harness.accounts import ModelInfo
-from osiris.harness.engine import ModelRef
+from thoth.accounts import ModelInfo
+from thoth.engine import ModelRef
 
 
 def model(provider: str, name: str, family: str = "") -> ModelInfo:

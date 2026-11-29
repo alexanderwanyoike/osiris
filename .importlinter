@@ -4,15 +4,18 @@
 # future changes.
 
 [importlinter]
-root_package = osiris
+root_packages =
+    osiris
+    thoth
 include_external_packages = True
 
 [importlinter:contract:layers]
 name = Layers point downwards only
 type = layers
 layers =
+    thoth
     osiris.apps
-    osiris.iso | osiris.provision | osiris.themes | osiris.skins | osiris.harness | osiris.programs
+    osiris.iso | osiris.provision | osiris.themes | osiris.skins | osiris.programs
     osiris.resources | osiris.records
     osiris.platform
     osiris.model
@@ -28,7 +31,7 @@ forbidden_modules =
     osiris.provision
     osiris.themes
     osiris.skins
-    osiris.harness
+    thoth
     osiris.iso
     osiris.apps
     subprocess
@@ -43,7 +46,7 @@ source_modules =
     osiris.resources
     osiris.themes
     osiris.skins
-    osiris.harness
+    thoth
     osiris.programs
     osiris.provision
     osiris.iso
@@ -63,7 +66,7 @@ source_modules =
     osiris.resources
     osiris.themes
     osiris.skins
-    osiris.harness
+    thoth
     osiris.programs
     osiris.provision
     osiris.iso
@@ -79,7 +82,7 @@ source_modules =
     osiris.resources
     osiris.themes
     osiris.skins
-    osiris.harness
+    thoth
     osiris.programs
     osiris.provision
     osiris.iso
@@ -96,11 +99,11 @@ ignore_imports =
     osiris.platform.redirects -> http
     osiris.platform.no_redirects -> urllib
     # urllib.parse only builds the address line's search address; it opens nothing.
-    osiris.harness.web -> urllib
+    thoth.web -> urllib
     # urllib.parse only builds a catalog search address; it opens nothing.
-    osiris.harness.media.catalog -> urllib
+    thoth.media.catalog -> urllib
     # urllib.parse only checks where a picture's link points; it opens nothing.
-    osiris.harness.media.fal -> urllib
+    thoth.media.fal -> urllib
 
 [importlinter:contract:mcp-is-confined]
 name = Only the tool servers speak MCP
@@ -112,7 +115,7 @@ source_modules =
     osiris.resources
     osiris.themes
     osiris.skins
-    osiris.harness
+    thoth
     osiris.programs
     osiris.provision
     osiris.iso
@@ -122,39 +125,34 @@ forbidden_modules =
 ignore_imports =
     osiris.apps.tool_server -> mcp
     osiris.apps.session_tools -> mcp
-    osiris.apps.harness_tools -> mcp
-    osiris.apps.picture_tools -> mcp
-
-[importlinter:contract:osiris-tools-use-no-harness]
-name = The Osiris tools use none of the Harness's code
-type = forbidden
-source_modules =
-    osiris.apps.tool_server
-forbidden_modules =
-    osiris.harness
+    thoth.apps.harness_tools -> mcp
+    thoth.apps.picture_tools -> mcp
 
 [importlinter:contract:osiris-uses-no-harness]
 name = Osiris uses none of the Harness's code
 type = forbidden
 source_modules =
-    osiris.model
-    osiris.platform
-    osiris.resources
-    osiris.records
+    osiris
+forbidden_modules =
+    thoth
+
+[importlinter:contract:thoth-uses-osiris-from-below]
+name = The Harness uses Osiris's lower layers, not its apps, setup or features
+type = forbidden
+source_modules =
+    thoth
+forbidden_modules =
+    osiris.apps
+    osiris.iso
+    osiris.provision
     osiris.themes
     osiris.skins
     osiris.programs
-    osiris.provision
-    osiris.iso
-    # osiris.apps by module: harness_tools and picture_tools are the Harness's
-    # own and leave with it (tests/test_setup_imports.py keeps this list whole).
-    osiris.apps.decks
-    osiris.apps.session_tools
-    osiris.apps.theme_folder
-    osiris.apps.theme_record
-    osiris.apps.theme_scheme
-    osiris.apps.tool_server
-    osiris.apps.tools_command
-    osiris.apps.user_css
-forbidden_modules =
-    osiris.harness
+ignore_imports =
+    # The Harness's own tool servers share the session-aware server, and the
+    # picture tools change Themes as the Osiris tools do.
+    thoth.apps.harness_tools -> osiris.apps.session_tools
+    thoth.apps.harness_tools -> osiris.themes.store
+    thoth.apps.picture_tools -> osiris.apps.session_tools
+    thoth.apps.picture_tools -> osiris.themes.actions
+    thoth.apps.picture_tools -> osiris.themes.store

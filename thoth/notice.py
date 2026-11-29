@@ -5,8 +5,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from osiris.harness.conversation import Conversation, State
-from osiris.harness.markdown import first_line
+from thoth.conversation import Conversation, State
+from thoth.markdown import first_line
 
 #: How much of an answer or a failure a notice tells.
 GLANCE = 72

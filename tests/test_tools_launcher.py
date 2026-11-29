@@ -60,9 +60,6 @@ def test_nothing_in_the_tools_folder_imports_the_harness() -> None:
                 if isinstance(node, ast.Import)
                 else []
             )
-            if any(
-                name == "osiris.harness" or name.startswith("osiris.harness.")
-                for name in names
-            ):
+            if any(name == "thoth" or name.startswith("thoth.") for name in names):
                 users.append(path.name)
     assert users == []

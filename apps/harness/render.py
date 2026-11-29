@@ -1,7 +1,7 @@
 """Widgets for the blocks of an answer, and for one turn of the conversation.
 
 What the blocks are, and how inline text becomes Pango markup, is decided in
-osiris/harness/markdown.py, where it is tested. Every widget here only carries
+thoth/markdown.py, where it is tested. Every widget here only carries
 CSS classes; how they look is the Skin's, in which colour the Theme's.
 """
 import re
@@ -15,13 +15,13 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("GtkSource", "5")
 from gi.repository import GLib, Gtk, GtkSource, Pango  # noqa: E402
 
-from osiris.harness.activity import Step, elapsed, summary  # noqa: E402
-from osiris.harness.detail import Kind, Line, detail, folded  # noqa: E402
-from osiris.harness.admin import Request  # noqa: E402
-from osiris.harness.conversation import State, Turn  # noqa: E402
-from osiris.harness.tasks import Progress, Task  # noqa: E402
-from osiris.harness.proposals import Proposal  # noqa: E402
-from osiris.harness.markdown import (  # noqa: E402
+from thoth.activity import Step, elapsed, summary  # noqa: E402
+from thoth.detail import Kind, Line, detail, folded  # noqa: E402
+from thoth.admin import Request  # noqa: E402
+from thoth.conversation import State, Turn  # noqa: E402
+from thoth.tasks import Progress, Task  # noqa: E402
+from thoth.proposals import Proposal  # noqa: E402
+from thoth.markdown import (  # noqa: E402
     Code,
     Heading,
     InlineStyle,

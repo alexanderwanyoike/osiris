@@ -3,6 +3,7 @@
     python3 provision/harness.py [--repo PATH]
 
 Lays down:
+    /usr/share/thoth/lib/thoth/             the thoth package
     /usr/share/osiris/harness/              the drawer (Super+A) and its Skins
     /usr/bin/osiris-harness                 launcher
     /usr/share/dbus-1/services/             D-Bus activation
@@ -26,7 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from osiris.harness.admin import (  # noqa: E402
+from thoth.admin import (  # noqa: E402
     AGENT_SUDO,
     AGENT_SUDO_SCRIPT,
     HELPER,
@@ -34,6 +35,8 @@ from osiris.harness.admin import (  # noqa: E402
 )
 
 HARNESS_DIR = "/usr/share/osiris/harness"
+# The thoth package; Osiris's own library is in /usr/share/osiris/lib.
+LIB_DIR = "/usr/share/thoth/lib"
 MOVED_TO_TOOLS = ("tool_server.py", "theme_store.py", "skin_store.py")
 LAUNCHER_PATH = "/usr/bin/osiris-harness"
 # Enabled in provision/cinnamon.py.
@@ -91,6 +94,18 @@ def main() -> None:
     parser.add_argument("--repo", default=os.path.dirname(
         os.path.dirname(os.path.abspath(__file__))))
     args = parser.parse_args()
+
+    print("installing the thoth package")
+    package = os.path.join(args.repo, "thoth")
+    if not os.path.isdir(package):
+        sys.exit(f"missing {package}")
+    target = os.path.join(LIB_DIR, "thoth")
+    if os.path.isdir(target):
+        shutil.rmtree(target)
+    os.makedirs(LIB_DIR, exist_ok=True)
+    shutil.copytree(package, target,
+                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    print(f"  {target}")
 
     print("installing the Harness bar")
     source = os.path.join(args.repo, "apps", "harness")

@@ -8,8 +8,8 @@ import re
 from datetime import datetime
 from typing import Protocol
 
-from osiris.harness.engine import FileChange
-from osiris.harness.log import HarnessLog
+from thoth.engine import FileChange
+from thoth.log import HarnessLog
 
 _FILE = re.compile(r"^diff --git a/(.+) b/(.+)$", re.MULTILINE)
 

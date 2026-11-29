@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import pytest
 
-from osiris.harness.connectors import Connector, State
+from thoth.connectors import Connector, State
 
 from .conftest import now, texts
 
@@ -231,7 +231,7 @@ def test_a_short_state_is_shown_whole_however_narrow_the_drawer() -> None:
 def test_a_server_needing_sign_in_signs_in_from_its_row_without_a_terminal() -> None:
     from connectors_page import ConnectorsPage
 
-    from osiris.harness.accounts import SignIn, SignInState
+    from thoth.accounts import SignIn, SignInState
 
     linear = Connector("linear", url="https://mcp.linear.app/mcp")
     started = SignIn("mcp_x", "att_1", "https://linear.app/oauth", "", False)

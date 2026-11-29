@@ -183,5 +183,11 @@ def test_skins_can_be_compiled_on_the_machine() -> None:
     assert "sassc" in package.depends()
 
 
+def test_the_harness_package_is_carried() -> None:
+    """provision/harness.py imports thoth from the shipped source tree, so
+    without it every install and upgrade stops in osiris-setup."""
+    assert "thoth" in package.PAYLOAD
+
+
 def test_the_shipped_skinpacks_are_carried() -> None:
     assert "shell/skins" in package.PAYLOAD

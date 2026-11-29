@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from gi.repository import Gtk
 
-from osiris.harness.proposals import Proposal
+from thoth.proposals import Proposal
 
 from .conftest import texts, widgets
 

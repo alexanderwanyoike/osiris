@@ -26,7 +26,7 @@ def test_a_folder_that_is_no_repository_shows_no_branch() -> None:
 
 
 def test_each_connector_shows_with_its_state() -> None:
-    from osiris.harness.connectors import State
+    from thoth.connectors import State
 
     shown = panel()
     shown.show_connectors(
@@ -46,7 +46,7 @@ def test_with_no_connectors_it_says_where_to_add_one() -> None:
 def test_context_is_a_grid_of_squares_with_a_legend_marked_approximate() -> None:
     from conversation_panel import SQUARES
 
-    from osiris.harness.context import Slice
+    from thoth.context import Slice
 
     from .conftest import widgets
 
@@ -81,7 +81,7 @@ def ring_of(shown):
 
 
 def test_the_context_header_has_a_ring_of_how_full_the_window_is() -> None:
-    from osiris.harness.context import Slice
+    from thoth.context import Slice
 
     shown = panel()
     shown.show_context(
@@ -95,7 +95,7 @@ def test_the_context_header_has_a_ring_of_how_full_the_window_is() -> None:
 
 
 def test_the_ring_is_empty_with_nothing_asked() -> None:
-    from osiris.harness.context import Slice
+    from thoth.context import Slice
 
     shown = panel()
     shown.show_context([Slice("questions", 10), Slice("free", 90)], 10, 100)
@@ -104,8 +104,8 @@ def test_the_ring_is_empty_with_nothing_asked() -> None:
 
 
 def test_the_ring_turns_to_the_danger_colour_as_the_window_fills() -> None:
-    from osiris.harness.context import Slice
-    from osiris.harness.style import RingColours
+    from thoth.context import Slice
+    from thoth.style import RingColours
 
     shown = panel()
     first = RingColours("#222222", "#3050c0", "#c03040")
@@ -144,7 +144,7 @@ def test_with_nothing_changed_it_says_so() -> None:
 
 
 def test_a_kind_present_but_under_one_percent_says_so_rather_than_none() -> None:
-    from osiris.harness.context import Slice
+    from thoth.context import Slice
 
     shown = panel()
     shown.show_context(
@@ -165,7 +165,7 @@ def test_long_questions_do_not_widen_the_cards() -> None:
 
 
 def test_with_nothing_asked_yet_context_says_so() -> None:
-    from osiris.harness.context import Slice
+    from thoth.context import Slice
 
     shown = panel()
     shown.show_context([Slice("free", 100)], used=0, window=100)
@@ -176,7 +176,7 @@ def test_with_nothing_asked_yet_context_says_so() -> None:
 
 
 def test_a_card_folds_to_its_header_which_sums_it_up_and_opens_again() -> None:
-    from osiris.harness.connectors import State
+    from thoth.connectors import State
 
     shown = panel()
     shown.show_connectors(
@@ -195,7 +195,7 @@ def test_a_card_folds_to_its_header_which_sums_it_up_and_opens_again() -> None:
 
 
 def test_each_folded_card_sums_itself_up() -> None:
-    from osiris.harness.context import Slice
+    from thoth.context import Slice
 
     shown = panel()
     shown.show_where("timer", "main")

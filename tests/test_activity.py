@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from osiris.harness.activity import Step, elapsed, summary
+from thoth.activity import Step, elapsed, summary
 
 
 @pytest.mark.parametrize(

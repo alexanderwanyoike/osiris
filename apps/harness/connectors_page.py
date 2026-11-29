@@ -1,7 +1,7 @@
 """The Connectors page (#155): the person's MCP servers.
 
 What a connector is, where it is kept and how its state is said are decided in
-osiris/harness/connectors.py; this draws them and passes on what is changed.
+thoth/connectors.py; this draws them and passes on what is changed.
 """
 import shlex
 from collections.abc import Callable
@@ -13,8 +13,8 @@ gi.require_version("Adw", "1")
 gi.require_version("Gtk", "4.0")
 from gi.repository import Adw, Gtk, Pango  # noqa: E402
 
-from osiris.harness.accounts import SignIn, SignInState  # noqa: E402
-from osiris.harness.connectors import (  # noqa: E402
+from thoth.accounts import SignIn, SignInState  # noqa: E402
+from thoth.connectors import (  # noqa: E402
     OWN_SERVERS,
     Connector,
     State,

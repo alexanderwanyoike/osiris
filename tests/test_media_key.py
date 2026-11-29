@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from osiris.harness.media import key as media_key
 from osiris.platform import FakeFileSystem
+from thoth.media import key as media_key
 
 HOME = Path("/home/tester")
 KEY_PATH = HOME / ".config/osiris/media/fal-key"

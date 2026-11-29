@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from osiris.harness.file_tree import Node, tree
+from thoth.file_tree import Node, tree
 
 
 def test_files_are_nested_in_their_folders_with_folders_first() -> None:

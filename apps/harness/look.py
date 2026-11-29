@@ -2,7 +2,7 @@
 Skin, kept current.
 
 The colours, the code scheme and the choice of Skin are decided in
-osiris/harness/style.py, where they are tested. This loads them into GTK and
+thoth/style.py, where they are tested. This loads them into GTK and
 reloads when the Theme or the Skin changes: the theme engine records the
 current Theme in a file, and the Skin is named in another, so watching both
 is all a live retint needs.
@@ -18,7 +18,7 @@ from gi.repository import Gdk, Gio, Gtk, GtkSource  # noqa: E402
 
 from osiris.apps.theme_scheme import ThemeScheme  # noqa: E402
 from osiris.apps.user_css import UserCss  # noqa: E402
-from osiris.harness.style import (  # noqa: E402
+from thoth.style import (  # noqa: E402
     HELD_CSS,
     SCHEME_FILE,
     SCHEME_ID,

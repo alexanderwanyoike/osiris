@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from gi.repository import Gtk
 
-from osiris.harness.skill_rules import SkillInfo
+from thoth.skill_rules import SkillInfo
 
 from .conftest import now, texts, widgets
 

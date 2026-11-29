@@ -3,8 +3,8 @@ the desktop tells them Osiris got back to them."""
 
 from __future__ import annotations
 
-from osiris.harness.engine import Finished, PastTurn, Text
 from tests.test_harness import GPT
+from thoth.engine import Finished, PastTurn, Text
 
 from .test_side_by_side import App, app, asked, heard
 

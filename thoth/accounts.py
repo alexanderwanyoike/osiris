@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal, Protocol, runtime_checkable
 
-from osiris.harness.engine import ModelRef
+from thoth.engine import ModelRef
 
 
 @dataclass(frozen=True)

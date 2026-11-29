@@ -6,8 +6,8 @@ from __future__ import annotations
 from approval_card import ApprovalCard
 from gi.repository import Gtk
 
-from osiris.harness.activity import Step
-from osiris.harness.harness import Answer
+from thoth.activity import Step
+from thoth.harness import Answer
 
 from .conftest import texts, widgets
 

@@ -7,7 +7,7 @@ command it is; when the Harness leaves it to the helper, it shows a dialog of
 its own naming the program that ran sudo. The password is written to sudo on
 standard output and nowhere else.
 
-Whom to answer and what to show is decided in osiris/harness/admin.py, where it
+Whom to answer and what to show is decided in thoth/admin.py, where it
 is tested; this file only asks and draws.
 """
 import os
@@ -17,6 +17,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 for candidate in ("/usr/share/osiris/lib", REPO):
     if os.path.isdir(os.path.join(candidate, "osiris")):
+        sys.path.insert(0, candidate)
+        break
+for candidate in ("/usr/share/thoth/lib", REPO):
+    if os.path.isdir(os.path.join(candidate, "thoth")):
         sys.path.insert(0, candidate)
         break
 sys.path.insert(0, HERE)
@@ -30,7 +34,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from admin_card import AdminCard  # noqa: E402
 
-from osiris.harness import admin  # noqa: E402
+from thoth import admin  # noqa: E402
 from osiris.platform import ProcFs  # noqa: E402
 
 

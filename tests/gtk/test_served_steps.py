@@ -3,7 +3,7 @@ server logged (#183)."""
 
 from __future__ import annotations
 
-from osiris.harness.engine import ToolFinished
+from thoth.engine import ToolFinished
 
 from .test_side_by_side import app, asked, heard
 

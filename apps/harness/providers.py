@@ -1,7 +1,7 @@
 """The Providers page: the person's accounts, and the Default model.
 
 Which Providers exist and how to sign in to each comes from the Engine, behind
-the Accounts port (osiris/harness/accounts.py); this page only draws them.
+the Accounts port (thoth/accounts.py); this page only draws them.
 Calls to the Engine run through `background`, so the page never blocks the
 main loop; `open_page` opens a sign-in page in the browser and `later` waits
 before checking on a sign-in again. All three are passed in, so tests run the
@@ -15,7 +15,7 @@ from gi.repository import Gtk  # noqa: E402
 from badge import badge  # noqa: E402
 from provider_parts import add_key, connected_chip  # noqa: E402
 
-from osiris.harness.accounts import FEATURED  # noqa: E402
+from thoth.accounts import FEATURED  # noqa: E402
 
 
 #: Logos Osiris ships (apps/harness/logos), as icon names.

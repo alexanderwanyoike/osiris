@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from osiris.harness.tasks import Progress, Task, tasks_of
+from thoth.tasks import Progress, Task, tasks_of
 
 
 def test_every_status_the_engine_uses_has_a_progress() -> None:

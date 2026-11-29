@@ -7,16 +7,16 @@ from collections.abc import Callable
 
 from mcp.server.mcpserver.exceptions import ToolError
 
-from osiris.apps.picture_tools import TOLD, add_picture_tools
 from osiris.apps.session_tools import LOOK, SessionTools
-from osiris.harness.connectors import HARNESS_TOOLS
-from osiris.harness.log import HarnessLog
-from osiris.harness.media.pictures import Pictures
-from osiris.harness.proposals import plain
 from osiris.themes.store import ThemeStore
+from thoth.apps.picture_tools import TOLD, add_picture_tools
+from thoth.connectors import HARNESS_TOOLS
+from thoth.log import HarnessLog
+from thoth.media.pictures import Pictures
+from thoth.proposals import plain
 
 #: What the model may touch beyond its tools, by the person's choice
-#: (osiris.harness.trust).
+#: (thoth.trust).
 REACH = {
     False: "A command, or a change outside a Program's folder, asks the person "
     "first, who may say no; ask only for what the request needs.",

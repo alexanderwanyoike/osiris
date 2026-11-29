@@ -9,8 +9,8 @@ from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 
-from osiris.harness.media.error import MediaError
 from osiris.platform import FileSystem
+from thoth.media.error import MediaError
 
 
 class DailyLimit:

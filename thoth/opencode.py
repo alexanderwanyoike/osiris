@@ -14,10 +14,11 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
-from osiris.harness.accounts import Method, ModelInfo, Provider, SignIn, SignInState
-from osiris.harness.connectors import State
-from osiris.harness.context import CHARACTERS, KINDS, ContextUse
-from osiris.harness.engine import (
+from osiris.platform import CommandRunner, FileSystem, HttpClient, HttpError, Identity
+from thoth.accounts import Method, ModelInfo, Provider, SignIn, SignInState
+from thoth.connectors import State
+from thoth.context import CHARACTERS, KINDS, ContextUse
+from thoth.engine import (
     Answered,
     Choice,
     Delivered,
@@ -40,12 +41,11 @@ from osiris.harness.engine import (
     ToolFinished,
     ToolRequested,
 )
-from osiris.harness.markdown import next_step
-from osiris.harness.picker import Entry, Reference
-from osiris.harness.saved_rules import SavedRule
-from osiris.harness.skill_rules import SkillInfo
-from osiris.harness.titles import title_of
-from osiris.platform import CommandRunner, FileSystem, HttpClient, HttpError, Identity
+from thoth.markdown import next_step
+from thoth.picker import Entry, Reference
+from thoth.saved_rules import SavedRule
+from thoth.skill_rules import SkillInfo
+from thoth.titles import title_of
 
 #: Where the service records its URL and password, relative to the home.
 SERVICE_FILE = ".local/state/opencode/service.json"

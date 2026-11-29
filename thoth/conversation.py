@@ -7,10 +7,10 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field, replace
 from enum import Enum
 
-from osiris.harness.activity import THINKING, WRITING, Step
-from osiris.harness.admin import Request
-from osiris.harness.detail import patched_file
-from osiris.harness.engine import (
+from thoth.activity import THINKING, WRITING, Step
+from thoth.admin import Request
+from thoth.detail import patched_file
+from thoth.engine import (
     Answered,
     Delivered,
     Event,
@@ -24,13 +24,13 @@ from osiris.harness.engine import (
     ToolCalled,
     ToolFinished,
 )
-from osiris.harness.harness import Allowed, Asking, Decision, Refused
-from osiris.harness.log import Change
-from osiris.harness.markdown import next_step
-from osiris.harness.proposals import Proposal
-from osiris.harness.status import Status
-from osiris.harness.tasks import TASK_TOOL, Task, tasks_of
-from osiris.harness.titles import title_of
+from thoth.harness import Allowed, Asking, Decision, Refused
+from thoth.log import Change
+from thoth.markdown import next_step
+from thoth.proposals import Proposal
+from thoth.status import Status
+from thoth.tasks import TASK_TOOL, Task, tasks_of
+from thoth.titles import title_of
 
 
 class State(Enum):

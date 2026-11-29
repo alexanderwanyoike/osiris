@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from osiris.harness.connectors import Connector, State, connectors
-from osiris.harness.engine_config import ENGINE_CONFIG
 from osiris.platform import FakeFileSystem
+from thoth.connectors import Connector, State, connectors
+from thoth.engine_config import ENGINE_CONFIG
 
 CONFIG = {
     "permissions": [],
@@ -35,7 +35,7 @@ def test_a_config_without_servers_has_no_connectors() -> None:
 
 
 def test_saving_a_connector_keeps_what_else_the_person_set_on_it() -> None:
-    from osiris.harness.connectors import saved
+    from thoth.connectors import saved
 
     config = {
         "mcp": {
@@ -54,7 +54,7 @@ def test_saving_a_connector_keeps_what_else_the_person_set_on_it() -> None:
 
 
 def test_a_server_by_command_is_saved_as_local_without_a_url() -> None:
-    from osiris.harness.connectors import saved
+    from thoth.connectors import saved
 
     config = {"mcp": {"servers": {"wiki": {"type": "remote", "url": "u"}}}}
     after = saved(config, Connector("wiki", command=("npx", "wiki")))
@@ -65,7 +65,7 @@ def test_a_server_by_command_is_saved_as_local_without_a_url() -> None:
 
 
 def test_removing_a_connector_leaves_the_others() -> None:
-    from osiris.harness.connectors import removed
+    from thoth.connectors import removed
 
     assert connectors(removed(CONFIG, "wiki")) == [
         Connector("files", command=("npx", "files"), on=False)
@@ -76,7 +76,7 @@ HOME = Path("/home/tester")
 
 
 def test_a_saved_connector_is_in_the_engines_config_and_read_back() -> None:
-    from osiris.harness.connectors import read_connectors, save_connector
+    from thoth.connectors import read_connectors, save_connector
 
     files = FakeFileSystem()
     files.write(HOME / ENGINE_CONFIG, json.dumps({"permissions": []}))
@@ -86,7 +86,7 @@ def test_a_saved_connector_is_in_the_engines_config_and_read_back() -> None:
 
 
 def test_a_commented_config_is_left_and_saving_says_so() -> None:
-    from osiris.harness.connectors import save_connector
+    from thoth.connectors import save_connector
 
     files = FakeFileSystem()
     files.write((HOME / ENGINE_CONFIG).with_suffix(".jsonc"), "// mine\n{}")
@@ -95,7 +95,7 @@ def test_a_commented_config_is_left_and_saving_says_so() -> None:
 
 
 def test_a_removed_connector_is_gone_from_the_engines_config() -> None:
-    from osiris.harness.connectors import read_connectors, remove_connector
+    from thoth.connectors import read_connectors, remove_connector
 
     files = FakeFileSystem()
     files.write(HOME / ENGINE_CONFIG, json.dumps(CONFIG))
@@ -104,8 +104,8 @@ def test_a_removed_connector_is_gone_from_the_engines_config() -> None:
 
 
 def test_only_connected_servers_are_offered_and_not_osiris_own() -> None:
-    from osiris.harness.connectors import State, offered_servers
-    from osiris.harness.picker import Entry
+    from thoth.connectors import State, offered_servers
+    from thoth.picker import Entry
 
     states = {
         "wiki": State("connected"),
@@ -118,7 +118,7 @@ def test_only_connected_servers_are_offered_and_not_osiris_own() -> None:
 
 
 def test_the_persons_servers_leave_out_both_of_osiris_own() -> None:
-    from osiris.harness.connectors import State, theirs
+    from thoth.connectors import State, theirs
 
     wiki = State("connected")
     states = {"wiki": wiki, "osiris": wiki, "osiris_harness": wiki}
@@ -126,7 +126,7 @@ def test_the_persons_servers_leave_out_both_of_osiris_own() -> None:
 
 
 def test_a_typed_command_is_split_as_a_shell_would_without_running_one() -> None:
-    from osiris.harness.connectors import command_of
+    from thoth.connectors import command_of
 
     assert command_of('npx -y "@acme/server files" --root ~/Notes') == (
         "npx",
@@ -138,7 +138,7 @@ def test_a_typed_command_is_split_as_a_shell_would_without_running_one() -> None
 
 
 def test_a_command_with_an_unclosed_quote_is_no_command() -> None:
-    from osiris.harness.connectors import command_of
+    from thoth.connectors import command_of
 
     assert command_of('npx "server') == ()
 
@@ -160,7 +160,7 @@ def test_a_command_with_an_unclosed_quote_is_no_command() -> None:
 def test_each_state_is_said_in_plain_words_with_a_tone(
     state: State | None, said: tuple[str, str]
 ) -> None:
-    from osiris.harness.connectors import said_of
+    from thoth.connectors import said_of
 
     assert said_of(state) == said
 
@@ -182,13 +182,13 @@ def test_each_state_is_said_in_plain_words_with_a_tone(
     ],
 )
 def test_one_field_takes_a_url_or_a_command(typed: str, made: Connector | None) -> None:
-    from osiris.harness.connectors import connector_of
+    from thoth.connectors import connector_of
 
     assert connector_of("wiki", typed) == made
 
 
 def test_a_connector_needs_a_name() -> None:
-    from osiris.harness.connectors import connector_of
+    from thoth.connectors import connector_of
 
     assert connector_of("  ", "npx wiki") is None
 
@@ -197,6 +197,6 @@ def test_the_harness_attaches_the_osiris_tools_under_the_name_they_log_by() -> N
     """Each logs its runs as <its name>_<tool>, the action the Engine checks,
     so a different name would hide their steps."""
     from osiris.apps.tool_server import NAME
-    from osiris.harness.connectors import OWN_TOOLS
+    from thoth.connectors import OWN_TOOLS
 
     assert OWN_TOOLS == NAME

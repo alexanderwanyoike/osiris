@@ -14,9 +14,9 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Protocol
 
-from osiris.harness.proposals import Proposal
 from osiris.platform import FileSystem
 from osiris.records.lines import JsonLines, now
+from thoth.proposals import Proposal
 
 #: Relative to the home: the person's data, not configuration.
 LOG_FILE = ".local/share/osiris/harness/log.jsonl"

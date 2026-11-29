@@ -3,10 +3,10 @@ edge, showing its length and the part on screen at a glance."""
 
 from __future__ import annotations
 
-from osiris.harness.activity import Step
-from osiris.harness.conversation import Turn
-from osiris.harness.log import Change
-from osiris.harness.rail import tone_of
+from thoth.activity import Step
+from thoth.conversation import Turn
+from thoth.log import Change
+from thoth.rail import tone_of
 
 
 def test_a_plain_question_has_no_tint() -> None:
@@ -27,7 +27,7 @@ def test_a_question_waiting_on_the_person_outranks_a_change() -> None:
 
 
 def test_a_question_is_on_screen_when_any_of_it_or_its_answer_is() -> None:
-    from osiris.harness.rail import on_screen
+    from thoth.rail import on_screen
 
     # Three questions starting at 0, 400 and 900 in a Conversation 1500 tall,
     # scrolled to show 350 to 950.
@@ -44,13 +44,13 @@ def test_a_question_is_on_screen_when_any_of_it_or_its_answer_is() -> None:
 
 
 def test_where_each_tick_stands_along_the_rail() -> None:
-    from osiris.harness.rail import placed
+    from thoth.rail import placed
 
     assert placed([0, 400, 900], 1600) == [0.0, 0.25, 0.5625]
 
 
 def test_each_question_makes_a_tick_with_where_it_stands_and_how_it_starts() -> None:
-    from osiris.harness.rail import Tick, ticks
+    from thoth.rail import Tick, ticks
 
     calm = Turn("make the desktop calm and quiet, with a soft dark theme please")
     calm.changes.append(Change("Applied Nord", None))
@@ -68,7 +68,7 @@ def test_each_question_makes_a_tick_with_where_it_stands_and_how_it_starts() -> 
 
 
 def test_the_first_question_on_screen_is_the_current_one() -> None:
-    from osiris.harness.rail import ticks
+    from thoth.rail import ticks
 
     turns = [Turn("one"), Turn("two"), Turn("three")]
     made = ticks(turns, [0, 400, 900], 1500, top=500, height=600)
@@ -76,14 +76,14 @@ def test_the_first_question_on_screen_is_the_current_one() -> None:
 
 
 def test_ticks_stand_evenly_in_a_column_centred_on_the_rail() -> None:
-    from osiris.harness.rail import column
+    from thoth.rail import column
 
     # Five ticks 10 apart on a rail 400 tall: a column 50 tall, centred.
     assert column(5, 400) == (175.0, 10.0)
 
 
 def test_many_ticks_draw_closer_rather_than_run_past_half_the_rail() -> None:
-    from osiris.harness.rail import column
+    from thoth.rail import column
 
     top, pitch = column(100, 400)
     assert pitch * 100 <= 400 * 0.55

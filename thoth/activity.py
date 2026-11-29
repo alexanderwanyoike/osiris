@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 
-from osiris.harness.connectors import OWN_SERVERS
+from thoth.connectors import OWN_SERVERS
 
 
 def _path(resource: str) -> str:

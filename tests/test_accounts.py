@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from osiris.harness.accounts import Method, ModelInfo, Provider, SignIn, SignInState
-from osiris.harness.engine import ModelRef
-from osiris.harness.opencode import OpencodeAccounts, Service
 from osiris.platform import FakeHttpClient
+from thoth.accounts import Method, ModelInfo, Provider, SignIn, SignInState
+from thoth.engine import ModelRef
+from thoth.opencode import OpencodeAccounts, Service
 
 URL = "http://127.0.0.1:49374"
 

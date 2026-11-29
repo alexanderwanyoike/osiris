@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from osiris.harness.engine import FormAnswer, FormAsked
+from thoth.engine import FormAnswer, FormAsked
 
 
 def reply(

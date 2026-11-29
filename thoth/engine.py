@@ -13,7 +13,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Protocol, runtime_checkable
 
-from osiris.harness.picker import Reference
+from thoth.picker import Reference
 
 
 class Reply(Enum):

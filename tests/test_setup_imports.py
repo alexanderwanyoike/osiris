@@ -30,8 +30,8 @@ def test_no_other_setup_script_imports_the_harness_setup() -> None:
 
 
 def test_no_osiris_entry_point_imports_the_harness() -> None:
-    """import-linter sees only the osiris package; Osiris's own apps, ISO
-    build and setup scripts sit outside it."""
+    """import-linter sees only the osiris and thoth packages; Osiris's own
+    apps, ISO build and setup scripts sit outside them."""
     root = PROVISION.parent
     entry_points = [
         *(p for p in root.glob("apps/*/*.py") if p.parent.name != "harness"),
@@ -41,10 +41,7 @@ def test_no_osiris_entry_point_imports_the_harness() -> None:
     users = [
         str(path.relative_to(root))
         for path in sorted(entry_points)
-        if any(
-            name == "osiris.harness" or name.startswith("osiris.harness.")
-            for name in imported(path)
-        )
+        if any(name == "thoth" or name.startswith("thoth.") for name in imported(path))
     ]
     assert users == []
 
@@ -57,25 +54,3 @@ def test_cinnamon_enables_the_harness_by_the_names_its_setup_installs() -> None:
         'PANEL_BUTTON = "harness@osiris"',
     ):
         assert name in harness and name in cinnamon
-
-
-#: The Harness's own modules among osiris.apps, which may use its code.
-HARNESS_APPS = {"harness_tools", "picture_tools"}
-
-
-def test_every_osiris_app_module_is_held_to_using_none_of_the_harness() -> None:
-    """The contract lists osiris.apps module by module, so a new one must be
-    added to it or named as the Harness's."""
-    root = Path(__file__).parent.parent
-    apps = {p.stem for p in (root / "osiris" / "apps").glob("*.py")} - {"__init__"}
-    contract = (
-        (root / ".importlinter")
-        .read_text()
-        .split("[importlinter:contract:osiris-uses-no-harness]")[1]
-    )
-    listed = {
-        line.strip().removeprefix("osiris.apps.")
-        for line in contract.splitlines()
-        if line.strip().startswith("osiris.apps.")
-    }
-    assert listed == apps - HARNESS_APPS

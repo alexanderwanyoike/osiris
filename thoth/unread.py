@@ -7,8 +7,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from osiris.harness.engine import Event, Failed, Finished
 from osiris.platform import FileSystem
+from thoth.engine import Event, Failed, Finished
 
 #: Relative to the home: state the Harness keeps, not the person's data.
 UNREAD_FILE = ".local/state/osiris/harness/unread"

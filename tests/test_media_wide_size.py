@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from osiris.harness.media.wide_size import FULL_HD, wide_size
+from thoth.media.wide_size import FULL_HD, wide_size
 
 PRESETS = ["square_hd", "landscape_4_3", "landscape_16_9"]
 CUSTOM = {"$ref": "#/components/schemas/ImageSize"}

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from osiris.harness.proposals import Proposal, skill_file, skill_path
+from thoth.proposals import Proposal, skill_file, skill_path
 
 TIDY = Proposal("tidy-imports", "Sort and group Python imports", "Run ruff.")
 
@@ -28,7 +28,7 @@ def test_it_is_kept_among_the_persons_own_skills() -> None:
 
 
 def test_only_a_plain_name_can_name_a_skill() -> None:
-    from osiris.harness.proposals import plain
+    from thoth.proposals import plain
 
     assert plain("tidy-imports")
     assert plain("review2")

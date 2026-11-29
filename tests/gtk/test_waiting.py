@@ -3,8 +3,8 @@ and on the desktop when the person is not looking (#152)."""
 
 from __future__ import annotations
 
-from osiris.harness.engine import ToolRequested
-from osiris.harness.status import Status
+from thoth.engine import ToolRequested
+from thoth.status import Status
 
 from .test_side_by_side import app, asked, heard
 
@@ -32,7 +32,7 @@ def test_a_conversation_starting_to_wait_in_view_is_not_told() -> None:
 
 
 def test_answering_a_card_tells_the_sidebar_the_conversation_stopped_waiting() -> None:
-    from osiris.harness.harness import Answer
+    from thoth.harness import Answer
 
     stand_in, _ = app()
     asked(stand_in, "list /etc")

@@ -7,8 +7,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from osiris.harness.engine_config import ENGINE_CONFIG, edit
 from osiris.platform import FileSystem
+from thoth.engine_config import ENGINE_CONFIG, edit
 
 
 def _rule(action: str, resource: str, effect: str) -> dict[str, str]:

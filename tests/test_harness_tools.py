@@ -11,10 +11,10 @@ from typing import Any
 import pytest
 from mcp.server.mcpserver.exceptions import ToolError
 
-from osiris.apps.harness_tools import server
-from osiris.harness.log import LOG_FILE, HarnessLog
-from osiris.harness.proposals import Proposal
 from osiris.platform import FakeFileSystem
+from thoth.apps.harness_tools import server
+from thoth.log import LOG_FILE, HarnessLog
+from thoth.proposals import Proposal
 
 HOME = Path("/home/tester")
 TIDY = {"name": "tidy-imports", "description": "Sort imports", "body": "Run ruff."}

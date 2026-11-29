@@ -12,15 +12,15 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from PIL import Image
 
-from osiris.apps.harness_tools import server
-from osiris.harness.log import LOG_FILE, Change, HarnessLog
-from osiris.harness.media.error import MediaError
-from osiris.harness.media.image_model import ImageModel
-from osiris.harness.media.model_setting import DEFAULT_IMAGE_MODEL, saved_model
-from osiris.harness.media.model_spec import ModelSpec
-from osiris.harness.media.pictures import Pictures
 from osiris.platform import FakeFileSystem
 from osiris.themes.store import FakeThemeStore
+from thoth.apps.harness_tools import server
+from thoth.log import LOG_FILE, Change, HarnessLog
+from thoth.media.error import MediaError
+from thoth.media.image_model import ImageModel
+from thoth.media.model_setting import DEFAULT_IMAGE_MODEL, saved_model
+from thoth.media.model_spec import ModelSpec
+from thoth.media.pictures import Pictures
 
 HOME = Path("/home/tester")
 FOREST = {"label": "Misty Forest", "picture": "A misty forest at dawn"}

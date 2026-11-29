@@ -7,7 +7,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from osiris.harness.engine import Past
+from thoth.engine import Past
 
 #: Where Programs, and so their Projects, live in a home (ADR 0017).
 CODE_DIR = "Code"

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from osiris.harness.review import comment, file_lines
+from thoth.review import comment, file_lines
 
 PATCH = (
     "Index: main.py\n"
