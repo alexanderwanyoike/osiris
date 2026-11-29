@@ -98,13 +98,13 @@ _Avoid_: assistant, agent, copilot
 
 **Engine**:
 What the **Harness** rents for model access and the agent loop, replaceable
-without changing the **Harness**: opencode, and Claude Code for Claude models.
-The person's chosen model decides the **Engine**.
+without changing the **Harness**: opencode, Claude Code for Claude models and
+Antigravity for Gemini models. The person's chosen model decides the **Engine**.
 _Avoid_: backend, provider
 
 **Provider**:
-A company or service whose models the **Engine** can reach with an account the
-person already has: ChatGPT, OpenCode Go, and whatever else the **Engine**
+A company or service whose models an **Engine** can reach with an account the
+person already has: ChatGPT, OpenCode Go, and whatever else an **Engine**
 supports.
 _Avoid_: subscription (for the company), backend
 
@@ -119,7 +119,7 @@ another for a single picture or make it their default.
 
 **Default model** / **Fallback model**:
 The **Provider** and model the **Harness** uses unless told otherwise, and the
-one it moves to when the default cannot answer.
+one it moves to when the default cannot answer, on the same **Engine**.
 
 **Usage**:
 How much of a **Provider**'s allowance has been spent and when it resets.
@@ -176,7 +176,7 @@ The **Engine** calls it a form.
 _Avoid_: question card (a question is what the person asks the **Harness**)
 
 **Conversation**:
-A run of questions and answers with the **Harness**, held by the **Engine** as one of its sessions; it continues until the person starts a new one.
+A run of questions and answers with the **Harness**, held by its **Engine** as one of its sessions; it continues until the person starts a new one.
 _Avoid_: session, thread, chat
 
 **Project**:
@@ -252,7 +252,7 @@ _Avoid_: metadata
   exactly one, the one its model belongs to, and never moves to another.
   Osiris owns the **Harness** and never an **Engine** (ADR 0015).
 - There is one **Harness**; every **Entry point** opens it, with one history and
-  one set of permissions. No application has a **Harness** of its own.
+  one place to answer what any **Engine** asks. No application has a **Harness** of its own.
 - The **Harness** never splits a **Conversation** on its own; a new one starts only
   when the person asks. Branching a **Conversation** makes a new one that
   remembers where it came from.
@@ -318,11 +318,11 @@ _Avoid_: metadata
   the person can read and edit; there is no hidden state. Changing it, whether
   by hand, in Settings or by the **Harness**, is a change that asks first when
   the **Harness** does it.
-- **Providers** are not a fixed list in Osiris: whatever the **Engine** can
+- **Providers** are not a fixed list in Osiris: whatever an **Engine** can
   reach can be connected, and the **Default model** and **Fallback model** are
   settings, never code.
 - The **Harness** moves to the **Fallback model** only when the **Default model**
-  cannot answer, and says so; nothing else chooses a model behind the person's
+  cannot answer and both are on the same **Engine**, and says so; nothing else chooses a model behind the person's
   back.
 - The **Provider**, model and **Usage** in play are visible at all times, and
   every request in the **Harness log** records which model answered it.
