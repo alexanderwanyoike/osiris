@@ -26,3 +26,11 @@ def test_a_line_damaged_by_a_crash_is_passed_over() -> None:
         "sent",
         "answered",
     ]
+
+
+def test_a_line_written_after_the_damage_on_the_same_line_still_reads() -> None:
+    """The zero bytes can take the newline too, so the next line written
+    after the restart begins right after them."""
+    files = FakeFileSystem()
+    files.write(PATH, "\0" * 40 + '{"time": "2", "kind": "sent"}\n')
+    assert [entry["kind"] for entry in JsonLines(files, PATH).entries()] == ["sent"]
