@@ -53,6 +53,7 @@ def test_nothing_in_the_tools_folder_imports_the_harness() -> None:
         for node in ast.walk(ast.parse(path.read_text(), str(path))):
             names = (
                 [node.module or ""]
+                + [f"{node.module}.{alias.name}" for alias in node.names]
                 if isinstance(node, ast.ImportFrom)
                 else [alias.name for alias in node.names]
                 if isinstance(node, ast.Import)
