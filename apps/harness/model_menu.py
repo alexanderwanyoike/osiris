@@ -1,7 +1,7 @@
 """The model menu under the message box (#222): a search over the models the
 person's accounts reach, each with its maker's icon, the Providers pinned
 below. What it lists, in what order, and whose icon each wears is decided in
-osiris/harness/model_menu.py; this draws it."""
+thoth/model_menu.py; this draws it."""
 from collections.abc import Callable
 
 import gi
@@ -11,9 +11,9 @@ from gi.repository import Gdk, Gtk, Pango  # noqa: E402
 from badge import badge  # noqa: E402
 from list_moves import move  # noqa: E402
 
-from osiris.harness.accounts import ModelInfo  # noqa: E402
-from osiris.harness.engine import ModelRef  # noqa: E402
-from osiris.harness.model_menu import in_menu_order, maker_of, narrowed  # noqa: E402
+from thoth.accounts import ModelInfo  # noqa: E402
+from thoth.engine import ModelRef  # noqa: E402
+from thoth.model_menu import in_menu_order, maker_of, narrowed  # noqa: E402
 
 #: Rows shown before the list scrolls.
 ROWS = 8

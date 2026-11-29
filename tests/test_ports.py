@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from osiris.harness.accounts import Accounts
-from osiris.harness.engine import Engine
-from osiris.harness.opencode import OpencodeAccounts, OpencodeEngine, Service
 from osiris.platform import FakeHttpClient
+from thoth.accounts import Accounts
+from thoth.engine import Engine
+from thoth.opencode import OpencodeAccounts, OpencodeEngine, Service
 
 SERVICE = Service("http://127.0.0.1:1", "secret")
 

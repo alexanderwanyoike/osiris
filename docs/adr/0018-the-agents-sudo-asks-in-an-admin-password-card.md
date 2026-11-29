@@ -49,7 +49,7 @@ starts the Engine. The helper asks the Harness over D-Bus
 in the Conversation that ran the command, and the password goes from the card
 to the helper to sudo. Nothing is cached: every command asks.
 
-The guards, all in `osiris/harness/admin.py`, with an attack test for each:
+The guards, all in `thoth/admin.py`, with an attack test for each:
 
 - The helper answers only if its parent is sudo running as root for the same
   person, and it is not root itself. sudo's executable is hidden from the

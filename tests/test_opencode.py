@@ -8,7 +8,14 @@ from pathlib import Path
 
 import pytest
 
-from osiris.harness.engine import (
+from osiris.platform import (
+    FakeFileSystem,
+    FakeHttpClient,
+    FakeIdentity,
+    FakeRunner,
+    HttpError,
+)
+from thoth.engine import (
     Answered,
     Choice,
     Delivered,
@@ -29,20 +36,13 @@ from osiris.harness.engine import (
     ToolFinished,
     ToolRequested,
 )
-from osiris.harness.opencode import (
+from thoth.opencode import (
     SERVICE_FILE,
     OpencodeEngine,
     Service,
     locate,
 )
-from osiris.harness.picker import Entry, Reference
-from osiris.platform import (
-    FakeFileSystem,
-    FakeHttpClient,
-    FakeIdentity,
-    FakeRunner,
-    HttpError,
-)
+from thoth.picker import Entry, Reference
 
 URL = "http://127.0.0.1:49374"
 SESSION = "ses_eb47d80feffe3d0JrczUcoVEMq"
@@ -199,7 +199,7 @@ class TestSessions:
 
     def test_files_and_skills_picked_go_with_the_text_as_attachments(self) -> None:
         """As opencode 2.2.4 takes them: each with where it is mentioned."""
-        from osiris.harness.picker import Entry, Reference
+        from thoth.picker import Entry, Reference
 
         path = f"{URL}/api/session/{SESSION}/prompt"
         http = FakeHttpClient(replies={("POST", path): {"data": {}}})
@@ -1008,7 +1008,7 @@ class TestConnectors:
     WHERE = "location%5Bdirectory%5D=%2Fhome%2Ftester"
 
     def test_each_servers_state_is_read_with_its_reason(self) -> None:
-        from osiris.harness.connectors import State
+        from thoth.connectors import State
 
         servers = [
             {"name": "wiki", "status": {"status": "failed", "error": "refused"}},
@@ -1097,7 +1097,7 @@ class TestContext:
     def test_what_fills_the_context_is_sized_by_kind_with_the_tokens_in_use(
         self,
     ) -> None:
-        from osiris.harness.context import ContextUse
+        from thoth.context import ContextUse
 
         messages = [
             {"type": "system", "text": "i" * 400},
@@ -1147,7 +1147,7 @@ class TestContext:
 
 class TestSkills:
     def test_each_skill_comes_with_where_it_was_found_and_what_it_says(self) -> None:
-        from osiris.harness.skill_rules import SkillInfo
+        from thoth.skill_rules import SkillInfo
 
         where = "location%5Bdirectory%5D=%2Fhome%2Ftester"
         skill = {
@@ -1173,7 +1173,7 @@ class TestSkills:
 
 class TestSavedRules:
     def test_each_rule_saved_by_always_allow_comes_with_its_project(self) -> None:
-        from osiris.harness.saved_rules import SavedRule
+        from thoth.saved_rules import SavedRule
 
         rule = {
             "id": "rule_1",

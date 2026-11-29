@@ -10,10 +10,10 @@ import pytest
 from gi.repository import Gdk, Gtk
 from render import TurnView
 
-from osiris.harness.activity import Step
-from osiris.harness.conversation import State, Turn
-from osiris.harness.log import Change
-from osiris.harness.markdown import InlineStyle
+from thoth.activity import Step
+from thoth.conversation import State, Turn
+from thoth.log import Change
+from thoth.markdown import InlineStyle
 
 from .conftest import widgets
 from .test_skin_menus import MARK, SKINS, hiding

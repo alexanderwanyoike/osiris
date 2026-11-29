@@ -7,8 +7,6 @@ import ast
 from pathlib import Path
 
 WINDOW = Path(__file__).parent.parent / "apps" / "harness"
-#: The tools' launcher, which moves into Osiris with the tools.
-LAUNCHER = WINDOW / "tool_server.py"
 
 
 def imported(path: Path) -> set[str]:
@@ -27,6 +25,6 @@ def test_the_window_does_not_import_the_osiris_tools() -> None:
     users = [
         path.name
         for path in sorted(WINDOW.glob("*.py"))
-        if path != LAUNCHER and "osiris.apps.tool_server" in imported(path)
+        if "osiris.apps.tool_server" in imported(path)
     ]
     assert users == []

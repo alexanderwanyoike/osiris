@@ -7,23 +7,21 @@ annotations here only tell a client which tools are looks.
 
 from __future__ import annotations
 
-import functools
 from collections.abc import Callable
-from contextvars import ContextVar
-from dataclasses import asdict
 from pathlib import Path
-from typing import Annotated, Any
+from typing import Annotated
 
-from mcp.server.mcpserver import Context, MCPServer
-from mcp.server.mcpserver.exceptions import ToolError
-from mcp.types import CallToolResult, InputRequiredResult, ToolAnnotations
+from mcp.server.mcpserver import MCPServer
 from pydantic import Field
 
-from osiris.harness.connectors import OWN_TOOLS
-from osiris.harness.log import HarnessLog
-from osiris.harness.media.error import MediaError
-from osiris.harness.media.pictures import Pictures
-from osiris.harness.proposals import ProposalError, plain
+from osiris.apps.session_tools import (
+    LOOK,
+    UNDOABLE,
+    Log,
+    Logged,
+    SessionTools,
+    explained_by,
+)
 from osiris.programs.programs import FOLLOW_THEME, ProgramError, Programs
 from osiris.skins.imports import UnusableDownload
 from osiris.skins.pack import SkinpackError
@@ -33,7 +31,9 @@ from osiris.themes.intent import Harmony, Mood
 from osiris.themes.store import ThemeStore
 from osiris.themes.wallpapers import UserWallpapers, WallpaperError
 
-NAME = OWN_TOOLS
+#: What the Osiris tools are called; each run is logged as NAME_<tool>.
+NAME = "osiris"
+
 
 INSTRUCTIONS = f"""\
 You are Osiris, the AI built into the Osiris desktop you are running on, and
@@ -41,20 +41,13 @@ the person knows you by that name. You can list its themes, make a new
 one and apply it. You never choose a theme's colours: describe what the person
 asked for as a seed colour, a harmony, a mood and light or dark, and Osiris
 derives a harmonious, legible palette from that. Applying a theme repaints the
-whole desktop at once, and the person can ask you to change it back. When they
-describe a picture for their desktop, make_picture_theme generates it and makes
-the theme from it. Each picture costs the person money, so make one unless they
-ask for more; if it says FAL is not connected, tell them where to add a key.
-It uses their default image model. When they name another, get its exact id
-from find_image_models and pass it as image_model; never pick a different model
-yourself, because prices differ. If they want to keep using a model,
-set_default_image_model saves it.
+whole desktop at once, and the person can ask you to change it back.
 
 You can also build Programs: anything the person wants to keep and use. Start
 one with create_program, which makes its folder as a git repository and tells
 you its path; to work on an existing Program, find its folder with
 list_programs. Write its code there with your file tools, always by the
-absolute path those give you, never with ~; {{reach}} Write in Python, C or
+absolute path those give you, never with ~. Write in Python, C or
 C++, Rust, Go or JavaScript unless the person asks for another language.
 Anything with a window is GTK 4 and libadwaita (GJS for JavaScript), never
 tkinter, Qt, Electron or a web view, so it looks like the rest of Osiris, and
@@ -115,33 +108,8 @@ failed, and leave the person to keep or undo it. The wallpaper is theirs, so
 never write or draw one yourself. Leave the person's Skin as it is. Apply the
 half that matches the Theme the person has on now, light or dark."""
 
-#: What the model may touch beyond its tools, by the person's choice
-#: (osiris.harness.trust).
-REACH = {
-    False: "a command, or a change\noutside that folder, asks the person first, "
-    "who may say no; ask only for\nwhat the request needs.",
-    True: "the person has turned on\nauto mode: commands and changes run without "
-    "asking unless their rules forbid\nthem, though a Program's code still belongs "
-    "in its own folder.",
-}
-
-
-def instructions(*, auto_mode: bool) -> str:
-    return INSTRUCTIONS.replace("{reach}", REACH[auto_mode])
-
-
-#: Added to a half's description, so a pair's pictures suit their Themes.
-LIGHT_PICTURE = "A light picture, bright enough to sit behind a light desktop"
-DARK_PICTURE = "A dark picture, deep enough to sit behind a dark desktop"
-#: Added to each description, so the picture works behind a desktop.
-PICTURE_STYLE = "wide desktop wallpaper, no text"
-
 #: A seed as the model must give it; words like "dusk blue" are refused.
 Seed = Annotated[str, Field(pattern="^#[0-9a-fA-F]{6}$")]
-
-#: The Action tiers, as the model sees them on each tool.
-LOOK = ToolAnnotations(read_only_hint=True)
-UNDOABLE = ToolAnnotations(read_only_hint=False, destructive_hint=False)
 
 
 #: Failures a model can act on, such as a shader that does not compile.
@@ -151,76 +119,14 @@ EXPLAINED = (
     SkinpackError,
     UnusableDownload,
     WallpaperError,
-    ProposalError,
-    MediaError,
 )
 
 
 def explained[**P, R](tool: Callable[P, R]) -> Callable[P, R]:
-    """Give the model a tool's anticipated failure with its reason; the SDK
-    withholds the reason of any exception that is not a ToolError."""
-
-    @functools.wraps(tool)
-    def call(*args: P.args, **kwargs: P.kwargs) -> R:
-        try:
-            return tool(*args, **kwargs)
-        except EXPLAINED as error:
-            raise ToolError(str(error)) from error
-
-    return call
+    return explained_by(EXPLAINED, tool)
 
 
-#: Where the Engine names, on each tool call, the session it makes it for.
-SESSION_META = "ai.opencode/sessionID"
-
-_asking: ContextVar[str | None] = ContextVar("asking", default=None)
-
-
-def _session_of(context: Context | None) -> str | None:
-    try:
-        meta = context.request_context.meta if context is not None else None
-    except ValueError:  # called outside a request, as the tests do
-        return None
-    session = meta.get(SESSION_META) if meta else None
-    return session if isinstance(session, str) else None
-
-
-class _Tools(MCPServer):
-    """Keeps, for the length of each call, the session that made it: one
-    server serves every Conversation in a Project."""
-
-    #: Where each call is logged as it runs; set once the log is known.
-    ran: _Logged | None = None
-
-    async def call_tool(
-        self,
-        name: str,
-        arguments: dict[str, Any],
-        context: Context | None = None,
-    ) -> CallToolResult | InputRequiredResult:
-        token = _asking.set(_session_of(context))
-        try:
-            # Said here, by the server that runs it, so the Harness shows every
-            # call however the model's code reached it.
-            if self.ran is not None:
-                self.ran.write("ran", tool=f"{NAME}_{name}")
-            return await super().call_tool(name, arguments, context)
-        finally:
-            _asking.reset(token)
-
-
-class _Logged:
-    """The log, each entry naming the session whose call wrote it."""
-
-    def __init__(self, log: HarnessLog) -> None:
-        self._log = log
-
-    def write(self, kind: str, **fields: object) -> None:
-        session = _asking.get()
-        self._log.write(kind, **({"session": session} if session else {}), **fields)
-
-
-def _made_theme(logged: _Logged, store: ThemeStore, name: str) -> None:
+def _made_theme(logged: Logged, store: ThemeStore, name: str) -> None:
     """A Theme made, logged as a change undone by deleting it."""
     logged.write(
         "changed",
@@ -230,7 +136,7 @@ def _made_theme(logged: _Logged, store: ThemeStore, name: str) -> None:
 
 
 def _wallpaper_tool(
-    tools: MCPServer, store: ThemeStore, wallpapers: UserWallpapers, logged: _Logged
+    tools: MCPServer, store: ThemeStore, wallpapers: UserWallpapers, logged: Logged
 ) -> None:
     @tools.tool(annotations=UNDOABLE)
     @explained
@@ -277,7 +183,7 @@ def _wallpaper_tool(
         return f"Made the {label} wallpaper and applied it as {theme_label}."
 
 
-def _pair_tools(tools: MCPServer, store: ThemeStore, logged: _Logged) -> None:
+def _pair_tools(tools: MCPServer, store: ThemeStore, logged: Logged) -> None:
     @tools.tool(annotations=UNDOABLE)
     @explained
     def make_theme_pair(label: str, seed: Seed, harmony: Harmony, mood: Mood) -> str:
@@ -313,23 +219,15 @@ def _pair_tools(tools: MCPServer, store: ThemeStore, logged: _Logged) -> None:
 def server(
     store: ThemeStore,
     programs: Programs,
-    log: HarnessLog,
+    log: Log,
     wallpapers: UserWallpapers,
     *,
     skins: SkinStore | None = None,
-    pictures: Pictures | None = None,
-    auto_mode: bool = False,
-    skill_taken: Callable[[str], bool] = lambda _name: False,
 ) -> MCPServer:
     """The tools, acting on ``store``; every change they make is written to
     ``log`` with the step that undoes it."""
-    logged = _Logged(log)
-    tools = _Tools(
-        NAME,
-        instructions=instructions(auto_mode=auto_mode),
-        log_level="WARNING",
-    )
-    tools.ran = logged
+    tools = SessionTools(NAME, log, INSTRUCTIONS)
+    logged = tools.logged
 
     @tools.tool(annotations=LOOK)
     @explained
@@ -468,140 +366,12 @@ def server(
 
     _wallpaper_tool(tools, store, wallpapers, logged)
     _pair_tools(tools, store, logged)
-    _propose_tool(tools, logged, skill_taken)
     if skins is not None:
         _skin_tools(tools, skins, logged)
-    _picture_tool(tools, store, pictures, logged)
     return tools
 
 
-def _propose_tool(
-    tools: MCPServer, logged: _Logged, taken: Callable[[str], bool]
-) -> None:
-    # A look, because it changes nothing until the person keeps the skill.
-    @tools.tool(annotations=LOOK)
-    @explained
-    def propose_skill(name: str, description: str, body: str) -> str:
-        """Propose a skill: how to do a kind of task again, worked out while
-        doing it. The person reads it in full and keeps it or not; nothing is
-        written until they keep it. Propose one only after a long or hard
-        task whose way of working is worth keeping, and say so in a line.
-
-        name: its id, lower-case words joined by hyphens: "tidy-imports".
-        description: one line saying when to use it.
-        body: the skill itself, in Markdown: the steps, checks and pitfalls.
-        """
-        if not plain(name):
-            raise ProposalError(
-                f"{name!r} cannot name a skill: use lower-case words joined by "
-                "hyphens, such as tidy-imports."
-            )
-        if taken(name):
-            raise ProposalError(
-                f"There is already a skill called {name}; propose it under another "
-                "name."
-            )
-        logged.write("proposed-skill", name=name, description=description, body=body)
-        return (
-            f"Proposed the {name} skill. The person will read it and keep it or "
-            "not; do not write it yourself."
-        )
-
-
-def _picture_tool(
-    tools: MCPServer, store: ThemeStore, pictures: Pictures | None, logged: _Logged
-) -> None:
-    if pictures is None:
-        return
-
-    @tools.tool(annotations=LOOK)
-    @explained
-    def find_image_models(search: str = "") -> dict[str, object]:
-        """FAL's image models and the person's default one. The search matches
-        model names better than styles; leave it empty to see a selection.
-        """
-        return {
-            "default": pictures.default_image_model(),
-            "models": [asdict(model) for model in pictures.find(search)],
-        }
-
-    @tools.tool(annotations=UNDOABLE)
-    @explained
-    def set_default_image_model(model: str = "") -> str:
-        """Make a model the person's default for pictures, when they ask to keep
-        using it.
-
-        model: its exact id from find_image_models; empty goes back to the
-            default Osiris ships.
-        """
-        previous = pictures.saved_choice()
-        pictures.choose(model)
-        model = model or pictures.default_image_model()
-        logged.write(
-            "changed",
-            summary=f"Made {model} the default image model",
-            undo={"action": "set_default_image_model", "model": previous},
-        )
-        return f"{model} now makes the person's pictures unless they name another."
-
-    @tools.tool(annotations=UNDOABLE)
-    @explained
-    def paint_theme_wallpaper(name: str, picture: str, image_model: str = "") -> str:
-        """Paint a wallpaper for a theme with the person's image model and give
-        it to the theme: a light picture for a light theme, a dark one for a
-        dark theme. Each call can cost the person money.
-
-        name: the theme's name from list_themes.
-        picture: what the picture shows, in a sentence or two.
-        image_model: a model's exact id from find_image_models, only when the
-            person asked for that model; leave it out to use their default.
-        """
-        theme = actions.find(store, name)
-        used = image_model or pictures.default_image_model()
-        tone = DARK_PICTURE if theme["dark"] else LIGHT_PICTURE
-        data = pictures.make(f"{picture}. {tone}. {PICTURE_STYLE}", used)
-        previous = actions.wear_painting(store, name, data, pictures.keep)
-        logged.write(
-            "changed",
-            summary=f"Painted a wallpaper for {theme['label']} with {used}",
-            undo={"action": "set_wallpaper", "name": name, "wallpaper": previous or ""},
-        )
-        return f"Painted a wallpaper for {theme['label']} with {used}."
-
-    @tools.tool(annotations=UNDOABLE)
-    @explained
-    def make_picture_theme(label: str, picture: str, image_model: str = "") -> str:
-        """Generate a picture, make a theme from it and apply it to the desktop.
-        The picture is the wallpaper and Osiris takes the colours from it. Each
-        call can cost the person money, so make one unless they ask for more.
-
-        label: what the person will see it called, such as "Misty Forest".
-        picture: what the picture shows, in a sentence or two.
-        image_model: a model's exact id from find_image_models, only when the
-            person asked for that model; leave it out to use their default.
-        """
-        actions.unused_name(store, label)
-        used = image_model or pictures.default_image_model()
-        data = pictures.make(f"{picture}. {PICTURE_STYLE}", used)
-        name = actions.create_picture_theme(
-            store, label=label, picture=data, keep=pictures.keep
-        )
-        logged.write(
-            "changed",
-            summary=f"Made {label} with {used}",
-            undo={"action": "delete_theme", "name": name},
-        )
-        previous = actions.apply_theme(store, name)
-        logged.write(
-            "changed",
-            summary=f"Applied {label}",
-            undo={"action": "apply_theme", "name": previous} if previous else None,
-        )
-        kept = actions.find(store, name)["wallpaper"]
-        return f"Made {label} with {used} from a new picture at {kept} and applied it."
-
-
-def _skin_tools(tools: MCPServer, skins: SkinStore, logged: _Logged) -> None:
+def _skin_tools(tools: MCPServer, skins: SkinStore, logged: Logged) -> None:
     @tools.tool(annotations=LOOK)
     @explained
     def list_skins() -> list[dict[str, object]]:

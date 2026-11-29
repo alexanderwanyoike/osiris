@@ -6,7 +6,7 @@ from __future__ import annotations
 from form_card import FormCard
 from gi.repository import Gtk
 
-from osiris.harness.engine import Choice, FormAnswer, FormAsked, FormField
+from thoth.engine import Choice, FormAnswer, FormAsked, FormField
 
 from .conftest import find, texts, widgets
 

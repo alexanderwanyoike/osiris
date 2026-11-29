@@ -12,17 +12,15 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from PIL import Image
 
-from osiris.apps.tool_server import instructions, server
-from osiris.harness.log import LOG_FILE, Change, HarnessLog
-from osiris.harness.media.error import MediaError
-from osiris.harness.media.image_model import ImageModel
-from osiris.harness.media.model_setting import DEFAULT_IMAGE_MODEL, saved_model
-from osiris.harness.media.model_spec import ModelSpec
-from osiris.harness.media.pictures import Pictures
-from osiris.platform import FakeFileSystem, FakeRunner
-from osiris.programs.programs import Programs
+from osiris.platform import FakeFileSystem
 from osiris.themes.store import FakeThemeStore
-from osiris.themes.wallpapers import UserWallpapers
+from thoth.apps.harness_tools import server
+from thoth.log import LOG_FILE, Change, HarnessLog
+from thoth.media.error import MediaError
+from thoth.media.image_model import ImageModel
+from thoth.media.model_setting import DEFAULT_IMAGE_MODEL, saved_model
+from thoth.media.model_spec import ModelSpec
+from thoth.media.pictures import Pictures
 
 HOME = Path("/home/tester")
 FOREST = {"label": "Misty Forest", "picture": "A misty forest at dawn"}
@@ -61,14 +59,8 @@ class Catalog:
 def tool_server(
     store: FakeThemeStore, maker: Maker, log: HarnessLog, files: FakeFileSystem
 ) -> MCPServer:
-    runner = FakeRunner()
-    return server(
-        store,
-        Programs(files, runner, HOME),
-        log,
-        UserWallpapers(files, runner, HOME / "wallpapers", ""),
-        pictures=Pictures(maker, files, HOME, Catalog()),
-    )
+    """The picture tools are among the Harness's own."""
+    return server(log, store=store, pictures=Pictures(maker, files, HOME, Catalog()))
 
 
 def nord() -> FakeThemeStore:
@@ -266,15 +258,22 @@ def test_a_failed_picture_reaches_the_model_with_its_reason() -> None:
     assert store.current() == "nord"
 
 
+def told_by_the_harness() -> str:
+    files = FakeFileSystem()
+    log = HarnessLog(files, HOME / LOG_FILE)
+    told = tool_server(nord(), Maker(), log, files).instructions or ""
+    return " ".join(told.split())
+
+
 def test_the_model_is_told_when_to_generate_a_picture_and_that_it_costs() -> None:
-    told = " ".join(instructions(auto_mode=False).split())
+    told = told_by_the_harness()
 
     assert "make_picture_theme" in told
     assert "costs the person money" in told
 
 
 def test_the_model_only_changes_the_image_model_when_asked() -> None:
-    told = " ".join(instructions(auto_mode=False).split())
+    told = told_by_the_harness()
 
     assert "find_image_models" in told
     assert "never pick a different model yourself" in told
@@ -373,3 +372,17 @@ def test_a_theme_that_does_not_exist_is_refused_before_anything_is_painted() -> 
             )
         )
     assert maker.asked == []
+
+
+def test_each_harness_tool_tells_the_model_whether_it_only_looks() -> None:
+    files = FakeFileSystem()
+    log = HarnessLog(files, HOME / LOG_FILE)
+    offered = asyncio.run(tool_server(nord(), Maker(), log, files).list_tools())
+    looks = {"find_image_models", "propose_skill"}
+    assert {tool.name for tool in offered} == looks | {
+        "set_default_image_model",
+        "paint_theme_wallpaper",
+        "make_picture_theme",
+    }
+    for tool in offered:
+        assert tool.annotations.read_only_hint is (tool.name in looks), tool.name

@@ -67,7 +67,7 @@ colours. See [THEMING.md](THEMING.md).
 ### The Harness
 
 `apps/harness/` - a resident GTK4 drawer on the right edge, opened with `Super+A` or
-a panel button and placed by a Cinnamon extension, over `osiris/harness`, which
+a panel button and placed by a Cinnamon extension, over `thoth`, which
 rents its Engine from opencode's per-user service, keeps the Harness log and
 acts as the Engine's permission rules allow, asking the person on a card or
 answering in auto mode (ADR 0020). See

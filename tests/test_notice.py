@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from osiris.harness.conversation import Conversation
-from osiris.harness.engine import (
+from thoth.conversation import Conversation
+from thoth.engine import (
     Choice,
     Event,
     Failed,
@@ -12,7 +12,7 @@ from osiris.harness.engine import (
     FormField,
     Text,
 )
-from osiris.harness.notice import Notice, notice_of
+from thoth.notice import Notice, notice_of
 
 
 def answered(question: str, *events: Event) -> Conversation:
@@ -92,7 +92,7 @@ def test_a_long_failure_is_told_on_one_line_too() -> None:
 
 
 def test_a_conversation_waiting_says_what_osiris_is_asking() -> None:
-    from osiris.harness.harness import Asking
+    from thoth.harness import Asking
 
     talk = answered("List /etc", Asking("ses_1", "per_1", "shell", ("ls /etc",)))
     assert notice_of(talk) == Notice(

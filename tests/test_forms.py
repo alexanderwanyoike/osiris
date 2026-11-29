@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from osiris.harness.engine import Choice, FormAsked, FormField
-from osiris.harness.forms import reply
+from thoth.engine import Choice, FormAsked, FormField
+from thoth.forms import reply
 
 EXTRAS = FormAsked(
     "ses_1",

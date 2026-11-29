@@ -1,6 +1,6 @@
 """The context ring (#169): how full the Conversation's context window is, in
 the accent until it nears full and then turning to the danger colour
-(osiris.harness.context says when). It leads the Context card's header, so
+(thoth.context says when). It leads the Context card's header, so
 it shows with the card folded."""
 import math
 
@@ -11,8 +11,8 @@ gi.require_version("Gdk", "4.0")
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gdk, Gtk  # noqa: E402
 
-from osiris.harness.context import alarm, filled  # noqa: E402
-from osiris.harness.style import RingColours  # noqa: E402
+from thoth.context import alarm, filled  # noqa: E402
+from thoth.style import RingColours  # noqa: E402
 
 #: The size of the header's icons, which it stands among.
 SIZE = 16

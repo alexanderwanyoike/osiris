@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from osiris.harness.status import Status, status_of
+from thoth.status import Status, status_of
 
 NONE: frozenset[str] = frozenset()
 

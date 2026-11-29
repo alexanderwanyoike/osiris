@@ -3,9 +3,9 @@
 
 from __future__ import annotations
 
-from osiris.harness.accounts import ModelInfo
-from osiris.harness.engine import ModelRef
-from osiris.harness.model_menu import in_menu_order, maker_of, narrowed
+from thoth.accounts import ModelInfo
+from thoth.engine import ModelRef
+from thoth.model_menu import in_menu_order, maker_of, narrowed
 
 
 def model(provider: str, name: str, family: str = "") -> ModelInfo:

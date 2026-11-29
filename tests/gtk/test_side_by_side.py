@@ -9,13 +9,13 @@ from typing import Any
 
 import main
 
-from osiris.harness.conversation import Conversation
-from osiris.harness.engine import Event, Finished, PastTurn, Text
-from osiris.harness.harness import Harness
-from osiris.harness.log import LOG_FILE, HarnessLog
-from osiris.harness.unread import Unread
 from osiris.platform import FakeFileSystem
 from tests.test_harness import GPT, HOME, FakeEngine
+from thoth.conversation import Conversation
+from thoth.engine import Event, Finished, PastTurn, Text
+from thoth.harness import Harness
+from thoth.log import LOG_FILE, HarnessLog
+from thoth.unread import Unread
 
 from .conftest import now
 
@@ -233,7 +233,7 @@ def test_going_back_reloads_the_conversation_and_puts_the_question_back() -> Non
 
 
 def test_where_the_files_cannot_go_back_the_person_is_told_and_nothing_moves() -> None:
-    from osiris.harness.engine import Revert
+    from thoth.engine import Revert
 
     stand_in, engine = app()
     engine.past = [PastTurn("make x.txt", "Made it.", GPT, "msg_1")]
@@ -292,11 +292,11 @@ def test_trying_again_goes_back_then_sends_the_question_again() -> None:
 def test_a_questions_changes_come_from_its_commits_and_a_comment_reaches_thoth() -> (
     None
 ):
-    from osiris.harness.engine import FileChange
-    from osiris.harness.log import Change
     from osiris.platform import FakeRunner
     from osiris.platform.process import Result
     from osiris.programs.programs import Programs
+    from thoth.engine import FileChange
+    from thoth.log import Change
 
     patch = "diff --git a/main.py b/main.py\n@@ -1 +1 @@\n-a\n+b"
     runner = FakeRunner(
@@ -335,10 +335,10 @@ def test_a_questions_changes_come_from_its_commits_and_a_comment_reaches_thoth()
 
 def test_changes_from_the_toolbar_open_each_questions_in_order_newest_last() -> None:
     """The newest, opened last, is the one on screen."""
-    from osiris.harness.log import Change
     from osiris.platform import FakeRunner
     from osiris.platform.process import Result
     from osiris.programs.programs import Programs
+    from thoth.log import Change
 
     def show(commit: str) -> str:
         return f"git -C {HOME}/Code/coin-flip show --format= --patch {commit}"
@@ -375,9 +375,9 @@ def test_changes_from_the_toolbar_open_each_questions_in_order_newest_last() -> 
 
 def test_changes_whose_program_is_gone_say_so_on_their_question() -> None:
     """As after the Program the question made was deleted."""
-    from osiris.harness.log import Change
     from osiris.platform import CommandError, FakeRunner
     from osiris.programs.programs import Programs
+    from thoth.log import Change
 
     show = f"git -C {HOME}/Code/coin-flip show --format= --patch abc"
     gone = CommandError(tuple(show.split()), 128, "not a git repository")
@@ -406,10 +406,10 @@ def test_changes_whose_program_is_gone_say_so_on_their_question() -> None:
 
 def replaced_turn(held: str) -> tuple[App, Any]:
     """An answer with a replaced commit and its replacement, as git shows them."""
-    from osiris.harness.log import Change
     from osiris.platform import FakeRunner
     from osiris.platform.process import Result
     from osiris.programs.programs import Programs
+    from thoth.log import Change
 
     def patch(path: str) -> Result:
         return Result((), 0, f"diff --git a/{path} b/{path}\n@@ -1 +1 @@\n-a\n+b")
@@ -457,7 +457,7 @@ def test_changes_all_replaced_say_so_on_their_question() -> None:
 
 def test_a_page_thoth_reads_opens_in_the_browser_group() -> None:
     """So the person can follow its sources (#197)."""
-    from osiris.harness.engine import ToolCalled
+    from thoth.engine import ToolCalled
 
     stand_in, _ = app()
     asked(stand_in, "what is a GtkLabel?")
@@ -477,7 +477,7 @@ def test_a_message_sent_now_waits_shown_while_the_engine_cuts_in() -> None:
 
 def test_commits_made_in_a_shell_are_among_a_questions_changes_when_it_ends() -> None:
     """#219: the model committed with git, not commit_program."""
-    from osiris.harness.log import Change
+    from thoth.log import Change
 
     class History:
         def commits_since(self, name: str, _since: object) -> list[tuple[str, str]]:
@@ -598,7 +598,7 @@ def test_a_question_asked_while_an_ended_answer_is_credited_keeps_its_own() -> N
 
 def test_changes_are_shown_for_the_conversation_they_were_asked_in() -> None:
     """The person may open another Conversation while git is read (#220)."""
-    from osiris.harness.log import Change
+    from thoth.log import Change
 
     stand_in, _ = app()
     stand_in.programs = lambda: SimpleNamespace(
@@ -623,7 +623,7 @@ def test_changes_are_shown_for_the_conversation_they_were_asked_in() -> None:
 
 def test_turning_allow_everything_on_clears_the_cards_waiting() -> None:
     """Review of #241."""
-    from osiris.harness.engine import ToolRequested
+    from thoth.engine import ToolRequested
 
     stand_in, _ = app()
     on_screen = asked(stand_in, "what is in /etc")
@@ -638,7 +638,7 @@ def test_allow_everything_restarts_the_tool_server_only_once_answers_end() -> No
     #241); the model is told when the server starts again."""
     stand_in, engine = app()
     stand_in.harness = Harness(
-        engine, stand_in.log, GPT, directory=HOME, tools=("osiris", ["serve"])
+        engine, stand_in.log, GPT, directory=HOME, tools=(("osiris", ["serve"]),)
     )
     asked(stand_in, "build me a timer")
     attached = len(engine.attached)

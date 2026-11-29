@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from osiris.harness.picker import Entry, Reference, Trigger, references, trigger
+from thoth.picker import Entry, Reference, Trigger, references, trigger
 
 
 @pytest.mark.parametrize(
@@ -30,7 +30,7 @@ def test_a_sign_at_the_start_of_the_word_being_typed_opens_the_picker(
 
 
 def test_what_is_typed_filters_starts_first_then_contains_ignoring_case() -> None:
-    from osiris.harness.picker import Entry, matching
+    from thoth.picker import Entry, matching
 
     readme = Entry("file", "README.md", "README.md", "")
     main = Entry("file", "src/main.py", "main.py", "src")
@@ -41,7 +41,7 @@ def test_what_is_typed_filters_starts_first_then_contains_ignoring_case() -> Non
 
 
 def test_a_programs_files_are_offered_by_where_they_are_in_it() -> None:
-    from osiris.harness.picker import Entry, project_files
+    from thoth.picker import Entry, project_files
 
     source = Path("/home/tester/Code/timer")
     offered = project_files(source, [Path("README.md"), Path("timer/clock.py")])

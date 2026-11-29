@@ -6,11 +6,11 @@ from collections.abc import Mapping
 
 import pytest
 
-from osiris.harness.media.catalog import CATALOG, FalCatalog
-from osiris.harness.media.error import MediaError
-from osiris.harness.media.image_model import ImageModel
 from osiris.platform import FakeHttpClient, HttpError
 from osiris.platform.http import Body
+from thoth.media.catalog import CATALOG, FalCatalog
+from thoth.media.error import MediaError
+from thoth.media.image_model import ImageModel
 
 SEARCH = f"{CATALOG}?category=text-to-image&status=active&limit=12&q=flat+anime"
 DETAILS = f"{CATALOG}?endpoint_id=fal-ai%2Fone&expand=openapi-3.0"

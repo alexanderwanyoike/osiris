@@ -10,8 +10,9 @@ from pathlib import Path
 
 import pytest
 
-from osiris.harness.admin import Request
-from osiris.harness.engine import (
+from osiris.platform import FakeFileSystem, HttpError
+from thoth.admin import Request
+from thoth.engine import (
     Answered,
     Event,
     Failed,
@@ -29,7 +30,7 @@ from osiris.harness.engine import (
     ToolCalled,
     ToolRequested,
 )
-from osiris.harness.harness import (
+from thoth.harness import (
     DENIED,
     REFUSED,
     Allowed,
@@ -38,9 +39,8 @@ from osiris.harness.harness import (
     Harness,
     Refused,
 )
-from osiris.harness.log import LOG_FILE, HarnessLog
-from osiris.harness.picker import Entry, Reference
-from osiris.platform import FakeFileSystem, HttpError
+from thoth.log import LOG_FILE, HarnessLog
+from thoth.picker import Entry, Reference
 
 HOME = Path("/home/tester")
 NOON = datetime(2026, 10, 17, 12, 0, tzinfo=UTC)
@@ -170,7 +170,7 @@ def harness(
         log,
         model,
         directory=HOME,
-        tools=("osiris", ["python3", "tool_server.py"]),
+        tools=(("osiris", ["python3", "tool_server.py"]),),
         auto_mode=lambda: bool(allowed and allowed[0]),
     )
     return subject, engine, files
@@ -783,6 +783,43 @@ def test_the_tools_are_attached_where_the_session_runs_once_each() -> None:
     assert engine.attached == [("osiris", HOME), ("osiris", POMODORO)]
 
 
+def with_both_servers() -> tuple[Harness, FakeEngine]:
+    engine, files = FakeEngine(), FakeFileSystem()
+    subject = Harness(
+        engine,
+        HarnessLog(files, HOME / LOG_FILE, clock=lambda: NOON),
+        GPT,
+        directory=HOME,
+        tools=(("osiris", ["serve"]), ("osiris_harness", ["serve-own"])),
+    )
+    return subject, engine
+
+
+def test_every_tool_server_is_attached_where_the_session_runs() -> None:
+    """The Osiris tools and the Harness's own tools run side by side."""
+    subject, engine = with_both_servers()
+    subject.ask("hello")
+    assert engine.attached == [("osiris", HOME), ("osiris_harness", HOME)]
+
+
+def test_only_the_server_the_engine_forgot_is_attached_again() -> None:
+    """Attaching one still running would stop it under a tool call."""
+    subject, engine = with_both_servers()
+    subject.ask("hello")
+    engine.attached.remove(("osiris_harness", HOME))
+    subject.ask("again")
+    assert engine.attached == [("osiris", HOME), ("osiris_harness", HOME)]
+
+
+def test_restarting_attaches_every_server_again() -> None:
+    """Turning auto mode on or off restarts them, so the Harness's own tools
+    tell the model what it may now run."""
+    subject, engine = with_both_servers()
+    subject.ask("hello")
+    subject.restart_tools()
+    assert engine.attached == [("osiris", HOME), ("osiris_harness", HOME)] * 2
+
+
 def test_a_question_after_the_engine_forgot_the_tools_attaches_them_again() -> None:
     """The Engine unloads a folder left idle and forgets what was attached
     there; a running server is left alone, so no tool call is cut off."""
@@ -869,7 +906,7 @@ def test_what_auto_mode_allows_is_logged_as_auto_mode() -> None:
 
 
 def test_restarting_the_tools_attaches_them_again_where_they_run() -> None:
-    """The tool server reads what it may tell the model when it starts."""
+    """Each tool server reads what it may tell the model when it starts."""
     subject, engine, _ = harness()
     subject.ask("hello")
     subject.restart_tools()

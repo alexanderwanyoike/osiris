@@ -9,14 +9,14 @@ from pathlib import Path
 
 import pytest
 
-from osiris.harness.media.connected import USAGE_FILE, ConnectedFal
-from osiris.harness.media.error import MediaError
-from osiris.harness.media.fal import RUN, FalImages
-from osiris.harness.media.key import save_fal_key
-from osiris.harness.media.limit_setting import set_daily_limit
-from osiris.harness.media.model_setting import DEFAULT_IMAGE_MODEL
-from osiris.harness.media.model_spec import ModelSpec
 from osiris.platform import FakeFileSystem, FakeHttpClient, HttpError
+from thoth.media.connected import USAGE_FILE, ConnectedFal
+from thoth.media.error import MediaError
+from thoth.media.fal import RUN, FalImages
+from thoth.media.key import save_fal_key
+from thoth.media.limit_setting import set_daily_limit
+from thoth.media.model_setting import DEFAULT_IMAGE_MODEL
+from thoth.media.model_spec import ModelSpec
 
 HOME = Path("/home/tester")
 MONDAY = date(2026, 11, 23)

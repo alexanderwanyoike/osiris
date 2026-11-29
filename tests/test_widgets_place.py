@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import pytest
 
-from osiris.harness.widgets_place import LEAST, MOST, SHARE, place
+from thoth.widgets_place import LEAST, MOST, SHARE, place
 
 
 @pytest.mark.parametrize(

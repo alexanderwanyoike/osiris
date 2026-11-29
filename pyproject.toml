@@ -41,7 +41,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["osiris*"]
+include = ["osiris*", "thoth*"]
 
 [tool.setuptools.package-data]
 "osiris.resources" = ["**/*"]
@@ -94,7 +94,7 @@ max-complexity = 10
 
 [tool.mypy]
 python_version = "3.14"
-packages = ["osiris"]
+packages = ["osiris", "thoth"]
 strict = true
 warn_unreachable = true
 # gi has no usable stubs; the GUI modules are excluded from strict typing
@@ -109,7 +109,7 @@ module = ["archinstall", "archinstall.*", "parted"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
-module = ["osiris.apps.*"]
+module = ["osiris.apps.*", "thoth.apps.*"]
 disallow_untyped_defs = false
 
 [tool.pytest.ini_options]
@@ -120,9 +120,9 @@ markers = [
 ]
 
 [tool.coverage.run]
-source = ["osiris"]
-omit = ["osiris/apps/*"]        # GTK windows are not unit-testable
+source = ["osiris", "thoth"]
+omit = ["osiris/apps/*", "thoth/apps/*"]        # GTK windows are not unit-testable
 
 [tool.vulture]
-paths = ["osiris"]
+paths = ["osiris", "thoth"]
 min_confidence = 80

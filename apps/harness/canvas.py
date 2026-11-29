@@ -13,11 +13,11 @@ gi.require_version("Adw", "1")
 gi.require_version("GtkSource", "5")
 from gi.repository import Adw, Gio, Gtk, GtkSource, Pango  # noqa: E402
 
-from osiris.harness.engine import FileChange  # noqa: E402
-from osiris.harness.file_tree import Node, tree  # noqa: E402
-from osiris.harness.panels import Kind, Panels, Tab  # noqa: E402
-from osiris.harness.review import file_lines  # noqa: E402
-from osiris.harness.titles import title_of  # noqa: E402
+from thoth.engine import FileChange  # noqa: E402
+from thoth.file_tree import Node, tree  # noqa: E402
+from thoth.panels import Kind, Panels, Tab  # noqa: E402
+from thoth.review import file_lines  # noqa: E402
+from thoth.titles import title_of  # noqa: E402
 from osiris.programs.programs import Program  # noqa: E402
 
 #: The Conversation the Canvas is showing, when no other is named.

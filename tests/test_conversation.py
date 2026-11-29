@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from osiris.harness.activity import Step
-from osiris.harness.admin import Request
-from osiris.harness.conversation import Conversation, State, Turn
-from osiris.harness.engine import (
+from thoth.activity import Step
+from thoth.admin import Request
+from thoth.conversation import Conversation, State, Turn
+from thoth.engine import (
     Answered,
     Choice,
     Delivered,
@@ -24,9 +24,9 @@ from osiris.harness.engine import (
     ToolFinished,
     ToolRequested,
 )
-from osiris.harness.harness import Allowed, Asking, Refused
-from osiris.harness.log import Change
-from osiris.harness.tasks import Progress, Task
+from thoth.harness import Allowed, Asking, Refused
+from thoth.log import Change
+from thoth.tasks import Progress, Task
 
 S = "ses_1"
 GPT = ModelRef("openai", "gpt-5.5")
@@ -691,7 +691,7 @@ def test_a_turn_knows_the_program_commits_its_question_made() -> None:
 
 
 def test_a_past_conversation_comes_back_with_the_skills_its_answers_proposed() -> None:
-    from osiris.harness.proposals import Proposal
+    from thoth.proposals import Proposal
 
     tidy = Proposal("tidy-imports", "Sort imports", "Run ruff.")
     talk = Conversation.restored(

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import threading
 
-from osiris.harness.picker import Entry, Reference
+from thoth.picker import Entry, Reference
 
 from .test_side_by_side import app, asked
 
@@ -44,8 +44,8 @@ def test_the_picker_offers_the_projects_files_and_the_skills_there() -> None:
     from pathlib import Path
     from types import SimpleNamespace
 
-    from osiris.harness.harness import Harness
     from tests.test_harness import GPT, HOME
+    from thoth.harness import Harness
 
     project = HOME / "Code" / "timer"
     stand_in, engine = app()
@@ -66,9 +66,9 @@ def test_the_picker_offers_the_projects_files_and_the_skills_there() -> None:
 def test_a_folder_that_is_no_program_offers_no_files_and_no_problem() -> None:
     from types import SimpleNamespace
 
-    from osiris.harness.harness import Harness
     from osiris.programs.programs import ProgramError
     from tests.test_harness import GPT, HOME
+    from thoth.harness import Harness
 
     def no_program(name: str) -> list[object]:
         raise ProgramError(f"There is no Program called {name}")
@@ -98,9 +98,9 @@ def test_at_offers_the_projects_files_then_its_servers_and_their_resources() -> 
     from pathlib import Path
     from types import SimpleNamespace
 
-    from osiris.harness.connectors import State
-    from osiris.harness.harness import Harness
     from tests.test_harness import GPT, HOME
+    from thoth.connectors import State
+    from thoth.harness import Harness
 
     project = HOME / "Code" / "timer"
     stand_in, engine = app()
@@ -123,10 +123,10 @@ def test_at_offers_the_projects_files_then_its_servers_and_their_resources() -> 
 def test_the_app_keeps_connectors_in_the_engines_config_and_asks_their_state() -> None:
     from types import SimpleNamespace
 
-    from osiris.harness.connectors import Connector, State
-    from osiris.harness.harness import Harness
     from osiris.platform import FakeFileSystem
     from tests.test_harness import GPT, HOME
+    from thoth.connectors import Connector, State
+    from thoth.harness import Harness
 
     project = HOME / "Code" / "timer"
     stand_in, engine = app()
