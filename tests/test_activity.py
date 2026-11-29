@@ -72,9 +72,16 @@ def test_an_osiris_tool_is_named_by_what_it_does(
     assert (step.doing, step.record) == (doing, record)
 
 
-def test_a_picture_theme_is_named_by_what_it_does() -> None:
-    """The Harness's own tools make it, as painting needs the image model."""
-    step = Step("osiris_harness_make_picture_theme", ("*",))
+@pytest.mark.parametrize(
+    "action",
+    [
+        "osiris_harness_make_picture_theme",
+        # A Conversation from before the picture tools moved.
+        "osiris_make_picture_theme",
+    ],
+)
+def test_a_picture_theme_is_named_by_what_it_does(action: str) -> None:
+    step = Step(action, ("*",))
     assert (step.doing, step.record) == (
         "Making a theme from a picture",
         "Made a theme from a picture",
