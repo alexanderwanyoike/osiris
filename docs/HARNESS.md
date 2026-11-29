@@ -126,7 +126,8 @@ and the agent loop are rented from an **Engine**, opencode first.
   `skill` permission rule of its own in the Engine's config, after the rules
   it overrides since the last match wins; one turned off is not offered under
   `/`. After a long or hard task Osiris may propose a skill with its
-  `propose_skill` tool, which writes nothing: the proposal is logged, and a
+  `propose_skill` tool, one of the Harness's own tools (`osiris_harness`),
+  which writes nothing: the proposal is logged, and a
   card under the answer shows it in full with Keep it and No thanks. Only
   Keep it writes it, as `~/.config/opencode/skills/<name>/SKILL.md`; a name
   that is not plain lower-case words joined by hyphens is refused, so it
@@ -248,8 +249,12 @@ apps/harness/admin_card.py    the admin password card
 apps/harness/askpass.py       the askpass helper sudo runs, and its own dialog
 osiris/platform/http          the HTTP port the adapter talks through
 osiris/apps/tool_server       the Osiris tools as an MCP server, each with its Action tier
+osiris/apps/harness_tools     the Harness's own tools, such as proposing a skill, and what
+                              auto mode lets run
+osiris/apps/session_tools     a tool server that knows which session made each call
 osiris/themes/actions         what the tools do with Themes, behind osiris/themes/store
 apps/harness/tool_server.py   runs the tool server on stdio over the theme engine
+apps/harness/harness_tools.py runs the Harness's own tools on stdio
 apps/harness/theme_store.py   the theme engine as a ThemeStore, for acting
 provision/harness.py          installs the drawer, extension, applet, D-Bus activation, autostart,
                               the askpass helper and the agent's sudo
@@ -281,8 +286,9 @@ every folder's servers running until the Engine restarts.
 | `set_default_image_model` | an undoable change | makes a model FAL offers the person's default for pictures, or goes back to the shipped one | restores the choice it replaced |
 
 opencode runs MCP tools from its code mode (`tools.osiris.apply_theme(...)`),
-and checks each call as the action `osiris_<tool>`. The starting rules allow
-`osiris_*`, so they run without a card, because each tool only looks or makes a
+and checks each call as the action `osiris_<tool>`; the Harness's own tools
+run as `osiris_harness`, so theirs are `osiris_harness_<tool>`. The starting
+rules allow `osiris_*`, which covers both, so they run without a card, because each tool only looks or makes a
 reversible change. The exception is the money `make_picture_theme` spends from
 the person's FAL account, which cannot be returned and has no limit unless they
 set a daily one in Settings. The tier is a hint to the model, not a decision.
