@@ -5,6 +5,8 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 
+from osiris.harness.connectors import HARNESS_TOOLS, OWN_TOOLS
+
 
 def _path(resource: str) -> str:
     """The last two parts of a path; a folder pattern loses its ``*``."""
@@ -127,8 +129,7 @@ class Step:
     def _phrase(self) -> Phrase:
         if self.action in PHRASES:
             return PHRASES[self.action]
-        name = self.action.removeprefix("osiris_").replace("_", " ")
-        return Phrase("Using", "Used", "use", what=name)
+        return Phrase("Using", "Used", "use", what=tool_name(self.action))
 
     @property
     def _what(self) -> str:
@@ -150,3 +151,12 @@ def elapsed(seconds: float) -> str:
     """Whole seconds only, so the count steps once a second."""
     minutes, rest = divmod(int(seconds), 60)
     return f"{minutes}m {rest:02d}s" if minutes else f"{rest}s"
+
+
+def tool_name(action: str) -> str:
+    """An action in words, without the name of the server that offers it.
+    The Harness's own tools go first, as their name starts with the other."""
+    for server in (HARNESS_TOOLS, OWN_TOOLS):
+        if action.startswith(f"{server}_"):
+            return action.removeprefix(f"{server}_").replace("_", " ")
+    return action.replace("_", " ")

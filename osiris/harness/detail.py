@@ -10,7 +10,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from enum import Enum
 
-from osiris.harness.activity import Step
+from osiris.harness.activity import Step, tool_name
 
 
 class Kind(Enum):
@@ -120,7 +120,7 @@ def _words(value: object) -> str:
 
 def _tool(step: Step) -> Detail:
     """Any other tool, the Osiris tools among them: its name and inputs."""
-    name = step.action.removeprefix("osiris_").replace("_", " ")
+    name = tool_name(step.action)
     inputs = tuple((key, _words(value)) for key, value in (step.input or {}).items())
     return Detail(Kind.TOOL, name, _output(step), inputs=inputs)
 
