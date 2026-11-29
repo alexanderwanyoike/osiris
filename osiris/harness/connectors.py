@@ -16,13 +16,13 @@ from osiris.harness.engine_config import ENGINE_CONFIG, edit, read
 from osiris.harness.picker import Entry
 from osiris.platform import FileSystem
 
-#: The name Osiris attaches its own tool server under, which no connector of
-#: the person's may take.
+#: The name Osiris attaches the Osiris tools under.
 OWN_TOOLS = "osiris"
 #: The name the Harness attaches its own tools under. It starts "osiris_" so
 #: the starting rules' allow for the Osiris tools covers it as well.
 HARNESS_TOOLS = "osiris_harness"
-#: Every name Osiris attaches a tool server under.
+#: Every name Osiris attaches a tool server under, which no connector of the
+#: person's may take.
 OWN_SERVERS = frozenset({OWN_TOOLS, HARNESS_TOOLS})
 
 

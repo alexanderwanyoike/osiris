@@ -39,7 +39,7 @@ and the agent loop are rented from an **Engine**, opencode first.
 - **Unless the person allows everything.** A switch beside the message box,
   the same one as in Settings, turns on auto mode (`osiris.harness.trust`):
   the Harness answers every request once without a card, logged as `allowed`
-  by `auto mode`, and restarts the tool server so the model is told. A deny
+  by `auto mode`, and restarts the tool servers so its own tools tell the model. A deny
   rule still refuses, since the Engine never asks about it, and a command
   using sudo still asks for the password. It is off until the person turns it
   on.

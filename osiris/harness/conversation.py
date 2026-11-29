@@ -288,8 +288,8 @@ class Conversation:
             self.turns[-1].changes = changes
 
     def ran(self, tools: list[str]) -> None:
-        """The tool server's tools run so far for the latest question, as it
-        logged them; each becomes a step once."""
+        """The tools of Osiris's own servers run so far for the latest
+        question, as they logged them; each becomes a step once."""
         if not self.turns:
             return
         turn = self.turns[-1]

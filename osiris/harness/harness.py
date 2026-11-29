@@ -116,7 +116,7 @@ class Harness:
         self._tools_in: set[Path] = set()
         #: Moves run off the main loop, two at once at an answer's end.
         self._attaching = threading.Lock()
-        #: A restart of the tool server held until no answer runs.
+        #: A restart of the tool servers held until no answer runs.
         self._restart_when_idle = False
         self._session: str | None = None
         #: Sessions working on a question, served whichever one is on screen,
@@ -194,13 +194,13 @@ class Harness:
             self._tools_in.add(directory)
 
     def restart_tools(self) -> None:
-        """Attach the tool server again where it runs now; other folders get a
-        fresh one when next used."""
+        """Attach every tool server again where it runs now; other folders get
+        fresh ones when next used."""
         self._tools_in.clear()
         self._ready(self._directory)
 
     def restart_tools_once_idle(self) -> None:
-        """Restart the tool server now, or once no answer runs: a restart
+        """Restart the tool servers now, or once no answer runs: a restart
         stops any tool call under way."""
         if self._running:
             self._restart_when_idle = True

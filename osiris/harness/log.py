@@ -135,8 +135,8 @@ class HarnessLog:
         )
 
     def ran_by_question(self, session: str) -> list[list[str]]:
-        """For each question the session was asked, the tool server's tools
-        that ran while answering it, as the Engine names them."""
+        """For each question the session was asked, the tools of Osiris's own
+        servers that ran while answering it, as the Engine names them."""
         return self._by_question(session, "ran", lambda e: str(e["tool"]))
 
     def _by_question[T](

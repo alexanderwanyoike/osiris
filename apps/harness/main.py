@@ -1636,8 +1636,8 @@ class Application(Adw.Application):
         set_daily_limit(self.files, self.home, images)
 
     def set_auto_mode(self, on: bool) -> None:
-        """Keep the person's choice; the tool server tells the model when it
-        starts, so it is restarted."""
+        """Keep the person's choice; the Harness's own tools tell the model when
+        they start, so the tool servers are restarted."""
         turn_auto_mode(self.files, self.home, on=on)
         if self.drawer is not None:
             self.drawer.refresh()

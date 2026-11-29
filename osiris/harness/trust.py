@@ -1,6 +1,6 @@
 """Whether the person has turned on auto mode (CONTEXT.md).
 
-Kept as a file in their home, so the Harness and the tool server, separate
+Kept as a file in their home, so the Harness and its own tool server, separate
 processes, read the same choice.
 """
 
