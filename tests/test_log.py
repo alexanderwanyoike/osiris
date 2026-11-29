@@ -326,3 +326,22 @@ def test_changes_logged_before_the_record_existed_still_show() -> None:
         [Change("Made Calm", None)],
         [Change("Made Ember", None)],
     ]
+
+
+def test_deleting_erases_what_the_conversation_shows_and_nothing_else() -> None:
+    """While one Conversation still answers, another is asked; an entry naming
+    no session shows under the one asked last, so deleting that one erases it
+    and deleting the other leaves it."""
+    files = FakeFileSystem()
+    subject, tools = with_the_record(files)
+    subject.write("sent", session="ses_2", text="build a timer")
+    subject.write("sent", session="ses_1", text="make it calm")
+    subject.write(
+        "answered", session="ses_2", provider="p", model="m", tokens={}, cost=0
+    )
+    tools.write("changed", summary="Made Calm", undo=None)
+    assert subject.changes_by_question("ses_1") == [[Change("Made Calm", None)]]
+    subject.forget("ses_2")
+    assert subject.changes_by_question("ses_1") == [[Change("Made Calm", None)]]
+    subject.forget("ses_1")
+    assert tools.entries() == []
