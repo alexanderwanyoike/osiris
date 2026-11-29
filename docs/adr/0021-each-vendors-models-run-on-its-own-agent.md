@@ -34,9 +34,11 @@ the Python Agent SDK for Claude.
   web, run a command). Each Engine adapter translates its own tool names into
   them. An action it cannot name asks, even where its rules would allow it;
   **Auto mode** answers it like any other.
-- Claude Code is not bundled on the ISO. It is installed when the person asks,
-  with Anthropic's own installer, signed in with Claude Code's own sign-in
-  (`claude auth login`), and kept current by Claude Code. Osiris shows no
+- Claude Code is not bundled on the ISO, and Osiris does not ship the copy the
+  Agent SDK carries inside it. The adapter points the SDK at the person's own
+  `claude`. Claude Code is installed when the person asks, with Anthropic's own
+  install script, fetched and then run as an argv array (ADR 0002). It signs in
+  with its own sign-in (`claude auth login`) and keeps itself current. Osiris shows no
   sign-in of its own. A copy the person already has is used as it is, with its
   settings. Osiris never stores their tokens.
 - Each Engine's own permission rules decide what asks (ADR 0020). Every request
