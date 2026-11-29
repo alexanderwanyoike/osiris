@@ -22,7 +22,6 @@ from osiris.apps.session_tools import (
     SessionTools,
     explained_by,
 )
-from osiris.platform import FileSystem
 from osiris.programs.programs import FOLLOW_THEME, ProgramError, Programs
 from osiris.skins.imports import UnusableDownload
 from osiris.skins.pack import SkinpackError
@@ -34,16 +33,6 @@ from osiris.themes.wallpapers import UserWallpapers, WallpaperError
 
 #: What the Osiris tools are called; each run is logged as NAME_<tool>.
 NAME = "osiris"
-#: The command Osiris installs to start the tools (provision/themes.py).
-COMMAND = "/usr/bin/osiris-tools"
-
-
-def command(files: FileSystem, python: str, repo: Path) -> list[str]:
-    """How to start the tools: Osiris's command, or a checkout's own copy where
-    Osiris is not installed."""
-    if files.exists(Path(COMMAND)):
-        return [COMMAND]
-    return [python, str(repo / "apps" / "tools" / "main.py")]
 
 
 INSTRUCTIONS = f"""\

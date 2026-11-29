@@ -65,6 +65,7 @@ from sidebar import Sidebar  # noqa: E402
 from skills_tab import SkillsTab  # noqa: E402
 from terminal import Terminal  # noqa: E402
 
+from osiris.apps.tools_command import command as osiris_tools  # noqa: E402
 from osiris.apps.user_css import UserCss  # noqa: E402
 
 from osiris.harness import admin  # noqa: E402
@@ -158,7 +159,6 @@ NO_CANVAS_BELOW = "max-width: 1100sp"
 UNTITLED = "New conversation"
 
 #: Run by the Engine for every session; it acts through the theme engine.
-TOOL_SERVER = os.path.join(HERE, "tool_server.py")
 HARNESS_TOOL_SERVER = os.path.join(HERE, "harness_tools.py")
 
 DRAWER_BUS = "dev.osiris.HarnessDrawer"
@@ -1779,7 +1779,7 @@ class Application(Adw.Application):
                     ToolRecord(files, me.home / RECORD_FILE),))
                 self.harness = Harness(engine, self.log, self.models.default,
                                        directory=me.home,
-                                       tools=((TOOLS, [sys.executable, TOOL_SERVER]),
+                                       tools=((TOOLS, osiris_tools(files, sys.executable, Path(REPO))),
                                               (HARNESS_TOOLS,
                                                [sys.executable, HARNESS_TOOL_SERVER])),
                                        auto_mode=lambda: auto_mode_on(

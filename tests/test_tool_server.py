@@ -468,7 +468,7 @@ def test_every_tool_the_server_runs_is_logged_for_its_question() -> None:
 
 
 def test_the_tools_start_from_the_command_osiris_installs() -> None:
-    from osiris.apps.tool_server import COMMAND, command
+    from osiris.apps.tools_command import COMMAND, command
 
     files = FakeFileSystem()
     files.write(Path(COMMAND), "")
@@ -476,7 +476,7 @@ def test_the_tools_start_from_the_command_osiris_installs() -> None:
 
 
 def test_from_a_checkout_the_tools_start_from_its_own_copy() -> None:
-    from osiris.apps.tool_server import command
+    from osiris.apps.tools_command import command
 
     assert command(FakeFileSystem(), "python3", Path("/repo")) == [
         "python3",

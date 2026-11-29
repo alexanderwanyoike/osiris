@@ -14,6 +14,11 @@ for candidate in ("/usr/share/osiris/lib", REPO):
     if os.path.isdir(os.path.join(candidate, "osiris")):
         sys.path.insert(0, candidate)
         break
+# The theme engine's adapter ships with the Osiris tools.
+for candidate in ("/usr/share/osiris/tools", os.path.join(REPO, "apps", "tools")):
+    if os.path.isdir(candidate):
+        sys.path.insert(0, candidate)
+        break
 
 from theme_store import EngineStore  # noqa: E402
 
