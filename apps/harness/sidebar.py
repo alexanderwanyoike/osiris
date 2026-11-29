@@ -1,5 +1,5 @@
-"""The sidebar of Expanded: past Conversations grouped by Project
-(docs/HARNESS-LAYOUT.md). Quiet on purpose: no counts or previews, only a
+"""The sidebar of Expanded: past Conversations grouped by Project.
+Quiet on purpose: no counts or previews, only a
 spinner while Osiris works and a dot for an answer not yet seen.
 
 The grouping is decided in osiris/harness/history.py, where it is tested.

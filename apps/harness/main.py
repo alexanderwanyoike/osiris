@@ -146,7 +146,7 @@ RECONNECT_SECONDS = 3
 #: The widest the conversation grows, in pixels, however wide the drawer.
 READABLE = 820
 #: Narrower than this the drawer is Compact: the sidebar folds away behind its
-#: toggle (CONTEXT.md, docs/HARNESS-LAYOUT.md).
+#: toggle (CONTEXT.md).
 COMPACT_BELOW = "max-width: 760sp"
 #: Narrower than this there is no room for the Canvas; the cards under each
 #: answer carry the same things.
