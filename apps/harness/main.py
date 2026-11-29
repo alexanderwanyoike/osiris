@@ -78,6 +78,7 @@ from osiris.harness.connectors import (  # noqa: E402
     read_connectors,
     remove_connector,
     save_connector,
+    theirs,
 )
 from osiris.harness.conversation import Conversation, State, Turn  # noqa: E402
 from osiris.harness.harness import Answer, Asking, Harness  # noqa: E402
@@ -1347,7 +1348,7 @@ class Application(Adw.Application):
             except ProgramError:
                 # A folder in ~/Code the person made themselves.
                 files = []
-            connected = (offered_servers(servers.connector_states(directory), TOOLS)
+            connected = (offered_servers(servers.connector_states(directory))
                          + servers.resources(directory)) if servers else []
             offered = skills.skills(directory) if skills else []
             return {"@": project_files(directory, files) + connected,
@@ -1384,7 +1385,7 @@ class Application(Adw.Application):
             window = next((m.context for m in accounts.models() if m.ref == model),
                           0) if accounts and model and use else 0
             return (branch(SubprocessRunner(sink=lambda _line: None), directory),
-                    {name: s for name, s in states.items() if name != TOOLS},
+                    theirs(states),
                     use, window)
 
         def found(gathered) -> None:

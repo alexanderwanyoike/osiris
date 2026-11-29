@@ -22,6 +22,8 @@ OWN_TOOLS = "osiris"
 #: The name the Harness attaches its own tools under. It starts "osiris_" so
 #: the starting rules' allow for the Osiris tools covers it as well.
 HARNESS_TOOLS = "osiris_harness"
+#: Every name Osiris attaches a tool server under.
+OWN_SERVERS = frozenset({OWN_TOOLS, HARNESS_TOOLS})
 
 
 @dataclass(frozen=True)
@@ -103,13 +105,17 @@ def remove_connector(files: FileSystem, home: Path, name: str) -> bool:
     return edit(files, home / ENGINE_CONFIG, lambda config: bool(removed(config, name)))
 
 
-def offered_servers(states: dict[str, State], own: str) -> list[Entry]:
-    """The servers @ offers: those working now, but not ``own``, the tool
-    server Osiris attaches for itself."""
+def theirs(states: dict[str, State]) -> dict[str, State]:
+    """The person's servers, without the ones Osiris attaches for itself."""
+    return {name: state for name, state in states.items() if name not in OWN_SERVERS}
+
+
+def offered_servers(states: dict[str, State]) -> list[Entry]:
+    """The servers @ offers: the person's that are working now."""
     return [
         Entry("connector", name, name, "MCP server")
-        for name, state in sorted(states.items())
-        if state.status == "connected" and name != own
+        for name, state in sorted(theirs(states).items())
+        if state.status == "connected"
     ]
 
 
