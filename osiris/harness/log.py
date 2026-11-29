@@ -7,15 +7,15 @@ deleting a Conversation, which erases it from here too (CONTEXT.md).
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Protocol
 
 from osiris.harness.proposals import Proposal
 from osiris.platform import FileSystem
+from osiris.records.lines import JsonLines, now
 
 #: Relative to the home: the person's data, not configuration.
 LOG_FILE = ".local/share/osiris/harness/log.jsonl"
@@ -37,10 +37,6 @@ def _made_by(change: Mapping[str, Any], asking: str) -> str:
     return session if isinstance(session, str) else asking
 
 
-def _now() -> datetime:
-    return datetime.now(UTC)
-
-
 class Record(Protocol):
     """Another program's record of what it did for the Harness's sessions,
     in the log's own line shape, such as the Osiris tools'."""
@@ -55,18 +51,15 @@ class HarnessLog:
         self,
         files: FileSystem,
         path: Path,
-        clock: Callable[[], datetime] = _now,
+        clock: Callable[[], datetime] = now,
         records: Sequence[Record] = (),
     ) -> None:
-        self._files = files
-        self._path = path
-        self._clock = clock
+        self._lines = JsonLines(files, path, clock)
         #: Read as part of the log, in time order; written only by their owners.
         self._records = tuple(records)
 
     def write(self, kind: str, **fields: object) -> None:
-        entry = {"time": self._clock().isoformat(), "kind": kind, **fields}
-        self._files.append(self._path, json.dumps(entry, ensure_ascii=False) + "\n")
+        self._lines.write(kind, **fields)
 
     def programs_worked_on(self) -> list[tuple[str, str]]:
         """Each session that changed a Program, and the first Program it changed."""
@@ -96,12 +89,11 @@ class HarnessLog:
         """Erase everything logged for a deleted Conversation."""
         kept = []
         current = ""
-        for entry in self._own():
+        for entry in self._lines.entries():
             current = entry.get("session", current)
             if current != session:
-                kept.append(json.dumps(entry, ensure_ascii=False) + "\n")
-        if self._files.exists(self._path):
-            self._files.write(self._path, "".join(kept))
+                kept.append(entry)
+        self._lines.keep(kept)
         for record in self._records:
             record.forget(session)
 
@@ -117,18 +109,13 @@ class HarnessLog:
         )
 
     def _entries(self) -> list[dict[str, Any]]:
-        entries = self._own()
+        entries = self._lines.entries()
         if not self._records:
             return entries
         for record in self._records:
             entries.extend(record.entries())
         # Stable, so entries logged in the same instant keep their order.
         return sorted(entries, key=lambda entry: str(entry["time"]))
-
-    def _own(self) -> list[dict[str, Any]]:
-        if not self._files.exists(self._path):
-            return []
-        return [json.loads(line) for line in self._files.read(self._path).splitlines()]
 
     def asked_at(self, session: str) -> datetime | None:
         """When the session was last asked a question."""
