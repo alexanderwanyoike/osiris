@@ -6,9 +6,8 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from mcp.server.mcpserver.exceptions import ToolError
-from mcp.types import ToolAnnotations
 
-from osiris.apps.session_tools import SessionTools
+from osiris.apps.session_tools import LOOK, SessionTools
 from osiris.harness.connectors import HARNESS_TOOLS
 from osiris.harness.log import HarnessLog
 from osiris.harness.proposals import plain
@@ -34,7 +33,7 @@ def server(
     logged = tools.logged
 
     # A look, because it changes nothing until the person keeps the skill.
-    @tools.tool(annotations=ToolAnnotations(read_only_hint=True))
+    @tools.tool(annotations=LOOK)
     def propose_skill(name: str, description: str, body: str) -> str:
         """Propose a skill: how to do a kind of task again, worked out while
         doing it. The person reads it in full and keeps it or not; nothing is

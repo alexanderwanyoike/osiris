@@ -15,10 +15,9 @@ from typing import Annotated
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
-from mcp.types import ToolAnnotations
 from pydantic import Field
 
-from osiris.apps.session_tools import Logged, SessionTools
+from osiris.apps.session_tools import LOOK, UNDOABLE, Logged, SessionTools
 from osiris.harness.connectors import OWN_TOOLS
 from osiris.harness.log import HarnessLog
 from osiris.harness.media.error import MediaError
@@ -122,10 +121,6 @@ PICTURE_STYLE = "wide desktop wallpaper, no text"
 
 #: A seed as the model must give it; words like "dusk blue" are refused.
 Seed = Annotated[str, Field(pattern="^#[0-9a-fA-F]{6}$")]
-
-#: The Action tiers, as the model sees them on each tool.
-LOOK = ToolAnnotations(read_only_hint=True)
-UNDOABLE = ToolAnnotations(read_only_hint=False, destructive_hint=False)
 
 
 #: Failures a model can act on, such as a shader that does not compile.

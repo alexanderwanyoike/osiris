@@ -11,7 +11,11 @@ from contextvars import ContextVar
 from typing import Any, Protocol
 
 from mcp.server.mcpserver import Context, MCPServer
-from mcp.types import CallToolResult, InputRequiredResult
+from mcp.types import CallToolResult, InputRequiredResult, ToolAnnotations
+
+#: The Action tiers, as the model sees them on each tool.
+LOOK = ToolAnnotations(read_only_hint=True)
+UNDOABLE = ToolAnnotations(read_only_hint=False, destructive_hint=False)
 
 #: Where the Engine names, on each tool call, the session it makes it for.
 SESSION_META = "ai.opencode/sessionID"
