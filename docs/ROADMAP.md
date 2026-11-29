@@ -122,7 +122,7 @@ The next stretch of work is these features.
 | The rename | CONTEXT.md, the ADRs and the code use Thoth, Harness and Osiris as newly defined |
 | Thoth for coding | Checks before "done", P3.10, a clearer approval card, typing while it works |
 | Thoth for research | Web search with sources, documents on the Canvas, P3.9 |
-| Thoth models | Local models, a Claude plan through Claude Code and a Gemini plan through Antigravity (ADR 0021) |
+| Thoth models | Local models, and a Claude plan through Claude Code (ADR 0021) |
 | Thoth media | P3.8, fal.ai first |
 | Thoth parity | What a full AI desktop app offers, beyond the features above |
 

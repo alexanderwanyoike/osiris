@@ -98,8 +98,8 @@ _Avoid_: assistant, agent, copilot
 
 **Engine**:
 What the **Harness** rents for model access and the agent loop, replaceable
-without changing the **Harness**: opencode, Claude Code for Claude models and
-Antigravity for Gemini models. The person's chosen model decides the **Engine**.
+without changing the **Harness**: opencode, and Claude Code for Claude models.
+The person's chosen model decides the **Engine**.
 _Avoid_: backend, provider
 
 **Provider**:
