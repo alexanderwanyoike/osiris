@@ -26,8 +26,9 @@ Reinstalling the theme system after an edit:
 python3 /home/<user>/osiris/provision/themes.py --repo /home/<user>/osiris
 ```
 
-It replaces Osiris's library whole, so run the Harness's setup after it, which
-installs the thoth package; Super+A finds nothing to import until it does:
+That installs the osiris package. The Harness's own setup installs the thoth
+package, so after an edit under `thoth/`, or on a VM set up before the package
+existed, run it too:
 
 ```
 python3 /home/<user>/osiris/provision/harness.py --repo /home/<user>/osiris
