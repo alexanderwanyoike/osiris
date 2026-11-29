@@ -100,14 +100,16 @@ class HarnessLog:
 
     def forget(self, session: str) -> None:
         """Erase everything logged for a deleted Conversation, from the log and
-        each record. An entry naming no session belongs to the one before it,
-        whichever file either is in, so it is worked out over both."""
+        each record: what its questions show, by the same rule (_made_by), so
+        an entry naming no session goes with the question asked last before
+        it, in whichever file that is."""
         sources = [self._lines.entries(), *(r.entries() for r in self._records)]
         kept: list[list[dict[str, Any]]] = [[] for _ in sources]
-        current = ""
+        asking = ""
         for entry, source in _in_time_order(sources):
-            current = entry.get("session", current)
-            if current != session:
+            if entry["kind"] == "sent":
+                asking = entry.get("session", "")
+            if _made_by(entry, asking) != session:
                 kept[source].append(entry)
         self._lines.keep(kept[0])
         for record, entries in zip(self._records, kept[1:], strict=True):
