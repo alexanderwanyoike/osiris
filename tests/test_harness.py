@@ -783,8 +783,7 @@ def test_the_tools_are_attached_where_the_session_runs_once_each() -> None:
     assert engine.attached == [("osiris", HOME), ("osiris", POMODORO)]
 
 
-def test_every_tool_server_is_attached_where_the_session_runs() -> None:
-    """The Osiris tools and the Harness's own tools run side by side."""
+def with_both_servers() -> tuple[Harness, FakeEngine]:
     engine, files = FakeEngine(), FakeFileSystem()
     subject = Harness(
         engine,
@@ -793,8 +792,32 @@ def test_every_tool_server_is_attached_where_the_session_runs() -> None:
         directory=HOME,
         tools=(("osiris", ["serve"]), ("osiris_harness", ["serve-own"])),
     )
+    return subject, engine
+
+
+def test_every_tool_server_is_attached_where_the_session_runs() -> None:
+    """The Osiris tools and the Harness's own tools run side by side."""
+    subject, engine = with_both_servers()
     subject.ask("hello")
     assert engine.attached == [("osiris", HOME), ("osiris_harness", HOME)]
+
+
+def test_only_the_server_the_engine_forgot_is_attached_again() -> None:
+    """Attaching one still running would stop it under a tool call."""
+    subject, engine = with_both_servers()
+    subject.ask("hello")
+    engine.attached.remove(("osiris_harness", HOME))
+    subject.ask("again")
+    assert engine.attached == [("osiris", HOME), ("osiris_harness", HOME)]
+
+
+def test_restarting_attaches_every_server_again() -> None:
+    """Turning auto mode on or off restarts them, so the Harness's own tools
+    tell the model what it may now run."""
+    subject, engine = with_both_servers()
+    subject.ask("hello")
+    subject.restart_tools()
+    assert engine.attached == [("osiris", HOME), ("osiris_harness", HOME)] * 2
 
 
 def test_a_question_after_the_engine_forgot_the_tools_attaches_them_again() -> None:
