@@ -7,6 +7,7 @@ deleting a Conversation, which erases it from here too (CONTEXT.md).
 
 from __future__ import annotations
 
+import heapq
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
@@ -41,9 +42,10 @@ def _in_time_order(
     sources: Sequence[list[dict[str, Any]]],
 ) -> list[tuple[dict[str, Any], int]]:
     """Every entry with the index of the source it came from, in time order.
-    Stable, so entries logged in the same instant keep their order."""
-    tagged = [(entry, at) for at, entries in enumerate(sources) for entry in entries]
-    return sorted(tagged, key=lambda pair: str(pair[0]["time"]))
+    Merged, never sorted, so each source keeps its own order even when a clock
+    stepped back, and entries from one instant come in the sources' order."""
+    tagged = [[(entry, at) for entry in entries] for at, entries in enumerate(sources)]
+    return list(heapq.merge(*tagged, key=lambda pair: str(pair[0]["time"])))
 
 
 class Record(Protocol):
