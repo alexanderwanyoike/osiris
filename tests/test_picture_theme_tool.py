@@ -372,3 +372,17 @@ def test_a_theme_that_does_not_exist_is_refused_before_anything_is_painted() -> 
             )
         )
     assert maker.asked == []
+
+
+def test_each_harness_tool_tells_the_model_whether_it_only_looks() -> None:
+    files = FakeFileSystem()
+    log = HarnessLog(files, HOME / LOG_FILE)
+    offered = asyncio.run(tool_server(nord(), Maker(), log, files).list_tools())
+    looks = {"find_image_models", "propose_skill"}
+    assert {tool.name for tool in offered} == looks | {
+        "set_default_image_model",
+        "paint_theme_wallpaper",
+        "make_picture_theme",
+    }
+    for tool in offered:
+        assert tool.annotations.read_only_hint is (tool.name in looks), tool.name
