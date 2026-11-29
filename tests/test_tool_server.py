@@ -100,7 +100,7 @@ def test_the_server_offers_the_theme_and_program_actions_and_nothing_else() -> N
     }
 
 
-#: The tools that change nothing; propose_skill too, as the person decides.
+#: The tools marked as looks.
 LOOKS = {
     "list_themes",
     "list_programs",

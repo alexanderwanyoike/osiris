@@ -478,7 +478,7 @@ def server(
 def _propose_tool(
     tools: MCPServer, logged: _Logged, taken: Callable[[str], bool]
 ) -> None:
-    # A look: it changes nothing, as the person reads it and decides.
+    # A look, because it changes nothing until the person keeps the skill.
     @tools.tool(annotations=LOOK)
     @explained
     def propose_skill(name: str, description: str, body: str) -> str:
