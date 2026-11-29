@@ -1,0 +1,28 @@
+"""A file of JSON lines, as the Harness log and the Osiris tools' record keep."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from osiris.platform import FakeFileSystem
+from osiris.records.lines import JsonLines
+
+PATH = Path("/home/tester/.local/share/osiris/harness/log.jsonl")
+
+
+def test_a_line_damaged_by_a_crash_is_passed_over() -> None:
+    """A machine that loses power mid-write can leave a run of zero bytes in
+    place of a line; the lines around it still read, so one damaged line
+    does not hide a person's whole history."""
+    files = FakeFileSystem()
+    files.write(
+        PATH,
+        '{"time": "1", "kind": "sent", "session": "ses_1", "text": "hi"}\n'
+        + "\0" * 40
+        + "\n"
+        + '{"time": "2", "kind": "answered", "session": "ses_1"}\n',
+    )
+    assert [entry["kind"] for entry in JsonLines(files, PATH).entries()] == [
+        "sent",
+        "answered",
+    ]
