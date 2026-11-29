@@ -84,6 +84,6 @@ password card (ADR 0020).
 
 ## Note: amended by ADR 0021
 
-opencode is no longer the only Engine: each vendor's models run on that
-vendor's own agent, and a routing Engine passes each Conversation to its one
-Engine (ADR 0021).
+opencode is no longer the only Engine. Each vendor's models run on that
+vendor's own agent, and a router in the Harness passes each Conversation to
+its one Engine (ADR 0021).

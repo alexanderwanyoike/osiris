@@ -29,7 +29,7 @@ that supersedes it and say so in both.
 | [0017](0017-a-program-is-a-git-project-installed-from-a-commit.md) | A Program is a git Project, installed as a copy of one commit | Accepted |
 | [0018](0018-the-agents-sudo-asks-in-an-admin-password-card.md) | The agent's sudo asks in an admin password card | Accepted |
 | [0019](0019-a-skin-is-a-skinpack-compiled-with-the-themes-colours.md) | A Skin is a skinpack compiled with the Theme's colours | Accepted |
-| [0020](0020-the-engines-permission-rules-decide-what-asks.md) | The Engine's permission rules decide what asks | Accepted |
+| [0020](0020-the-engines-permission-rules-decide-what-asks.md) | The Engine's permission rules decide what asks | Accepted, amended by 0021 |
 | [0021](0021-each-vendors-models-run-on-its-own-agent.md) | Each vendor's models run on that vendor's own agent | Accepted |
 
 ## Format

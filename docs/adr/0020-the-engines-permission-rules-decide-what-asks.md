@@ -60,3 +60,9 @@ looks.
   person's yes, where before it needed allow everything.
 - A sudo request is matched to its session by the commands the Engine reports,
   since the Harness no longer sees every allowed command.
+
+## Note: amended by ADR 0021
+
+There is an Engine per vendor, each with its own rules. An action an Engine
+cannot name for Osiris asks even where its rules allow it, and careful
+starting rules are written only for opencode (ADR 0021).

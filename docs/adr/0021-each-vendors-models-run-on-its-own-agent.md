@@ -1,15 +1,18 @@
 # 21. Each vendor's models run on that vendor's own agent
 
-**Status:** Accepted. Amends 0015.
+**Status:** Accepted. Amends 0015 and 0020.
 
 ## Context
 
 ADR 0015 gave the **Harness** one **Engine**, opencode. People want to use the
 Claude and Gemini plans they already pay for. Neither plan is reachable through
-opencode on terms the vendor allows:
+opencode on the vendor's terms:
 
 - A Claude plan is used through Claude Code. Anthropic's Agent SDK drives
   Claude Code from a program, with the person's own sign-in and settings.
+  Anthropic's Agent SDK overview says: "Unless previously approved, Anthropic
+  does not allow third party developers to offer claude.ai login or rate limits
+  for their products, including agents built on the Claude Agent SDK."
 - A Gemini plan is used through Google's Antigravity agent, which speaks the
   Agent Client Protocol (ACP). Google allows this when the agent is unmodified,
   signs in natively, and one person is typing.
@@ -23,20 +26,27 @@ Each vendor's models run on that vendor's own agent, each behind its own
 **Engine** adapter: opencode for what it reaches, Claude Code through the
 Python Agent SDK for Claude, Antigravity over ACP for Gemini.
 
-- The Harness still sees one Engine. A routing Engine holds the others and
-  passes each call on: by model for a new **Conversation**, by Conversation
-  after that. Accounts are routed the same way.
+- A router in the Harness, not an Engine itself, holds the Engines and passes
+  each call on. A new **Conversation** goes to the Engine of its model; every
+  later call goes to the Engine of its Conversation. An account call goes to
+  the Engine of the account's **Provider**.
 - A Conversation runs on one Engine for its whole life. The model picker shows
   only models of that Engine.
 - Osiris names the actions (read, edit, list, find, search, fetch, search the
   web, run a command). Each Engine adapter translates its own tool names into
-  them; an action it cannot name always asks.
-- Nothing is bundled on the ISO. A vendor's agent is installed when the person
-  asks, with that vendor's own installer, signed in with that vendor's own
-  sign-in, and kept current by that vendor. A copy the person already has is
+  them. An action it cannot name asks, even where its rules would allow it;
+  **Auto mode** answers it like any other.
+- Neither Claude Code nor Antigravity is bundled on the ISO. A vendor's agent
+  is installed when the person asks, with that vendor's own installer, signed
+  in with that vendor's own sign-in, and kept current by that vendor. A copy the person already has is
   used as it is, with its settings. Osiris never stores their tokens.
 - Each Engine's own permission rules decide what asks (ADR 0020). Every request
-  that asks reaches the Harness's approval card.
+  that asks reaches the Harness's approval card, unless Auto mode is on.
+  Careful starting rules are written only for opencode. Claude Code's own
+  defaults already ask before edits and commands; Antigravity's are settled
+  with the Gemini design.
+- What the person sees never presents Thoth as Claude Code or as any vendor's
+  product, as Anthropic's branding rules for the Agent SDK require.
 
 ## Considered options
 
@@ -54,6 +64,5 @@ Python Agent SDK for Claude, Antigravity over ACP for Gemini.
   at its own pace.
 - Moving a Conversation to another vendor's model means a new Conversation.
 - A cross-Engine **Fallback model** is not built; failures say why instead.
-- Anthropic has not publicly said that a desktop app may drive Claude Code with
-  a person's plan through the Agent SDK. That stays an open question on the
-  Claude feature.
+- The Claude Engine with a person's plan needs Anthropic's approval first.
+  Without it, Claude in Thoth can only use an API key.
