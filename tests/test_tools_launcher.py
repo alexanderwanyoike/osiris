@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from osiris.apps.tools_command import TOOLS_DIR
+from osiris.apps.tools_command import COMMAND, TOOLS_DIR
 
 MAIN = Path(__file__).parent.parent / "apps" / "tools" / "main.py"
 
@@ -31,6 +31,7 @@ def setup_value(name: str) -> str:
 
 def test_osiris_installs_the_tools_where_the_harness_looks_for_them() -> None:
     assert setup_value("TOOLS_DIR") == TOOLS_DIR
+    assert setup_value("TOOLS_COMMAND") == COMMAND
 
 
 def test_the_installed_launcher_loads_the_tools_from_any_folder() -> None:
