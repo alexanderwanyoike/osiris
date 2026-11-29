@@ -26,7 +26,7 @@ def test_taking_back_a_rule_removes_it_at_the_engine_and_logs_it() -> None:
     assert removed == ["rule_1"]
     logged = [
         json.loads(line)
-        for line in stand_in.log._files.read(HOME / LOG_FILE).splitlines()
+        for line in stand_in.files.read(HOME / LOG_FILE).splitlines()
     ]
     assert {
         "kind": "rule-removed",
