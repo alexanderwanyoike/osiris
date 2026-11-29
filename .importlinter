@@ -38,6 +38,7 @@ forbidden_modules =
 name = Only the process adapter may spawn processes
 type = forbidden
 source_modules =
+    osiris.records
     osiris.model
     osiris.resources
     osiris.themes
@@ -56,6 +57,7 @@ ignore_imports =
 name = GTK stays in the application layer
 type = forbidden
 source_modules =
+    osiris.records
     osiris.model
     osiris.platform
     osiris.resources
@@ -72,6 +74,7 @@ forbidden_modules =
 name = Only the HTTP adapter may open connections
 type = forbidden
 source_modules =
+    osiris.records
     osiris.model
     osiris.resources
     osiris.themes
@@ -103,6 +106,7 @@ ignore_imports =
 name = Only the tool servers speak MCP
 type = forbidden
 source_modules =
+    osiris.records
     osiris.model
     osiris.platform
     osiris.resources

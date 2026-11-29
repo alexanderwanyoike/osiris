@@ -36,7 +36,8 @@ class JsonLines:
         return [json.loads(line) for line in self._files.read(self._path).splitlines()]
 
     def keep(self, entries: Iterable[dict[str, Any]]) -> None:
-        """Write the file again with only ``entries``; one never written stays so."""
+        """Write the file again with only ``entries``. A file never written is
+        not made."""
         if self._files.exists(self._path):
             self._files.write(
                 self._path,

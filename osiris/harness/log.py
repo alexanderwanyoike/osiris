@@ -7,7 +7,8 @@ deleting a Conversation, which erases it from here too (CONTEXT.md).
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping, Sequence
+import heapq
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -37,13 +38,25 @@ def _made_by(change: Mapping[str, Any], asking: str) -> str:
     return session if isinstance(session, str) else asking
 
 
+def _in_time_order(
+    sources: Sequence[list[dict[str, Any]]],
+) -> list[tuple[dict[str, Any], int]]:
+    """Every entry with the index of the source it came from, in time order.
+    Merged, never sorted, so each source keeps its own order even when a clock
+    stepped back, and entries from one instant come in the sources' order."""
+    tagged = [[(entry, at) for entry in entries] for at, entries in enumerate(sources)]
+    return list(heapq.merge(*tagged, key=lambda pair: str(pair[0]["time"])))
+
+
 class Record(Protocol):
     """Another program's record of what it did for the Harness's sessions,
     in the log's own line shape, such as the Osiris tools'."""
 
     def entries(self) -> list[dict[str, Any]]: ...
 
-    def forget(self, session: str) -> None: ...
+    def keep(self, entries: Iterable[dict[str, Any]]) -> None:
+        """Write the record again with only ``entries``."""
+        ...
 
 
 class HarnessLog:
@@ -86,16 +99,19 @@ class HarnessLog:
         return list(changed)
 
     def forget(self, session: str) -> None:
-        """Erase everything logged for a deleted Conversation."""
-        kept = []
+        """Erase everything logged for a deleted Conversation, from the log and
+        each record. An entry naming no session belongs to the one before it,
+        whichever file either is in, so it is worked out over both."""
+        sources = [self._lines.entries(), *(r.entries() for r in self._records)]
+        kept: list[list[dict[str, Any]]] = [[] for _ in sources]
         current = ""
-        for entry in self._lines.entries():
+        for entry, source in _in_time_order(sources):
             current = entry.get("session", current)
             if current != session:
-                kept.append(entry)
-        self._lines.keep(kept)
-        for record in self._records:
-            record.forget(session)
+                kept[source].append(entry)
+        self._lines.keep(kept[0])
+        for record, entries in zip(self._records, kept[1:], strict=True):
+            record.keep(entries)
 
     def tokens_spent(self, session: str) -> int:
         """The tokens a session's answers used, counted as the drawer counts
@@ -109,13 +125,10 @@ class HarnessLog:
         )
 
     def _entries(self) -> list[dict[str, Any]]:
-        entries = self._lines.entries()
         if not self._records:
-            return entries
-        for record in self._records:
-            entries.extend(record.entries())
-        # Stable, so entries logged in the same instant keep their order.
-        return sorted(entries, key=lambda entry: str(entry["time"]))
+            return self._lines.entries()
+        sources = [self._lines.entries(), *(r.entries() for r in self._records)]
+        return [entry for entry, _source in _in_time_order(sources)]
 
     def asked_at(self, session: str) -> datetime | None:
         """When the session was last asked a question."""

@@ -42,9 +42,11 @@ def test_nothing_written_reads_as_nothing() -> None:
     assert record(FakeFileSystem()).entries() == []
 
 
-def test_a_deleted_conversation_is_erased_from_the_record() -> None:
+def test_the_record_can_be_written_again_with_only_some_entries() -> None:
+    """How the Harness erases a deleted Conversation from it."""
     files = FakeFileSystem()
     record(files).write("changed", session="ses_1", summary="Made Harbour", undo=None)
     record(files).write("changed", session="ses_2", summary="Made Nord", undo=None)
-    record(files).forget("ses_1")
+    kept = [e for e in record(files).entries() if e["session"] != "ses_1"]
+    record(files).keep(kept)
     assert [entry["session"] for entry in record(files).entries()] == ["ses_2"]
