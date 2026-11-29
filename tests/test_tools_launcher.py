@@ -7,17 +7,38 @@ import subprocess
 import sys
 from pathlib import Path
 
+from osiris.apps.tools_command import TOOLS_DIR
+
 MAIN = Path(__file__).parent.parent / "apps" / "tools" / "main.py"
 
 
-def test_the_launcher_finds_its_own_adapters_when_run_by_path() -> None:
-    """runpy.run_path, as the installed command uses it, puts nothing of the
-    script's own folder on the path, so the launcher must."""
-    loads = (
-        "import runpy, sys\n"
-        "sys.argv[0] = 'osiris-tools'\n"
-        f"runpy.run_path({str(MAIN)!r}, run_name='loaded')\n"
-    )
+SETUP = Path(__file__).parent.parent / "provision" / "themes.py"
+
+
+def setup_value(name: str) -> str:
+    """A string the setup script assigns; it runs as root, so it is read, not
+    imported."""
+    for node in ast.parse(SETUP.read_text()).body:
+        if isinstance(node, ast.Assign) and any(
+            isinstance(target, ast.Name) and target.id == name
+            for target in node.targets
+        ):
+            value = ast.literal_eval(node.value)
+            assert isinstance(value, str)
+            return value
+    raise AssertionError(f"provision/themes.py assigns no {name}")
+
+
+def test_osiris_installs_the_tools_where_the_harness_looks_for_them() -> None:
+    assert setup_value("TOOLS_DIR") == TOOLS_DIR
+
+
+def test_the_installed_launcher_loads_the_tools_from_any_folder() -> None:
+    """The launcher text the setup writes, pointed at this checkout's tools,
+    run from / as the Engine runs it. runpy puts nothing of the script's own
+    folder on the path, so the launcher must."""
+    loads = setup_value("TOOLS_LAUNCHER").format(main=MAIN)
+    loads = loads.replace('run_name="__main__"', 'run_name="loaded"')
     done = subprocess.run(
         [sys.executable, "-c", loads], cwd="/", capture_output=True, text=True
     )
