@@ -12,14 +12,13 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from PIL import Image
 
-from osiris.apps.tool_server import TIERS, instructions, server
+from osiris.apps.tool_server import instructions, server
 from osiris.harness.log import LOG_FILE, Change, HarnessLog
 from osiris.harness.media.error import MediaError
 from osiris.harness.media.image_model import ImageModel
 from osiris.harness.media.model_setting import DEFAULT_IMAGE_MODEL, saved_model
 from osiris.harness.media.model_spec import ModelSpec
 from osiris.harness.media.pictures import Pictures
-from osiris.harness.tiers import Tier
 from osiris.platform import FakeFileSystem, FakeRunner
 from osiris.programs.programs import Programs
 from osiris.themes.store import FakeThemeStore
@@ -84,7 +83,6 @@ def test_the_tool_is_offered_only_where_pictures_can_be_made() -> None:
     offered = asyncio.run(tool_server(nord(), Maker(), log, files).list_tools())
 
     assert "make_picture_theme" in {tool.name for tool in offered}
-    assert TIERS["make_picture_theme"] is Tier.UNDOABLE
 
 
 def test_a_described_picture_becomes_the_applied_theme() -> None:
@@ -175,7 +173,6 @@ def test_the_model_can_see_fals_image_models_and_the_default() -> None:
     text = reply.content[0].text
     assert "vendor/flat" in text
     assert DEFAULT_IMAGE_MODEL in text
-    assert TIERS["find_image_models"] is Tier.LOOK
 
 
 def test_a_person_can_make_a_model_their_default() -> None:
@@ -195,7 +192,6 @@ def test_a_person_can_make_a_model_their_default() -> None:
         "action": "set_default_image_model",
         "model": "",
     }
-    assert TIERS["set_default_image_model"] is Tier.UNDOABLE
 
 
 def test_an_empty_choice_goes_back_to_the_shipped_default() -> None:

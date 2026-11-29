@@ -25,7 +25,6 @@ from osiris.harness.log import HarnessLog
 from osiris.harness.media.error import MediaError
 from osiris.harness.media.pictures import Pictures
 from osiris.harness.proposals import ProposalError, plain
-from osiris.harness.tiers import Tier
 from osiris.programs.programs import FOLLOW_THEME, ProgramError, Programs
 from osiris.skins.imports import UnusableDownload
 from osiris.skins.pack import SkinpackError
@@ -132,33 +131,6 @@ def instructions(*, auto_mode: bool) -> str:
     return INSTRUCTIONS.replace("{reach}", REACH[auto_mode])
 
 
-#: How far each tool reaches, which decides how the Harness answers its requests.
-TIERS = {
-    "list_themes": Tier.LOOK,
-    "create_theme": Tier.UNDOABLE,
-    "make_theme_pair": Tier.UNDOABLE,
-    "make_other_half": Tier.UNDOABLE,
-    "apply_theme": Tier.UNDOABLE,
-    "list_programs": Tier.LOOK,
-    "create_program": Tier.UNDOABLE,
-    "commit_program": Tier.UNDOABLE,
-    "check_program": Tier.LOOK,
-    "make_wallpaper": Tier.UNDOABLE,
-    "make_picture_theme": Tier.UNDOABLE,
-    "paint_theme_wallpaper": Tier.UNDOABLE,
-    "find_image_models": Tier.LOOK,
-    "set_default_image_model": Tier.UNDOABLE,
-    "list_skins": Tier.LOOK,
-    "create_skin": Tier.UNDOABLE,
-    "check_skin": Tier.LOOK,
-    "wear_skin": Tier.UNDOABLE,
-    "import_gtk_theme": Tier.UNDOABLE,
-    "install_icon_set": Tier.UNDOABLE,
-    "install_fonts": Tier.UNDOABLE,
-    # It changes nothing: the person reads it and decides.
-    "propose_skill": Tier.LOOK,
-}
-
 #: Added to a half's description, so a pair's pictures suit their Themes.
 LIGHT_PICTURE = "A light picture, bright enough to sit behind a light desktop"
 DARK_PICTURE = "A dark picture, deep enough to sit behind a dark desktop"
@@ -168,10 +140,9 @@ PICTURE_STYLE = "wide desktop wallpaper, no text"
 #: A seed as the model must give it; words like "dusk blue" are refused.
 Seed = Annotated[str, Field(pattern="^#[0-9a-fA-F]{6}$")]
 
-ANNOTATIONS = {
-    Tier.LOOK: ToolAnnotations(read_only_hint=True),
-    Tier.UNDOABLE: ToolAnnotations(read_only_hint=False, destructive_hint=False),
-}
+#: The Action tiers, as the model sees them on each tool.
+LOOK = ToolAnnotations(read_only_hint=True)
+UNDOABLE = ToolAnnotations(read_only_hint=False, destructive_hint=False)
 
 
 #: Failures a model can act on, such as a shader that does not compile.
@@ -262,7 +233,7 @@ def _made_theme(logged: _Logged, store: ThemeStore, name: str) -> None:
 def _wallpaper_tool(
     tools: MCPServer, store: ThemeStore, wallpapers: UserWallpapers, logged: _Logged
 ) -> None:
-    @tools.tool(annotations=ANNOTATIONS[TIERS["make_wallpaper"]])
+    @tools.tool(annotations=UNDOABLE)
     @explained
     def make_wallpaper(label: str, shader: str) -> str:
         """Make a moving wallpaper and put it on the desktop, worn by a copy of
@@ -308,7 +279,7 @@ def _wallpaper_tool(
 
 
 def _pair_tools(tools: MCPServer, store: ThemeStore, logged: _Logged) -> None:
-    @tools.tool(annotations=ANNOTATIONS[TIERS["make_theme_pair"]])
+    @tools.tool(annotations=UNDOABLE)
     @explained
     def make_theme_pair(label: str, seed: Seed, harmony: Harmony, mood: Mood) -> str:
         """Make a light theme and a dark one from one idea, shown and chosen as
@@ -326,7 +297,7 @@ def _pair_tools(tools: MCPServer, store: ThemeStore, logged: _Logged) -> None:
         _made_theme(logged, store, dark)
         return f"Made {light} and {dark}."
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["make_other_half"]])
+    @tools.tool(annotations=UNDOABLE)
     @explained
     def make_other_half(name: str) -> str:
         """Make the dark theme to go with a light one, or the light to go with
@@ -361,13 +332,13 @@ def server(
     )
     tools.ran = logged
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["list_themes"]])
+    @tools.tool(annotations=LOOK)
     @explained
     def list_themes() -> list[dict[str, object]]:
         """The themes on this desktop, light or dark, and which is applied."""
         return actions.list_themes(store)
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["create_theme"]])
+    @tools.tool(annotations=UNDOABLE)
     @explained
     def create_theme(
         label: str, seed: Seed, harmony: Harmony, mood: Mood, dark: bool
@@ -399,7 +370,7 @@ def server(
         )
         return f"Made {label}, named {name}."
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["apply_theme"]])
+    @tools.tool(annotations=UNDOABLE)
     @explained
     def apply_theme(name: str) -> str:
         """Apply a theme to the whole desktop, by its name from list_themes."""
@@ -411,7 +382,7 @@ def server(
         )
         return f"Applied {name}" + (f" in place of {previous}." if previous else ".")
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["list_programs"]])
+    @tools.tool(annotations=LOOK)
     @explained
     def list_programs() -> list[dict[str, object]]:
         """The Programs built on this desktop, where their source is, and
@@ -428,7 +399,7 @@ def server(
             for program in programs.programs()
         ]
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["create_program"]])
+    @tools.tool(annotations=UNDOABLE)
     @explained
     def create_program(
         label: str,
@@ -471,7 +442,7 @@ def server(
             "Write its code there, then commit it."
         )
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["commit_program"]])
+    @tools.tool(annotations=UNDOABLE)
     @explained
     def commit_program(name: str, message: str) -> str:
         """Commit what changed in a Program as one atomic change.
@@ -488,7 +459,7 @@ def server(
         )
         return f"Committed {message} as {commit[:7]}."
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["check_program"]])
+    @tools.tool(annotations=LOOK)
     @explained
     def check_program(name: str) -> str:
         """Find Python in a Program that does not compile, without running it.
@@ -508,7 +479,8 @@ def server(
 def _propose_tool(
     tools: MCPServer, logged: _Logged, taken: Callable[[str], bool]
 ) -> None:
-    @tools.tool(annotations=ANNOTATIONS[TIERS["propose_skill"]])
+    # A look: it changes nothing, as the person reads it and decides.
+    @tools.tool(annotations=LOOK)
     @explained
     def propose_skill(name: str, description: str, body: str) -> str:
         """Propose a skill: how to do a kind of task again, worked out while
@@ -543,7 +515,7 @@ def _picture_tool(
     if pictures is None:
         return
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["find_image_models"]])
+    @tools.tool(annotations=LOOK)
     @explained
     def find_image_models(search: str = "") -> dict[str, object]:
         """FAL's image models and the person's default one. The search matches
@@ -554,7 +526,7 @@ def _picture_tool(
             "models": [asdict(model) for model in pictures.find(search)],
         }
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["set_default_image_model"]])
+    @tools.tool(annotations=UNDOABLE)
     @explained
     def set_default_image_model(model: str = "") -> str:
         """Make a model the person's default for pictures, when they ask to keep
@@ -573,7 +545,7 @@ def _picture_tool(
         )
         return f"{model} now makes the person's pictures unless they name another."
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["paint_theme_wallpaper"]])
+    @tools.tool(annotations=UNDOABLE)
     @explained
     def paint_theme_wallpaper(name: str, picture: str, image_model: str = "") -> str:
         """Paint a wallpaper for a theme with the person's image model and give
@@ -597,7 +569,7 @@ def _picture_tool(
         )
         return f"Painted a wallpaper for {theme['label']} with {used}."
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["make_picture_theme"]])
+    @tools.tool(annotations=UNDOABLE)
     @explained
     def make_picture_theme(label: str, picture: str, image_model: str = "") -> str:
         """Generate a picture, make a theme from it and apply it to the desktop.
@@ -631,13 +603,13 @@ def _picture_tool(
 
 
 def _skin_tools(tools: MCPServer, skins: SkinStore, logged: _Logged) -> None:
-    @tools.tool(annotations=ANNOTATIONS[TIERS["list_skins"]])
+    @tools.tool(annotations=LOOK)
     @explained
     def list_skins() -> list[dict[str, object]]:
         """The Skins on this desktop, which are the person's own, and which is worn."""
         return skins.skins()
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["create_skin"]])
+    @tools.tool(annotations=UNDOABLE)
     @explained
     def create_skin(label: str, base: str) -> str:
         """Start a Skin of the person's from an existing one.
@@ -657,7 +629,7 @@ def _skin_tools(tools: MCPServer, skins: SkinStore, logged: _Logged) -> None:
             "the AGENTS.md in that folder, then check_skin and wear_skin."
         )
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["check_skin"]])
+    @tools.tool(annotations=LOOK)
     @explained
     def check_skin(name: str) -> str:
         """What would stop a Skin from being worn: anything in it that is not
@@ -675,7 +647,7 @@ def _skin_tools(tools: MCPServer, skins: SkinStore, logged: _Logged) -> None:
             )
         return found
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["wear_skin"]])
+    @tools.tool(annotations=UNDOABLE)
     @explained
     def wear_skin(name: str) -> str:
         """Wear a Skin, by its name from list_skins, in the current Theme."""
@@ -691,7 +663,7 @@ def _skin_tools(tools: MCPServer, skins: SkinStore, logged: _Logged) -> None:
         )
         return f"Wearing {name} in place of {previous}."
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["import_gtk_theme"]])
+    @tools.tool(annotations=UNDOABLE)
     @explained
     def import_gtk_theme(path: str) -> str:
         """Make a downloaded GTK theme (a zip or tar archive, by its absolute
@@ -705,7 +677,7 @@ def _skin_tools(tools: MCPServer, skins: SkinStore, logged: _Logged) -> None:
         )
         return f"Imported as the Skin {name}."
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["install_icon_set"]])
+    @tools.tool(annotations=UNDOABLE)
     @explained
     def install_icon_set(path: str) -> str:
         """Install the icon or cursor sets in a downloaded archive, by its
@@ -718,7 +690,7 @@ def _skin_tools(tools: MCPServer, skins: SkinStore, logged: _Logged) -> None:
         )
         return "Installed " + ", ".join(names) + "."
 
-    @tools.tool(annotations=ANNOTATIONS[TIERS["install_fonts"]])
+    @tools.tool(annotations=UNDOABLE)
     @explained
     def install_fonts(paths: list[str]) -> str:
         """Install fonts, as font files or archives of them, by absolute path."""

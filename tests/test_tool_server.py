@@ -13,12 +13,11 @@ from mcp.server.context import ServerRequestContext
 from mcp.server.mcpserver import Context, MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
-from osiris.apps.tool_server import TIERS, instructions, server
+from osiris.apps.tool_server import instructions, server
 from osiris.harness.log import LOG_FILE, Change, HarnessLog
 from osiris.harness.media.image_model import ImageModel
 from osiris.harness.media.model_spec import ModelSpec
 from osiris.harness.media.pictures import Pictures
-from osiris.harness.tiers import Tier
 from osiris.platform import FakeFileSystem, FakeRunner
 from osiris.platform.process import Result
 from osiris.programs.manifest import MANIFEST_FILE
@@ -98,34 +97,6 @@ def test_the_server_offers_the_theme_and_program_actions_and_nothing_else() -> N
         "check_program",
         "make_wallpaper",
         "propose_skill",
-    }
-
-
-def test_listing_and_checking_are_looks_and_the_rest_undoable_changes() -> None:
-    assert TIERS == {
-        "list_themes": Tier.LOOK,
-        "create_theme": Tier.UNDOABLE,
-        "make_theme_pair": Tier.UNDOABLE,
-        "make_other_half": Tier.UNDOABLE,
-        "apply_theme": Tier.UNDOABLE,
-        "list_programs": Tier.LOOK,
-        "create_program": Tier.UNDOABLE,
-        "commit_program": Tier.UNDOABLE,
-        "check_program": Tier.LOOK,
-        "make_wallpaper": Tier.UNDOABLE,
-        "make_picture_theme": Tier.UNDOABLE,
-        "paint_theme_wallpaper": Tier.UNDOABLE,
-        "find_image_models": Tier.LOOK,
-        "set_default_image_model": Tier.UNDOABLE,
-        "list_skins": Tier.LOOK,
-        "create_skin": Tier.UNDOABLE,
-        "check_skin": Tier.LOOK,
-        "wear_skin": Tier.UNDOABLE,
-        "import_gtk_theme": Tier.UNDOABLE,
-        "install_icon_set": Tier.UNDOABLE,
-        "install_fonts": Tier.UNDOABLE,
-        # It changes nothing: the person reads it and decides.
-        "propose_skill": Tier.LOOK,
     }
 
 

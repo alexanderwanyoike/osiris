@@ -11,9 +11,8 @@ from typing import Any
 import pytest
 from mcp.server.mcpserver.exceptions import ToolError
 
-from osiris.apps.tool_server import TIERS, instructions, server
+from osiris.apps.tool_server import instructions, server
 from osiris.harness.log import LOG_FILE, HarnessLog
-from osiris.harness.tiers import Tier
 from osiris.platform import FakeFileSystem, FakeRunner
 from osiris.programs.programs import Programs
 from osiris.skins.imports import UnusableDownload
@@ -22,14 +21,15 @@ from osiris.themes.store import FakeThemeStore
 from osiris.themes.wallpapers import UserWallpapers
 
 HOME = Path("/home/tester")
+#: Each Skin tool, and whether it only looks.
 SKIN_TOOLS = {
-    "list_skins": Tier.LOOK,
-    "create_skin": Tier.UNDOABLE,
-    "check_skin": Tier.LOOK,
-    "wear_skin": Tier.UNDOABLE,
-    "import_gtk_theme": Tier.UNDOABLE,
-    "install_icon_set": Tier.UNDOABLE,
-    "install_fonts": Tier.UNDOABLE,
+    "list_skins": True,
+    "create_skin": False,
+    "check_skin": True,
+    "wear_skin": False,
+    "import_gtk_theme": False,
+    "install_icon_set": False,
+    "install_fonts": False,
 }
 
 
@@ -55,8 +55,16 @@ def new_log() -> HarnessLog:
 
 
 def test_the_skin_tools_are_offered_with_their_reach() -> None:
-    for name, tier in SKIN_TOOLS.items():
-        assert TIERS[name] is tier
+    subject = server(
+        FakeThemeStore(),
+        Programs(FakeFileSystem(), FakeRunner(), HOME),
+        new_log(),
+        UserWallpapers(FakeFileSystem(), FakeRunner(), HOME / "w", ""),
+        skins=FakeSkinStore(),
+    )
+    offered = {tool.name: tool for tool in asyncio.run(subject.list_tools())}
+    for name, looks in SKIN_TOOLS.items():
+        assert offered[name].annotations.read_only_hint is looks, name
 
 
 def test_a_new_skin_starts_from_a_base_and_is_undone_by_deleting_it() -> None:
