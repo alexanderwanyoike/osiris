@@ -26,6 +26,13 @@ Reinstalling the theme system after an edit:
 python3 /home/<user>/osiris/provision/themes.py --repo /home/<user>/osiris
 ```
 
+It replaces Osiris's library whole, so run the Harness's setup after it, which
+installs the thoth package; Super+A finds nothing to import until it does:
+
+```
+python3 /home/<user>/osiris/provision/harness.py --repo /home/<user>/osiris
+```
+
 ### Guest networking
 
 The VM uses passt user-mode networking with a port forward from host 2222 to

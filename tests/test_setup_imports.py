@@ -30,8 +30,8 @@ def test_no_other_setup_script_imports_the_harness_setup() -> None:
 
 
 def test_no_osiris_entry_point_imports_the_harness() -> None:
-    """import-linter sees only the osiris package; Osiris's own apps, ISO
-    build and setup scripts sit outside it."""
+    """import-linter sees only the osiris and thoth packages; Osiris's own
+    apps, ISO build and setup scripts sit outside them."""
     root = PROVISION.parent
     entry_points = [
         *(p for p in root.glob("apps/*/*.py") if p.parent.name != "harness"),
