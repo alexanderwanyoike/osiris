@@ -7,6 +7,7 @@ tested.
 import os
 import sys
 from datetime import date
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -14,11 +15,11 @@ for candidate in ("/usr/share/osiris/lib", REPO):
     if os.path.isdir(os.path.join(candidate, "osiris")):
         sys.path.insert(0, candidate)
         break
+from osiris.apps.tools_command import folder  # noqa: E402
+from osiris.platform import RealFileSystem  # noqa: E402
+
 # The theme engine's adapter ships with the Osiris tools.
-for candidate in ("/usr/share/osiris/tools", os.path.join(REPO, "apps", "tools")):
-    if os.path.isdir(candidate):
-        sys.path.insert(0, candidate)
-        break
+sys.path.insert(0, str(folder(RealFileSystem(), Path(REPO))))
 
 from theme_store import EngineStore  # noqa: E402
 
@@ -31,7 +32,7 @@ from osiris.harness.media.key import fal_key  # noqa: E402
 from osiris.harness.media.pictures import Pictures  # noqa: E402
 from osiris.harness.proposals import SKILLS  # noqa: E402
 from osiris.harness.trust import auto_mode_on  # noqa: E402
-from osiris.platform import RealFileSystem, SystemIdentity, UrllibClient  # noqa: E402
+from osiris.platform import SystemIdentity, UrllibClient  # noqa: E402
 
 if __name__ == "__main__":
     files, home = RealFileSystem(), SystemIdentity().home
