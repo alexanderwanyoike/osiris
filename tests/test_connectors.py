@@ -191,3 +191,12 @@ def test_a_connector_needs_a_name() -> None:
     from osiris.harness.connectors import connector_of
 
     assert connector_of("  ", "npx wiki") is None
+
+
+def test_the_harness_attaches_the_osiris_tools_under_the_name_they_log_by() -> None:
+    """Each logs its runs as <its name>_<tool>, the action the Engine checks,
+    so a different name would hide their steps."""
+    from osiris.apps.tool_server import NAME
+    from osiris.harness.connectors import OWN_TOOLS
+
+    assert OWN_TOOLS == NAME
