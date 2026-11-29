@@ -1,7 +1,6 @@
-"""The Canvas: what a Conversation made, beside it in Expanded
-(docs/HARNESS-LAYOUT.md): its Programs' files and its changes, each kind in a
-group of tabs, code read-only in the Theme's colours, editing handed to Code
-(ADR 0016).
+"""The Canvas: what a Conversation made, beside it in Expanded: its Programs'
+files and its changes, each kind in a group of tabs, code read-only in the
+Theme's colours, editing handed to Code (ADR 0016).
 """
 from collections.abc import Callable, Mapping
 from pathlib import Path

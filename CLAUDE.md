@@ -24,8 +24,6 @@ that rather than a base system you then configure by hand.
 
 The full design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Read it before making non-trivial decisions.
 
-The build order and priorities are in [docs/ROADMAP.md](docs/ROADMAP.md). Refer to it before starting new work.
-
 The project's language - Theme, Skin, Harness, Engine, Program and the rest - is
 defined in [CONTEXT.md](CONTEXT.md). Use those terms as defined there.
 
@@ -73,7 +71,8 @@ Osiris ships no GTK theme, no icon set and no desktop component of its own.
 Each would be a permanent maintenance cost against a moving upstream, and the
 packaged options are good. When a feature seems to need one of those, the
 answer is almost always to configure or generate against what upstream already
-ships. See docs/THEMING.md.
+ships. See docs/THEMING.md. The rule is about the desktop. TV mode is Osiris's
+own big-screen menu (docs/adr/0022).
 
 ### Never hand-roll critical system machinery
 

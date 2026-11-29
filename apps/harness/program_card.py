@@ -1,4 +1,4 @@
-"""The card under an answer that built or changed a Program (docs/PROGRAMS.md).
+"""The card under an answer that built or changed a Program.
 
 Try and Install are the person's actions, never the Harness's; what each does
 is in osiris/programs, where it is tested. A failed build is shown here and

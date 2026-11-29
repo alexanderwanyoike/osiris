@@ -7,8 +7,6 @@ and the agent loop are rented from an **Engine**, opencode first.
 
 ## What exists today
 
-The first slice of ROADMAP P3.5:
-
 - **Super+A**, or the button at the far right of the top panel, slides the
   Harness in as a drawer on the right edge: the conversation above, the line to
   ask in at the bottom. It floats over windows, stays put while you work
@@ -239,7 +237,6 @@ osiris/harness/harness        its sessions: the log, and requests held for the p
 osiris/harness/rules          the careful starting rules, written into the Engine's config
 osiris/harness/unread         the Conversations with an answer not yet seen, kept
 osiris/harness/notice         what the desktop is told when an answer ends unread
-osiris/harness/tiers          Action tiers: a hint on each Osiris tool, a look or undoable
 osiris/harness/log            the Harness log
 osiris/harness/engine         the Engine port and its events
 osiris/harness/accounts       the Accounts port: Providers, signing in, models
@@ -250,7 +247,7 @@ osiris/platform/processes     the Processes port: who a running process is, from
 apps/harness/admin_card.py    the admin password card
 apps/harness/askpass.py       the askpass helper sudo runs, and its own dialog
 osiris/platform/http          the HTTP port the adapter talks through
-osiris/apps/tool_server       the Osiris tools as an MCP server, each with its tier
+osiris/apps/tool_server       the Osiris tools as an MCP server, each with its Action tier
 osiris/themes/actions         what the tools do with Themes, behind osiris/themes/store
 apps/harness/tool_server.py   runs the tool server on stdio over the theme engine
 apps/harness/theme_store.py   the theme engine as a ThemeStore, for acting
@@ -355,7 +352,7 @@ The drawer follows the split CONTEXT.md draws: the **Theme** is colour, the
   for what acts). `tests/test_skins.py` fails any
   Skin that names a colour of its own or leaves part of the drawer unstyled.
 - The Skin is chosen by name in `~/.config/osiris/harness/skin`; anything else
-  means Studio. Choosing Skins in Appearance comes with Skin sets (P3.4).
+  means Studio.
 - The drawer watches the theme engine's current-theme file and the Skin file,
   so switching either retints or reshapes it while it is open.
 

@@ -14,7 +14,7 @@ that supersedes it and say so in both.
 | [0002](0002-python-and-argv-only-execution.md) | Python, and argv-only process execution | Accepted |
 | [0003](0003-ports-and-adapters.md) | Ports and adapters around the operating system | Accepted |
 | [0004](0004-configuration-is-data.md) | Configuration lives in data files, not string constants | Accepted |
-| [0005](0005-orchestrate-do-not-implement.md) | Orchestrate existing components, do not write our own | Accepted |
+| [0005](0005-orchestrate-do-not-implement.md) | Orchestrate existing components, do not write our own | Accepted, amended by 0022 |
 | [0006](0006-a-theme-is-a-compiled-gtk-theme.md) | A palette compiles to a real GTK theme per theme | Accepted |
 | [0007](0007-archiso-not-mkosi.md) | archiso, not mkosi, for the installation medium | Accepted |
 | [0008](0008-grub-not-systemd-boot.md) | GRUB, not systemd-boot | Accepted |
@@ -31,6 +31,7 @@ that supersedes it and say so in both.
 | [0019](0019-a-skin-is-a-skinpack-compiled-with-the-themes-colours.md) | A Skin is a skinpack compiled with the Theme's colours | Accepted |
 | [0020](0020-the-engines-permission-rules-decide-what-asks.md) | The Engine's permission rules decide what asks | Accepted, amended by 0021 |
 | [0021](0021-each-vendors-models-run-on-its-own-agent.md) | Each vendor's models run on that vendor's own agent | Accepted |
+| [0022](0022-tv-mode-is-osiris-s-own-big-screen-menu.md) | TV mode is Osiris's own big-screen menu | Accepted |
 
 ## Format
 

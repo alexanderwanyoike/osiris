@@ -13,13 +13,16 @@ from mcp.server.context import ServerRequestContext
 from mcp.server.mcpserver import Context, MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
-from osiris.apps.tool_server import TIERS, instructions, server
+from osiris.apps.tool_server import instructions, server
 from osiris.harness.log import LOG_FILE, Change, HarnessLog
-from osiris.harness.tiers import Tier
+from osiris.harness.media.image_model import ImageModel
+from osiris.harness.media.model_spec import ModelSpec
+from osiris.harness.media.pictures import Pictures
 from osiris.platform import FakeFileSystem, FakeRunner
 from osiris.platform.process import Result
 from osiris.programs.manifest import MANIFEST_FILE
 from osiris.programs.programs import Programs
+from osiris.skins.store import FakeSkinStore
 from osiris.themes.store import FakeThemeStore
 from osiris.themes.wallpapers import UserWallpapers
 
@@ -97,41 +100,52 @@ def test_the_server_offers_the_theme_and_program_actions_and_nothing_else() -> N
     }
 
 
-def test_listing_and_checking_are_looks_and_the_rest_undoable_changes() -> None:
-    assert TIERS == {
-        "list_themes": Tier.LOOK,
-        "create_theme": Tier.UNDOABLE,
-        "make_theme_pair": Tier.UNDOABLE,
-        "make_other_half": Tier.UNDOABLE,
-        "apply_theme": Tier.UNDOABLE,
-        "list_programs": Tier.LOOK,
-        "create_program": Tier.UNDOABLE,
-        "commit_program": Tier.UNDOABLE,
-        "check_program": Tier.LOOK,
-        "make_wallpaper": Tier.UNDOABLE,
-        "make_picture_theme": Tier.UNDOABLE,
-        "paint_theme_wallpaper": Tier.UNDOABLE,
-        "find_image_models": Tier.LOOK,
-        "set_default_image_model": Tier.UNDOABLE,
-        "list_skins": Tier.LOOK,
-        "create_skin": Tier.UNDOABLE,
-        "check_skin": Tier.LOOK,
-        "wear_skin": Tier.UNDOABLE,
-        "import_gtk_theme": Tier.UNDOABLE,
-        "install_icon_set": Tier.UNDOABLE,
-        "install_fonts": Tier.UNDOABLE,
-        # It changes nothing: the person reads it and decides.
-        "propose_skill": Tier.LOOK,
-    }
+#: The tools marked as looks.
+LOOKS = {
+    "list_themes",
+    "list_programs",
+    "check_program",
+    "find_image_models",
+    "list_skins",
+    "check_skin",
+    "propose_skill",
+}
 
 
-def test_only_listing_is_marked_as_a_look() -> None:
-    offered = tools(FakeThemeStore())
-    assert offered["list_themes"].annotations.read_only_hint is True
-    assert offered["list_programs"].annotations.read_only_hint is True
-    assert offered["check_program"].annotations.read_only_hint is True
-    for change in ("create_theme", "apply_theme", "create_program", "commit_program"):
-        assert offered[change].annotations.read_only_hint is False
+class _NoPictures:
+    def make(self, description: str, model: str) -> bytes:
+        raise AssertionError("no picture is made by listing the tools")
+
+
+class _NoModels:
+    def search(self, words: str) -> list[ImageModel]:
+        return []
+
+    def spec(self, model: str) -> ModelSpec:
+        raise AssertionError("no model is looked up by listing the tools")
+
+
+def every_tool() -> dict[str, Any]:
+    files = FakeFileSystem()
+    subject = server(
+        FakeThemeStore(),
+        new_programs(files),
+        new_log(),
+        new_wallpapers(files),
+        skins=FakeSkinStore(),
+        pictures=Pictures(_NoPictures(), files, HOME, _NoModels()),
+    )
+    return {tool.name: tool for tool in asyncio.run(subject.list_tools())}
+
+
+def test_every_tool_tells_the_model_whether_it_only_looks() -> None:
+    offered = every_tool()
+    assert len(offered) == 22
+    assert offered.keys() >= LOOKS
+    for name, tool in offered.items():
+        looks = name in LOOKS
+        assert tool.annotations.read_only_hint is looks, name
+        assert tool.annotations.destructive_hint is (None if looks else False), name
 
 
 def test_a_model_is_offered_exactly_the_harmonies_and_moods_osiris_knows() -> None:
