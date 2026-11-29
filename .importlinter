@@ -132,3 +132,29 @@ source_modules =
     osiris.apps.tool_server
 forbidden_modules =
     osiris.harness
+
+[importlinter:contract:osiris-uses-no-harness]
+name = Osiris uses none of the Harness's code
+type = forbidden
+source_modules =
+    osiris.model
+    osiris.platform
+    osiris.resources
+    osiris.records
+    osiris.themes
+    osiris.skins
+    osiris.programs
+    osiris.provision
+    osiris.iso
+    # osiris.apps by module: harness_tools and picture_tools are the Harness's
+    # own and leave with it (tests/test_setup_imports.py keeps this list whole).
+    osiris.apps.decks
+    osiris.apps.session_tools
+    osiris.apps.theme_folder
+    osiris.apps.theme_record
+    osiris.apps.theme_scheme
+    osiris.apps.tool_server
+    osiris.apps.tools_command
+    osiris.apps.user_css
+forbidden_modules =
+    osiris.harness
