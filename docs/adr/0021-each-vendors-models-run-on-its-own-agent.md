@@ -45,15 +45,15 @@ included. Each model and each **Provider** belongs to one Engine.
   Agent SDK carries inside it. The adapter points the SDK at the person's own
   `claude`. Claude Code is installed when the person asks, with Anthropic's own
   install script, fetched and then run as an argv array (ADR 0002). It signs in
-  with its own sign-in (`claude auth login`) and keeps itself current. Osiris shows no
-  sign-in of its own. A copy the person already has is used as it is, with its
-  settings. Osiris never stores their tokens.
+  with its own sign-in (`claude auth login`) and keeps itself current. Osiris
+  shows no sign-in of its own. A copy the person already has is used as it is,
+  with its settings. Osiris never stores their tokens.
 - Each Engine's own permission rules decide what asks (ADR 0020). Every request
   that asks reaches the Harness's approval card, unless Auto mode is on.
   Careful starting rules are written only for opencode; Claude Code's own
   defaults already ask before edits and commands.
-- What the person sees never presents the Harness as Claude Code or as any Anthropic
-  product, as Anthropic's branding rules for the Agent SDK require.
+- What the person sees never presents the Harness as Claude Code or as any
+  Anthropic product, as Anthropic's branding rules for the Agent SDK require.
 
 ## Considered options
 
