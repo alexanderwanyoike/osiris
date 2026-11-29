@@ -11,9 +11,11 @@ Agent SDK drives Claude Code from a program, with the person's own sign-in and
 settings.
 
 Anthropic's legal and compliance page does not let an app offer its own
-claude.ai login or send requests with a person's plan on their behalf. It does
+claude.ai login or route requests through a person's plan credentials. It does
 let a person sign in to the unmodified Claude Code program with their own plan.
-Other desktop clients (T3 Code, MonoCode) reach Claude this way.
+Osiris drives that program as the person signed it in, and never holds their
+credentials. The same pages say products built on the Agent SDK should use API
+keys. That line is the known risk in this decision.
 
 The Engine port already exists (`osiris/harness/engine.py`). A few opencode
 action names had leaked past it into the Harness.
@@ -72,7 +74,6 @@ included. Each model and each **Provider** belongs to one Engine.
   its own pace.
 - Moving a Conversation to another vendor's model means a new Conversation.
 - A cross-Engine **Fallback model** is not built; failures say why instead.
-- Anthropic's pages also say products built on the Agent SDK should use API
-  keys. Osiris reads that as aimed at products that handle a person's login,
-  which Osiris does not. If Anthropic says otherwise, this decision is
+- Osiris reads Anthropic's API-key line as aimed at products that handle a
+  person's login, which Osiris does not. If Anthropic says otherwise, this decision is
   revisited for Claude.
