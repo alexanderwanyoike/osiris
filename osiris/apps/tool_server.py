@@ -53,7 +53,7 @@ You can also build Programs: anything the person wants to keep and use. Start
 one with create_program, which makes its folder as a git repository and tells
 you its path; to work on an existing Program, find its folder with
 list_programs. Write its code there with your file tools, always by the
-absolute path those give you, never with ~; {{reach}} Write in Python, C or
+absolute path those give you, never with ~. Write in Python, C or
 C++, Rust, Go or JavaScript unless the person asks for another language.
 Anything with a window is GTK 4 and libadwaita (GJS for JavaScript), never
 tkinter, Qt, Electron or a web view, so it looks like the rest of Osiris, and
@@ -113,21 +113,6 @@ choose a picture. If it paints only one half, say which and why the other
 failed, and leave the person to keep or undo it. The wallpaper is theirs, so
 never write or draw one yourself. Leave the person's Skin as it is. Apply the
 half that matches the Theme the person has on now, light or dark."""
-
-#: What the model may touch beyond its tools, by the person's choice
-#: (osiris.harness.trust).
-REACH = {
-    False: "a command, or a change\noutside that folder, asks the person first, "
-    "who may say no; ask only for\nwhat the request needs.",
-    True: "the person has turned on\nauto mode: commands and changes run without "
-    "asking unless their rules forbid\nthem, though a Program's code still belongs "
-    "in its own folder.",
-}
-
-
-def instructions(*, auto_mode: bool) -> str:
-    return INSTRUCTIONS.replace("{reach}", REACH[auto_mode])
-
 
 #: Added to a half's description, so a pair's pictures suit their Themes.
 LIGHT_PICTURE = "A light picture, bright enough to sit behind a light desktop"
@@ -266,14 +251,13 @@ def server(
     *,
     skins: SkinStore | None = None,
     pictures: Pictures | None = None,
-    auto_mode: bool = False,
 ) -> MCPServer:
     """The tools, acting on ``store``; every change they make is written to
     ``log`` with the step that undoes it."""
     logged = Logged(log)
     tools = SessionTools(
         NAME,
-        instructions=instructions(auto_mode=auto_mode),
+        instructions=INSTRUCTIONS,
         log_level="WARNING",
     )
     # Said here, by the server that runs it, so the Harness shows every call

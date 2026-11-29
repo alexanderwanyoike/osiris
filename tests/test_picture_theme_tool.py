@@ -12,7 +12,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from PIL import Image
 
-from osiris.apps.tool_server import instructions, server
+from osiris.apps.tool_server import INSTRUCTIONS, server
 from osiris.harness.log import LOG_FILE, Change, HarnessLog
 from osiris.harness.media.error import MediaError
 from osiris.harness.media.image_model import ImageModel
@@ -267,14 +267,14 @@ def test_a_failed_picture_reaches_the_model_with_its_reason() -> None:
 
 
 def test_the_model_is_told_when_to_generate_a_picture_and_that_it_costs() -> None:
-    told = " ".join(instructions(auto_mode=False).split())
+    told = " ".join(INSTRUCTIONS.split())
 
     assert "make_picture_theme" in told
     assert "costs the person money" in told
 
 
 def test_the_model_only_changes_the_image_model_when_asked() -> None:
-    told = " ".join(instructions(auto_mode=False).split())
+    told = " ".join(INSTRUCTIONS.split())
 
     assert "find_image_models" in told
     assert "never pick a different model yourself" in told

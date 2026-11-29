@@ -13,7 +13,7 @@ from mcp.server.context import ServerRequestContext
 from mcp.server.mcpserver import Context, MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
-from osiris.apps.tool_server import instructions, server
+from osiris.apps.tool_server import INSTRUCTIONS, server
 from osiris.harness.log import LOG_FILE, Change, HarnessLog
 from osiris.harness.media.image_model import ImageModel
 from osiris.harness.media.model_spec import ModelSpec
@@ -365,7 +365,7 @@ def test_the_model_is_told_windows_are_gtk_and_libadwaita_and_nothing_else() -> 
 
 
 def test_the_model_does_not_promise_an_undo() -> None:
-    assert "can undo" not in instructions(auto_mode=False)
+    assert "can undo" not in INSTRUCTIONS
 
 
 def test_the_model_is_told_the_person_knows_it_as_osiris() -> None:
@@ -466,20 +466,6 @@ def test_the_osiris_tools_say_nothing_of_what_asks_or_of_auto_mode() -> None:
     told = server(FakeThemeStore(), new_programs(), new_log(), new_wallpapers())
     assert "asks the person" not in (told.instructions or "")
     assert "auto mode" not in (told.instructions or "")
-
-
-def test_the_model_is_told_what_waits_for_the_person_and_what_auto_mode_lets_run() -> (
-    None
-):
-    """Commands now ask rather than being out of reach (ADR 0020)."""
-    from osiris.apps.tool_server import instructions
-
-    careful = instructions(auto_mode=False)
-    assert "you cannot run commands" not in careful
-    assert "asks the person" in careful
-    auto = instructions(auto_mode=True)
-    assert "auto mode" in auto
-    assert "rules forbid" in auto
 
 
 def test_every_tool_the_server_runs_is_logged_for_its_question() -> None:

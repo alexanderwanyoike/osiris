@@ -11,7 +11,7 @@ from typing import Any
 import pytest
 from mcp.server.mcpserver.exceptions import ToolError
 
-from osiris.apps.tool_server import instructions, server
+from osiris.apps.tool_server import INSTRUCTIONS, server
 from osiris.harness.log import LOG_FILE, HarnessLog
 from osiris.platform import FakeFileSystem, FakeRunner
 from osiris.programs.programs import Programs
@@ -120,7 +120,7 @@ def test_an_unusable_download_reaches_the_model_with_its_reason() -> None:
 
 
 def test_the_model_is_told_a_skin_is_data_and_never_a_program() -> None:
-    told = instructions(auto_mode=True)
+    told = INSTRUCTIONS
     assert "create_skin" in told and "wear_skin" in told
     assert "never write scripts" in told.lower()
     assert "/usr/share/osiris" in told
@@ -128,6 +128,6 @@ def test_the_model_is_told_a_skin_is_data_and_never_a_program() -> None:
 
 def test_the_model_may_write_a_fixed_colour_the_person_asks_for() -> None:
     """A Skin follows the Theme, but the person may want a colour that stays."""
-    told = " ".join(instructions(auto_mode=True).split())
+    told = " ".join(INSTRUCTIONS.split())
     assert "always come from the Theme" not in told
     assert "a fixed colour only when the person asks for one" in told

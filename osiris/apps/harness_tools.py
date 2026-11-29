@@ -13,12 +13,27 @@ from osiris.harness.connectors import HARNESS_TOOLS
 from osiris.harness.log import HarnessLog
 from osiris.harness.proposals import plain
 
+#: What the model may touch beyond its tools, by the person's choice
+#: (osiris.harness.trust).
+REACH = {
+    False: "A command, or a change outside a Program's folder, asks the person "
+    "first, who may say no; ask only for what the request needs.",
+    True: "The person has turned on auto mode: commands and changes run without "
+    "asking unless their rules forbid them, though a Program's code still belongs "
+    "in its own folder.",
+}
+
 
 def server(
-    log: HarnessLog, *, skill_taken: Callable[[str], bool] = lambda _name: False
+    log: HarnessLog,
+    *,
+    skill_taken: Callable[[str], bool] = lambda _name: False,
+    auto_mode: bool = False,
 ) -> SessionTools:
     logged = Logged(log)
-    tools = SessionTools(HARNESS_TOOLS, log_level="WARNING")
+    tools = SessionTools(
+        HARNESS_TOOLS, instructions=REACH[auto_mode], log_level="WARNING"
+    )
     tools.on_call = lambda name: logged.write("ran", tool=f"{HARNESS_TOOLS}_{name}")
 
     # A look, because it changes nothing until the person keeps the skill.
