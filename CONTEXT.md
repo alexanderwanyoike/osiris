@@ -310,7 +310,10 @@ _Avoid_: metadata
   person updates it; uninstalling keeps the source and its history.
 - A **Program** is shared as a single file; whoever receives it reads its
   **Program manifest** before installing. Putting anything online uses the
-  person's own accounts and always asks first. Osiris runs no servers.
+  person's own accounts and always asks first. Apart from its downloads and
+  package repository, Osiris hosts nothing online: no store for **Programs**,
+  no accounts and no service of its own. A machine may still answer the
+  person's own devices on their home network.
 - Everything that shapes how the **Harness** behaves - its instructions,
   **Harness memory**, permissions, models and **Entry points** - is plain text
   the person can read and edit; there is no hidden state. Changing it, whether
