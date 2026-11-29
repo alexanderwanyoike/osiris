@@ -461,6 +461,13 @@ def test_the_model_is_told_how_a_wallpaper_shader_is_written() -> None:
         assert needed in described
 
 
+def test_the_osiris_tools_say_nothing_of_what_asks_or_of_auto_mode() -> None:
+    """That is the Harness's to say, in its own tools' instructions."""
+    told = server(FakeThemeStore(), new_programs(), new_log(), new_wallpapers())
+    assert "asks the person" not in (told.instructions or "")
+    assert "auto mode" not in (told.instructions or "")
+
+
 def test_the_model_is_told_what_waits_for_the_person_and_what_auto_mode_lets_run() -> (
     None
 ):

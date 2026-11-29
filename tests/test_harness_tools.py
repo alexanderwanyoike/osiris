@@ -73,3 +73,16 @@ def test_every_call_is_logged_under_the_harness_tools_name() -> None:
     log = asked("tidy my imports")
     call(log, "propose_skill", TIDY)
     assert log.ran_by_question("ses_1") == [["osiris_harness_propose_skill"]]
+
+
+def test_the_model_is_told_what_waits_for_the_person_and_what_auto_mode_lets_run() -> (
+    None
+):
+    """Commands ask rather than being out of reach (ADR 0020). Auto mode is
+    the Harness's, so its own tools say it, not the Osiris tools."""
+    careful = server(asked("hi"), auto_mode=False).instructions or ""
+    assert "asks the person" in careful
+    assert "auto mode" not in careful
+    auto = server(asked("hi"), auto_mode=True).instructions or ""
+    assert "auto mode" in auto
+    assert "rules forbid" in auto
