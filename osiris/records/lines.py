@@ -38,9 +38,11 @@ class JsonLines:
         entries = []
         for line in self._files.read(self._path).splitlines():
             try:
-                entries.append(json.loads(line.strip("\0")))
+                entry = json.loads(line.strip("\0"))
             except json.JSONDecodeError:
                 continue
+            if isinstance(entry, dict):
+                entries.append(entry)
         return entries
 
     def keep(self, entries: Iterable[dict[str, Any]]) -> None:
