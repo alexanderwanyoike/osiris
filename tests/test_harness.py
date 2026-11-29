@@ -906,7 +906,7 @@ def test_what_auto_mode_allows_is_logged_as_auto_mode() -> None:
 
 
 def test_restarting_the_tools_attaches_them_again_where_they_run() -> None:
-    """The tool server reads what it may tell the model when it starts."""
+    """Each tool server reads what it may tell the model when it starts."""
     subject, engine, _ = harness()
     subject.ask("hello")
     subject.restart_tools()

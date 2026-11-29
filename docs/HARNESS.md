@@ -39,10 +39,10 @@ and the agent loop are rented from an **Engine**, opencode first.
 - **Unless the person allows everything.** A switch beside the message box,
   the same one as in Settings, turns on auto mode (`osiris.harness.trust`):
   the Harness answers every request once without a card, logged as `allowed`
-  by `auto mode`, and restarts the tool servers so its own tools tell the model. A deny
-  rule still refuses, since the Engine never asks about it, and a command
-  using sudo still asks for the password. It is off until the person turns it
-  on.
+  by `auto mode`, and restarts the tool servers, so the Harness's own tools
+  tell the model what it may now run. A deny rule still refuses, since the
+  Engine never asks about it, and a command using sudo still asks for the
+  password. It is off until the person turns it on.
 - **It asks for the administrator password in the Conversation.** When a
   command it runs uses `sudo`, an admin password card appears under the
   answer: "Osiris needs your password to run:" and the exact command, a shell
@@ -147,7 +147,7 @@ and the agent loop are rented from an **Engine**, opencode first.
   question. Every step it took, allowed or refused, is kept under the answer,
   whether the person allowed it, auto mode did, or the Engine's rules ran it
   without asking (named by the tool's `session.tool.input.started`; an Osiris
-  tool run from opencode's tool catalogue is the one the tool server logs as
+  tool run from opencode's tool catalogue is the one its tool server logs as
   it runs it, `ran`, however the model's code reached it),
   folded away as "Used 4 tools", each in the past tense ("Edited
   pomodoro/main.py") or as "Not allowed to run ls /etc". Each step opens to
@@ -272,8 +272,8 @@ it to the Engine when it connects, with opencode's runtime MCP API, so nothing
 is written into the person's own opencode configuration. opencode forgets a
 runtime server when it unloads a folder left idle
 (`experimental.location_idle_timeout`, an hour by default), so before each
-question the Harness asks whether `osiris` still runs there and attaches it
-again if not. The timeout is left as it is, since turning it off would keep
+question the Harness asks whether `osiris` and `osiris_harness` still run
+there and attaches again only the one that does not. The timeout is left as it is, since turning it off would keep
 every folder's servers running until the Engine restarts.
 
 | Tool | Action tier | What it does | Logged step to reverse it |
