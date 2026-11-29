@@ -2,7 +2,7 @@
 
 One server serves every Conversation in a Project, so a call says its session
 in the request's meta. Both the Osiris tools and the Harness's own tools log
-by it.
+by it, and give the model their known failures through explained_by.
 """
 
 from __future__ import annotations

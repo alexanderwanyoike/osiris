@@ -59,7 +59,7 @@ class Catalog:
 def tool_server(
     store: FakeThemeStore, maker: Maker, log: HarnessLog, files: FakeFileSystem
 ) -> MCPServer:
-    """The Harness's own tools: painting needs the person's image model."""
+    """The picture tools are among the Harness's own."""
     return server(log, store=store, pictures=Pictures(maker, files, HOME, Catalog()))
 
 
