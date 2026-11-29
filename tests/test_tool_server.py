@@ -4,6 +4,7 @@ can call."""
 from __future__ import annotations
 
 import asyncio
+import inspect
 import json
 from pathlib import Path
 from typing import Any
@@ -15,9 +16,6 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from osiris.apps.tool_server import INSTRUCTIONS, server
 from osiris.harness.log import LOG_FILE, Change, HarnessLog
-from osiris.harness.media.image_model import ImageModel
-from osiris.harness.media.model_spec import ModelSpec
-from osiris.harness.media.pictures import Pictures
 from osiris.platform import FakeFileSystem, FakeRunner
 from osiris.platform.process import Result
 from osiris.programs.manifest import MANIFEST_FILE
@@ -104,23 +102,9 @@ LOOKS = {
     "list_themes",
     "list_programs",
     "check_program",
-    "find_image_models",
     "list_skins",
     "check_skin",
 }
-
-
-class _NoPictures:
-    def make(self, description: str, model: str) -> bytes:
-        raise AssertionError("no picture is made by listing the tools")
-
-
-class _NoModels:
-    def search(self, words: str) -> list[ImageModel]:
-        return []
-
-    def spec(self, model: str) -> ModelSpec:
-        raise AssertionError("no model is looked up by listing the tools")
 
 
 def every_tool() -> dict[str, Any]:
@@ -131,14 +115,13 @@ def every_tool() -> dict[str, Any]:
         new_log(),
         new_wallpapers(files),
         skins=FakeSkinStore(),
-        pictures=Pictures(_NoPictures(), files, HOME, _NoModels()),
     )
     return {tool.name: tool for tool in asyncio.run(subject.list_tools())}
 
 
 def test_every_tool_tells_the_model_whether_it_only_looks() -> None:
     offered = every_tool()
-    assert len(offered) == 21
+    assert len(offered) == 17
     assert offered.keys() >= LOOKS
     for name, tool in offered.items():
         looks = name in LOOKS
@@ -459,6 +442,15 @@ def test_the_model_is_told_how_a_wallpaper_shader_is_written() -> None:
     described = tools(FakeThemeStore())["make_wallpaper"].description
     for needed in ("vec3 wallpaper(vec2 uv)", "u_time", "GLSL 1.20", "compose("):
         assert needed in described
+
+
+def test_the_osiris_tools_paint_nothing_and_say_nothing_of_its_cost() -> None:
+    """The Harness's own tools paint; the Osiris tools only name
+    paint_theme_wallpaper in a whole look."""
+    told = " ".join(INSTRUCTIONS.split())
+    assert "costs the person money" not in told
+    assert "find_image_models" not in told
+    assert "pictures" not in inspect.signature(server).parameters
 
 
 def test_the_osiris_tools_say_nothing_of_what_asks_or_of_auto_mode() -> None:

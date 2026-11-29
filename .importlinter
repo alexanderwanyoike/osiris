@@ -119,6 +119,7 @@ ignore_imports =
     osiris.apps.tool_server -> mcp
     osiris.apps.session_tools -> mcp
     osiris.apps.harness_tools -> mcp
+    osiris.apps.picture_tools -> mcp
 
 [importlinter:contract:osiris-tools-use-no-harness]
 name = The Osiris tools use none of the Harness's code
@@ -132,5 +133,3 @@ ignore_imports =
     # leave the Osiris tools needing its code.
     osiris.apps.tool_server -> osiris.harness.connectors
     osiris.apps.tool_server -> osiris.harness.log
-    osiris.apps.tool_server -> osiris.harness.media.error
-    osiris.apps.tool_server -> osiris.harness.media.pictures

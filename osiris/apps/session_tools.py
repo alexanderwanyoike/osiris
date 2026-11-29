@@ -2,15 +2,18 @@
 
 One server serves every Conversation in a Project, so a call says its session
 in the request's meta. Both the Osiris tools and the Harness's own tools log
-by it.
+by it, and give the model their known failures through explained_by.
 """
 
 from __future__ import annotations
 
+import functools
+from collections.abc import Callable
 from contextvars import ContextVar
 from typing import Any, Protocol
 
 from mcp.server.mcpserver import Context, MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, InputRequiredResult, ToolAnnotations
 
 #: The Action tiers, as the model sees them on each tool.
@@ -69,3 +72,19 @@ class Logged:
     def write(self, kind: str, **fields: object) -> None:
         session = _asking.get()
         self._log.write(kind, **({"session": session} if session else {}), **fields)
+
+
+def explained_by[**P, R](
+    errors: tuple[type[Exception], ...], tool: Callable[P, R]
+) -> Callable[P, R]:
+    """``tool``, giving the model any of ``errors`` with its reason; the SDK
+    withholds the reason of any exception that is not a ToolError."""
+
+    @functools.wraps(tool)
+    def call(*args: P.args, **kwargs: P.kwargs) -> R:
+        try:
+            return tool(*args, **kwargs)
+        except errors as error:
+            raise ToolError(str(error)) from error
+
+    return call

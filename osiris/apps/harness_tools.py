@@ -7,10 +7,13 @@ from collections.abc import Callable
 
 from mcp.server.mcpserver.exceptions import ToolError
 
+from osiris.apps.picture_tools import TOLD, add_picture_tools
 from osiris.apps.session_tools import LOOK, SessionTools
 from osiris.harness.connectors import HARNESS_TOOLS
 from osiris.harness.log import HarnessLog
+from osiris.harness.media.pictures import Pictures
 from osiris.harness.proposals import plain
+from osiris.themes.store import ThemeStore
 
 #: What the model may touch beyond its tools, by the person's choice
 #: (osiris.harness.trust).
@@ -28,9 +31,15 @@ def server(
     *,
     skill_taken: Callable[[str], bool] = lambda _name: False,
     auto_mode: bool = False,
+    store: ThemeStore | None = None,
+    pictures: Pictures | None = None,
 ) -> SessionTools:
-    tools = SessionTools(HARNESS_TOOLS, log, REACH[auto_mode])
+    painting = (store, pictures) if store is not None and pictures is not None else None
+    told = f"{TOLD}\n\n{REACH[auto_mode]}" if painting else REACH[auto_mode]
+    tools = SessionTools(HARNESS_TOOLS, log, told)
     logged = tools.logged
+    if painting:
+        add_picture_tools(tools, *painting, logged)
 
     # A look, because it changes nothing until the person keeps the skill.
     @tools.tool(annotations=LOOK)

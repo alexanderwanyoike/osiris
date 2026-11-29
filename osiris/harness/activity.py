@@ -86,10 +86,12 @@ PHRASES = {
     "osiris_commit_program": Phrase("Saving", "Saved", "save", what="a change"),
     "osiris_check_program": Phrase("Checking", "Checked", "check", what="the program"),
     "osiris_make_wallpaper": Phrase("Making", "Made", "make", what="a wallpaper"),
-    "osiris_make_picture_theme": Phrase(
+    "osiris_harness_make_picture_theme": Phrase(
         "Making", "Made", "make", what="a theme from a picture"
     ),
 }
+# A Conversation from before the picture tools moved names them the old way.
+PHRASES["osiris_make_picture_theme"] = PHRASES["osiris_harness_make_picture_theme"]
 
 
 @dataclass(frozen=True)
