@@ -263,7 +263,9 @@ osiris/apps/session_tools     a tool server that knows which session made each c
 osiris/apps/picture_tools     the picture tools, among the Harness's own
 osiris/themes/actions         what the tools do with Themes, behind osiris/themes/store
 apps/tools/main.py            runs the Osiris tools on stdio over the theme engine
-osiris/apps/tools_command     how the Osiris tools are started: osiris-tools, or a checkout's copy
+osiris/apps/tools_command     how the Osiris tools are started and where they are: osiris-tools
+                              and /usr/share/osiris/tools, or a checkout's copy where Osiris is
+                              not installed (so on the VM, run the provisioner to try a change)
 apps/harness/harness_tools.py runs the Harness's own tools on stdio, with FAL and the theme engine
 apps/tools/theme_store.py     the theme engine as a ThemeStore, for acting
 provision/harness.py          installs the drawer, extension, applet, D-Bus activation, autostart,
