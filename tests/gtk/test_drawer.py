@@ -969,7 +969,7 @@ def test_allow_everything_sits_beside_the_message_box_and_turns_auto_mode() -> N
 
 
 def test_allow_everything_follows_a_change_made_in_settings() -> None:
-    """Without turning it again, which would restart the tool server."""
+    """Without turning it again, which would restart the tool servers."""
     window, _ = drawer()
     turned: list[bool] = []
     window.app.set_auto_mode = turned.append

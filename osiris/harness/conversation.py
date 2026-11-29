@@ -52,7 +52,7 @@ class Turn:
     doing: str = THINKING
     error: str = ""
     changes: list[Change] = field(default_factory=list)
-    #: The tool server's runs already shown as steps.
+    #: The runs Osiris's own tool servers logged, already shown as steps.
     served: int = 0
     #: Skills proposed while answering, for the person to keep or not.
     proposals: list[Proposal] = field(default_factory=list)
@@ -313,7 +313,7 @@ class Conversation:
             turn.tasks = tasks_of(arguments)
             return
         self._inputs[call] = arguments
-        # The catalogue's code is no step: the tool server reports what it ran.
+        # The catalogue's code is no step: the tool servers report what they ran.
         if name and name != "execute":
             turn.steps.append(_ran(name, call, arguments))
             turn.doing = turn.steps[-1].doing
