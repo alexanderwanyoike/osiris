@@ -128,7 +128,3 @@ source_modules =
     osiris.apps.tool_server
 forbidden_modules =
     osiris.harness
-ignore_imports =
-    # Each goes before the Harness moves to its own repository, which cannot
-    # leave the Osiris tools needing its code.
-    osiris.apps.tool_server -> osiris.harness.connectors
