@@ -286,11 +286,11 @@ there and attaches again only the one that does not. The timeout is left as
 it is, since turning it off would keep every folder's servers running until
 the Engine restarts.
 
-The picture tools (`find_image_models`, `set_default_image_model`,
-`make_picture_theme` and `paint_theme_wallpaper`) are among the Harness's own
-tools, `osiris_harness`, because painting needs the person's image model and
-FAL key; they change Themes through `osiris/themes/actions` as the Osiris
-tools do.
+The picture tools in the table below (`find_image_models`,
+`set_default_image_model` and `make_picture_theme`, and
+`paint_theme_wallpaper`) are among the Harness's own tools, `osiris_harness`
+(see `osiris/apps/picture_tools.py` for why). They change Themes through
+`osiris/themes/actions` as the Osiris tools do.
 
 | Tool | Action tier | What it does | Logged step to reverse it |
 |---|---|---|---|
