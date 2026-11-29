@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import subprocess
 import sys
 from pathlib import Path
@@ -21,3 +22,24 @@ def test_the_launcher_finds_its_own_adapters_when_run_by_path() -> None:
         [sys.executable, "-c", loads], cwd="/", capture_output=True, text=True
     )
     assert done.returncode == 0, done.stderr
+
+
+def test_nothing_in_the_tools_folder_imports_the_harness() -> None:
+    """import-linter sees only the osiris package, and these files sit outside
+    it; Osiris ships them without the Harness."""
+    users = []
+    for path in sorted(MAIN.parent.glob("*.py")):
+        for node in ast.walk(ast.parse(path.read_text(), str(path))):
+            names = (
+                [node.module or ""]
+                if isinstance(node, ast.ImportFrom)
+                else [alias.name for alias in node.names]
+                if isinstance(node, ast.Import)
+                else []
+            )
+            if any(
+                name == "osiris.harness" or name.startswith("osiris.harness.")
+                for name in names
+            ):
+                users.append(path.name)
+    assert users == []
