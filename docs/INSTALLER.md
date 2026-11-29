@@ -48,8 +48,9 @@ An install, in order:
    Its dependencies bring in Cinnamon, Plank, rofi, ghostty and the rest.
 5. archinstall runs `osiris-setup` inside the new system. It applies what a
    package cannot ship as plain files: desktop defaults, themes, the boot
-   splash, the GRUB theme. It also removes the medium's repository from the new
-   system's pacman.conf, or every later update would fail on it.
+   splash, the GRUB theme. It also points the new system's pacman.conf at the
+   hosted Osiris repository in place of the medium's, or every later update
+   would fail on it.
 
 ## The internet connection
 
