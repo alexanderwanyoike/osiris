@@ -271,3 +271,19 @@ def test_forgetting_a_session_erases_it_from_the_osiris_tools_record_too() -> No
     tools.write("changed", session="ses_1", summary="Made Calm", undo=None)
     subject.forget("ses_1")
     assert tools.entries() == []
+
+
+def test_a_record_entry_naming_no_session_goes_with_the_conversation_before_it() -> (
+    None
+):
+    """A call the Engine sent with no session belongs to the session logged
+    just before it, in the record as in the log, so deleting that
+    Conversation erases it and no other Conversation takes it."""
+    files = FakeFileSystem()
+    subject, tools = with_the_record(files)
+    subject.write("sent", session="ses_0", text="make it calm")
+    subject.write("sent", session="ses_1", text="and warmer")
+    tools.write("changed", summary="Made Ember", undo=None)
+    subject.forget("ses_1")
+    assert tools.entries() == []
+    assert subject.changes_by_question("ses_0") == [[]]
