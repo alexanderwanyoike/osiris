@@ -3,10 +3,14 @@ drawer can offer to undo them."""
 
 from __future__ import annotations
 
+from collections.abc import Callable
+from datetime import UTC, datetime
+from itertools import count
 from pathlib import Path
 
 from osiris.harness.log import LOG_FILE, Change, HarnessLog
 from osiris.platform import FakeFileSystem
+from osiris.records.tools import RECORD_FILE, ToolRecord
 
 HOME = Path("/home/tester")
 
@@ -231,3 +235,39 @@ def test_a_proposal_kept_or_declined_says_so() -> None:
     subject.write("skill-decided", name="tidy-imports", kept=True)
     subject.write("skill-decided", name="other", kept=False)
     assert subject.decided() == {"tidy-imports": True, "other": False}
+
+
+def ticking() -> Callable[[], datetime]:
+    """A clock a second on each time it is read, shared by log and record."""
+    times = (datetime(2026, 11, 29, 12, 0, second, tzinfo=UTC) for second in count())
+    return lambda: next(times)
+
+
+def with_the_record(files: FakeFileSystem) -> tuple[HarnessLog, ToolRecord]:
+    clock = ticking()
+    tools = ToolRecord(files, HOME / RECORD_FILE, clock=clock)
+    return HarnessLog(files, HOME / LOG_FILE, clock=clock, records=(tools,)), tools
+
+
+def test_what_the_osiris_tools_recorded_goes_to_the_question_that_asked() -> None:
+    subject, tools = with_the_record(FakeFileSystem())
+    subject.write("sent", session="ses_1", text="make it calm")
+    tools.write("ran", session="ses_1", tool="osiris_create_theme")
+    tools.write("changed", session="ses_1", summary="Made Calm", undo=None)
+    subject.write("sent", session="ses_1", text="and warmer")
+    tools.write("changed", session="ses_1", summary="Made Ember", undo=None)
+    assert subject.changes_by_question("ses_1") == [
+        [Change("Made Calm", None)],
+        [Change("Made Ember", None)],
+    ]
+    assert subject.ran_by_question("ses_1") == [["osiris_create_theme"], []]
+    assert subject.last_changes() == [Change("Made Ember", None)]
+
+
+def test_forgetting_a_session_erases_it_from_the_osiris_tools_record_too() -> None:
+    files = FakeFileSystem()
+    subject, tools = with_the_record(files)
+    subject.write("sent", session="ses_1", text="make it calm")
+    tools.write("changed", session="ses_1", summary="Made Calm", undo=None)
+    subject.forget("ses_1")
+    assert tools.entries() == []
