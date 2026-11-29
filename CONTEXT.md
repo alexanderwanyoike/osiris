@@ -98,7 +98,8 @@ _Avoid_: assistant, agent, copilot
 
 **Engine**:
 What the **Harness** rents for model access and the agent loop, replaceable
-without changing the **Harness**; opencode first.
+without changing the **Harness**: opencode, and Claude Code for Claude models.
+The person's chosen model decides the **Engine**.
 _Avoid_: backend, provider
 
 **Provider**:
@@ -247,8 +248,9 @@ _Avoid_: metadata
 - Every derived **Theme** is produced from a **Theme intent** by Osiris's own
   colour rules, which guarantee its **Harmony** and legibility. A user may then
   override any colour; a model never writes colours, only a **Theme intent**.
-- The **Harness** runs on exactly one **Engine** at a time; Osiris owns the
-  **Harness** and never the **Engine** (ADR 0015).
+- The **Harness** can hold several **Engines**; each **Conversation** runs on
+  exactly one, the one its model belongs to, and never moves to another.
+  Osiris owns the **Harness** and never an **Engine** (ADR 0015).
 - There is one **Harness**; every **Entry point** opens it, with one history and
   one set of permissions. No application has a **Harness** of its own.
 - The **Harness** never splits a **Conversation** on its own; a new one starts only
