@@ -1,7 +1,8 @@
 """Runs the Harness's own tools on stdio.
 
 The Engine spawns this when the Harness registers it; what the tools do is in
-osiris/apps/harness_tools.py, where it is tested.
+osiris/apps/harness_tools.py and osiris/apps/picture_tools.py, where it is
+tested.
 """
 import os
 import sys

@@ -252,11 +252,10 @@ osiris/apps/tool_server       the Osiris tools as an MCP server, each with its A
 osiris/apps/harness_tools     the Harness's own tools, such as proposing a skill, and what
                               auto mode lets run
 osiris/apps/session_tools     a tool server that knows which session made each call
-osiris/apps/picture_tools     the picture tools, among the Harness's own: they need its image
-                              model, and check the Theme before anything is painted
+osiris/apps/picture_tools     the picture tools, among the Harness's own
 osiris/themes/actions         what the tools do with Themes, behind osiris/themes/store
 apps/harness/tool_server.py   runs the tool server on stdio over the theme engine
-apps/harness/harness_tools.py runs the Harness's own tools on stdio
+apps/harness/harness_tools.py runs the Harness's own tools on stdio, with FAL and the theme engine
 apps/harness/theme_store.py   the theme engine as a ThemeStore, for acting
 provision/harness.py          installs the drawer, extension, applet, D-Bus activation, autostart,
                               the askpass helper and the agent's sudo

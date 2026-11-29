@@ -445,8 +445,8 @@ def test_the_model_is_told_how_a_wallpaper_shader_is_written() -> None:
 
 
 def test_the_osiris_tools_paint_nothing_and_say_nothing_of_its_cost() -> None:
-    """Painting needs the person's image model, so the Harness's own tools
-    offer it; the Osiris tools only name paint_theme_wallpaper in a whole look."""
+    """The Harness's own tools paint; the Osiris tools only name
+    paint_theme_wallpaper in a whole look."""
     told = " ".join(INSTRUCTIONS.split())
     assert "costs the person money" not in told
     assert "find_image_models" not in told

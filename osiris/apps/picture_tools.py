@@ -1,7 +1,7 @@
-"""The picture tools, among the Harness's own: painting needs the person's
-image model and FAL key, which are the Harness's. They act on Osiris's Themes
-through osiris.themes.actions, and check the Theme before anything is painted,
-so a label in use or a missing Theme costs the person nothing."""
+"""The picture tools, among the Harness's own, because painting needs the
+person's image model and FAL key, which are the Harness's. They act on Osiris's
+Themes through osiris.themes.actions, and check the Theme before anything is
+painted, so a label in use or a missing Theme costs the person nothing."""
 
 from __future__ import annotations
 
