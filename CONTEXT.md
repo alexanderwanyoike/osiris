@@ -28,16 +28,16 @@ mean something else.
 | Word | Meaning | Avoid |
 |---|---|---|
 | **Harness** | The AI built into Osiris. The person sees it called **Osiris**, never the Harness. | assistant, agent, copilot |
-| **Engine** | What the Harness rents for model access and the agent loop: opencode, and Claude Code for Claude models (ADRs 0015, 0021). | backend |
-| **Provider** | A company whose models an Engine reaches with the person's own account, such as ChatGPT. | subscription, backend |
+| **Engine** | What the Harness rents for model access and the agent loop; opencode first (ADR 0015). | backend |
+| **Provider** | A company whose models the Engine reaches with the person's own account, such as ChatGPT. | subscription, backend |
 | **Media provider** | A service that makes pictures on the person's own key, apart from the Engine. FAL first. | |
 | **Image model** | A model a Media provider offers, read from its live catalog. | |
-| **Default model** / **Fallback model** | The model used unless told otherwise, and the one used when it cannot answer, on the same Engine. | |
+| **Default model** / **Fallback model** | The model used unless told otherwise, and the one used when it cannot answer. | |
 | **Usage** | How much of a Provider's allowance is spent and when it resets. | quota, credits |
 | **Entry point** | A place that opens the Harness with what the person is looking at attached: a key, the panel button, a file, the terminal. | trigger |
 | **Compact** / **Expanded** | The Harness's one surface when narrow (the Conversation alone) and when wide (Conversations, the Conversation and the Canvas). | bar, drawer, panel (Cinnamon's word) |
 | **Canvas** | The part of Expanded that shows whatever a Conversation is making or looking at. | artifact, preview pane |
-| **Conversation** | A run of questions and answers, held by its Engine as one of its sessions. | session (the Engine's word), thread, chat |
+| **Conversation** | A run of questions and answers, held by the Engine as one of its sessions. | session (the Engine's word), thread, chat |
 | **Project** | A folder the person works in, or its git root, as the Engine defines it. Its instructions are its AGENTS.md. | workspace |
 | **Action tier** | How far an Osiris tool reaches: a look, or an undoable change. A hint; the Permission rules decide. | permission level |
 | **Permission rules** | The Engine's rules that allow, ask about or deny each action. The last match wins. | policy |
@@ -76,8 +76,7 @@ mean something else.
 
 ### Harness
 
-- There is one Harness. It can hold several Engines, and each Conversation runs
-  on the one its model belongs to and never moves. Every Entry point opens it with
+- There is one Harness, on one Engine at a time. Every Entry point opens it with
   one history and one set of permissions.
 - It acts only when asked and watches nothing. Nothing reaches a model that the
   person cannot see first.
@@ -91,7 +90,7 @@ mean something else.
   it.
 - The Canvas shows code for reading; editing happens in the code editor Osiris
   ships (ADR 0016).
-- Deleting a Conversation erases it from its Engine and the Harness log, and
+- Deleting a Conversation erases it from the Engine and the Harness log, and
   asks first. What it did stays done.
 - The admin password goes to sudo only: never to a model, the log or a file.
   Every command asks again.
