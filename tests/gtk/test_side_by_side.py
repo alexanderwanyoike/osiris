@@ -638,7 +638,7 @@ def test_allow_everything_restarts_the_tool_server_only_once_answers_end() -> No
     #241); the model is told when the server starts again."""
     stand_in, engine = app()
     stand_in.harness = Harness(
-        engine, stand_in.log, GPT, directory=HOME, tools=("osiris", ["serve"])
+        engine, stand_in.log, GPT, directory=HOME, tools=(("osiris", ["serve"]),)
     )
     asked(stand_in, "build me a timer")
     attached = len(engine.attached)

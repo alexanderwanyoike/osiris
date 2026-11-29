@@ -1773,7 +1773,7 @@ class Application(Adw.Application):
                 self.log = HarnessLog(files, me.home / LOG_FILE)
                 self.harness = Harness(engine, self.log, self.models.default,
                                        directory=me.home,
-                                       tools=(TOOLS, [sys.executable, TOOL_SERVER]),
+                                       tools=((TOOLS, [sys.executable, TOOL_SERVER]),),
                                        auto_mode=lambda: auto_mode_on(
                                            self.files, self.home))
                 self.accounts = OpencodeAccounts(UrllibClient(), service)

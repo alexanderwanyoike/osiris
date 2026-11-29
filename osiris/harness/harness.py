@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import threading
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict, dataclass
 from enum import Enum
 from pathlib import Path
@@ -101,7 +101,7 @@ class Harness:
         model: ModelRef | None = None,
         *,
         directory: Path,
-        tools: tuple[str, list[str]] | None = None,
+        tools: Sequence[tuple[str, list[str]]] = (),
         auto_mode: Callable[[], bool] = lambda: False,
     ) -> None:
         """``directory`` is where a Conversation with no Project runs."""
@@ -111,8 +111,8 @@ class Harness:
         self._directory = directory
         #: Where a Conversation with no Project runs.
         self._home = directory
-        #: The tool server, which the Engine keeps per folder.
-        self._tools = tools
+        #: The tool servers, by name and command, which the Engine keeps per folder.
+        self._tools = tuple(tools)
         self._tools_in: set[Path] = set()
         #: Moves run off the main loop, two at once at an answer's end.
         self._attaching = threading.Lock()
@@ -185,12 +185,12 @@ class Harness:
 
     def _ready(self, directory: Path) -> None:
         with self._attaching:
-            if self._tools is None:
-                return
-            name, command = self._tools
-            if directory in self._tools_in and self._engine.has_tools(name, directory):
-                return
-            self._engine.attach_tools(name, command, directory)
+            for name, command in self._tools:
+                if directory in self._tools_in and self._engine.has_tools(
+                    name, directory
+                ):
+                    continue
+                self._engine.attach_tools(name, command, directory)
             self._tools_in.add(directory)
 
     def restart_tools(self) -> None:

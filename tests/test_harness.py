@@ -170,7 +170,7 @@ def harness(
         log,
         model,
         directory=HOME,
-        tools=("osiris", ["python3", "tool_server.py"]),
+        tools=(("osiris", ["python3", "tool_server.py"]),),
         auto_mode=lambda: bool(allowed and allowed[0]),
     )
     return subject, engine, files
