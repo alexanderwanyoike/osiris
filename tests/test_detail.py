@@ -92,6 +92,11 @@ def test_an_osiris_tool_shows_its_name_inputs_and_result_in_words() -> None:
     assert [line.text for line in shown.lines] == ["Applied Calm Night."]
 
 
+def test_one_of_the_harness_own_tools_shows_its_name_alone() -> None:
+    step = Step("osiris_harness_propose_skill", ("*",), input={"name": "tidy"})
+    assert detail(step).asked == "propose skill"
+
+
 def test_a_refused_step_says_which_rule_refused_it() -> None:
     step = Step(
         "shell", ("ls",), allowed=False, refused_by="Runs only with Allow everything on"

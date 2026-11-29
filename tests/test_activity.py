@@ -137,6 +137,7 @@ def test_a_folder_outside_the_project_is_named_by_its_last_two_parts() -> None:
         ("todowrite", "Using todowrite", "Used todowrite"),
         ("doom_loop", "Using doom loop", "Used doom loop"),
         ("osiris_delete_theme", "Using delete theme", "Used delete theme"),
+        ("osiris_harness_propose_skill", "Using propose skill", "Used propose skill"),
     ],
 )
 def test_an_action_osiris_has_no_words_for_is_named_by_its_own(
