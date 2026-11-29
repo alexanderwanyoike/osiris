@@ -8,11 +8,11 @@ deleting a Conversation, which erases it from here too (CONTEXT.md).
 from __future__ import annotations
 
 import json
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 from osiris.harness.proposals import Proposal
 from osiris.platform import FileSystem
@@ -41,16 +41,28 @@ def _now() -> datetime:
     return datetime.now(UTC)
 
 
+class Record(Protocol):
+    """Another program's record of what it did for the Harness's sessions,
+    in the log's own line shape, such as the Osiris tools'."""
+
+    def entries(self) -> list[dict[str, Any]]: ...
+
+    def forget(self, session: str) -> None: ...
+
+
 class HarnessLog:
     def __init__(
         self,
         files: FileSystem,
         path: Path,
         clock: Callable[[], datetime] = _now,
+        records: Sequence[Record] = (),
     ) -> None:
         self._files = files
         self._path = path
         self._clock = clock
+        #: Read as part of the log, in time order; written only by their owners.
+        self._records = tuple(records)
 
     def write(self, kind: str, **fields: object) -> None:
         entry = {"time": self._clock().isoformat(), "kind": kind, **fields}
@@ -84,12 +96,14 @@ class HarnessLog:
         """Erase everything logged for a deleted Conversation."""
         kept = []
         current = ""
-        for entry in self._entries():
+        for entry in self._own():
             current = entry.get("session", current)
             if current != session:
                 kept.append(json.dumps(entry, ensure_ascii=False) + "\n")
         if self._files.exists(self._path):
             self._files.write(self._path, "".join(kept))
+        for record in self._records:
+            record.forget(session)
 
     def tokens_spent(self, session: str) -> int:
         """The tokens a session's answers used, counted as the drawer counts
@@ -103,6 +117,15 @@ class HarnessLog:
         )
 
     def _entries(self) -> list[dict[str, Any]]:
+        entries = self._own()
+        if not self._records:
+            return entries
+        for record in self._records:
+            entries.extend(record.entries())
+        # Stable, so entries logged in the same instant keep their order.
+        return sorted(entries, key=lambda entry: str(entry["time"]))
+
+    def _own(self) -> list[dict[str, Any]]:
         if not self._files.exists(self._path):
             return []
         return [json.loads(line) for line in self._files.read(self._path).splitlines()]
