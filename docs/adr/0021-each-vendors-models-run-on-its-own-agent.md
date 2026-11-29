@@ -52,7 +52,7 @@ included. Each model and each **Provider** belongs to one Engine.
   that asks reaches the Harness's approval card, unless Auto mode is on.
   Careful starting rules are written only for opencode; Claude Code's own
   defaults already ask before edits and commands.
-- What the person sees never presents Thoth as Claude Code or as any Anthropic
+- What the person sees never presents the Harness as Claude Code or as any Anthropic
   product, as Anthropic's branding rules for the Agent SDK require.
 
 ## Considered options
