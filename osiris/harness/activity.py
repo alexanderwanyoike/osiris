@@ -90,6 +90,8 @@ PHRASES = {
         "Making", "Made", "make", what="a theme from a picture"
     ),
 }
+# A Conversation from before the picture tools moved names them the old way.
+PHRASES["osiris_make_picture_theme"] = PHRASES["osiris_harness_make_picture_theme"]
 
 
 @dataclass(frozen=True)
