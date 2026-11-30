@@ -12,12 +12,15 @@ standard tools - makepkg to build, repo-add to index.
 The repository also carries the packages `package.BUNDLED` names, built from
 their pinned PKGBUILDs in iso/bundled/. Those are compiled for real, so their
 `depends` and `makedepends` must be installed on the build machine first;
-makepkg says which are missing.
+makepkg says which are missing. And it carries the latest thoth package,
+fetched from [thoth] (see osiris/iso/thoth_package.py), so the build needs the
+network and gnupg.
 """
 import argparse
 import os
 import shutil
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -25,7 +28,8 @@ sys.path.insert(0, os.path.join(REPO, "provision"))
 sys.path.insert(0, REPO)
 
 import osiris  # noqa: E402
-from osiris.iso import package  # noqa: E402
+from osiris.iso import package, thoth_package  # noqa: E402
+from osiris.platform.http import UrllibClient  # noqa: E402
 from run import run, stream  # noqa: E402
 
 #: The package's version is the code's, which each home is brought up to.
@@ -63,6 +67,25 @@ def stage(directory: str) -> None:
         fh.write(package.pkgbuild(VERSION))
 
 
+def add_thoth(repository: str) -> None:
+    """Put the latest thoth package in the repository, once its signature
+    checks against the Osiris key. Only the package: the medium's repository
+    is unsigned, and the release signs every package in it after the build."""
+    fetched = thoth_package.fetch(UrllibClient(), "x86_64")
+    with tempfile.TemporaryDirectory() as scratch:
+        keyring = os.path.join(scratch, "osiris.gpg")
+        # gpgv reads binary keyrings; the shipped one is armored.
+        run("gpg", "--dearmor", "--yes", "--output", keyring,
+            os.path.join(REPO, package.KEYRING_SOURCE))
+        path = os.path.join(scratch, fetched.filename)
+        with open(path, "wb") as fh:
+            fh.write(fetched.package)
+        with open(f"{path}.sig", "wb") as fh:
+            fh.write(fetched.signature)
+        run("gpgv", "--keyring", keyring, f"{path}.sig", path)
+        shutil.copy(path, repository)
+
+
 def build(out: str) -> str:
     """Build the package into out/repo and index it. Returns that directory."""
     if os.geteuid() == 0:
@@ -97,6 +120,7 @@ def build(out: str) -> str:
     for name in os.listdir(repository):
         if "-debug-" in name:
             os.remove(os.path.join(repository, name))
+    add_thoth(repository)
     packages = sorted(name for name in os.listdir(repository)
                       if ".pkg.tar" in name and not name.endswith(".sig"))
     run("repo-add", os.path.join(repository, f"{package.NAME}.db.tar.gz"),
