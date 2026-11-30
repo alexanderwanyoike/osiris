@@ -10,6 +10,7 @@ from __future__ import annotations
 import io
 import tarfile
 from dataclasses import dataclass
+from pathlib import PurePosixPath
 
 from osiris.iso.package import THOTH, THOTH_SERVER
 from osiris.platform.http import HttpClient
@@ -52,8 +53,14 @@ def filename(database: bytes) -> str:
                 continue
             fields = _fields(extracted.read().decode())
             if fields.get("NAME") == THOTH:
-                return fields["FILENAME"]
+                return _plain(fields.get("FILENAME", ""))
     raise NoThothPackage(f"no {THOTH} package in the database")
+
+
+def _plain(name: str) -> str:
+    if not name or name in {".", ".."} or PurePosixPath(name).name != name:
+        raise NoThothPackage(f"not a plain file name: {name!r}")
+    return name
 
 
 def _fields(desc: str) -> dict[str, str]:
