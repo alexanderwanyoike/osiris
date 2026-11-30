@@ -49,15 +49,9 @@ def with_hosted_repository(text: str, name: str, server: str) -> str:
     signed. A `[name]` already served over the network is left as it is.
     """
     cleaned = without_local_repository(text, name)
-    if any(
-        (header := _SECTION.match(line)) and header.group("name") == name
-        for line in cleaned.splitlines()
-    ):
+    if _has_section(cleaned, name):
         return cleaned
-    return (
-        cleaned.rstrip("\n")
-        + f"\n\n[{name}]\nSigLevel = Required DatabaseOptional\nServer = {server}\n"
-    )
+    return cleaned.rstrip("\n") + "\n\n" + _hosted_section(name, server)
 
 
 def with_repository_before(text: str, name: str, server: str, before: str) -> str:
