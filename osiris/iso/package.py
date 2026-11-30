@@ -41,6 +41,11 @@ SETUP = "/usr/bin/osiris-setup"
 #: release workflow publishes to. pacman fills in $arch.
 REPOSITORY_SERVER = "https://osiris-downloads.alphaneuron.net/repo/$arch"
 
+#: Thoth's own repository, which its releases publish to. Named here as plain
+#: strings, as Osiris never imports Thoth.
+THOTH = "thoth"
+THOTH_SERVER = "https://osiris-downloads.alphaneuron.net/thoth/$arch"
+
 #: The key every package in the hosted repository is signed with. Its public
 #: half ships as a pacman keyring, which setup has pacman-key populate.
 SIGNING_KEY = "80C22F65792336234534EFF9E4DC194EAA4D22AF"

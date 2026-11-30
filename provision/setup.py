@@ -28,9 +28,15 @@ sys.path.insert(0, os.path.dirname(HERE))
 
 import osiris  # noqa: E402
 from osiris.provision import upgrade  # noqa: E402
-from osiris.iso.package import KEYRING_DIR, REPOSITORY_SERVER  # noqa: E402
+from osiris.iso.package import (  # noqa: E402
+    KEYRING_DIR,
+    REPOSITORY_SERVER,
+    THOTH,
+    THOTH_SERVER,
+)
 from osiris.provision.pacman_conf import (  # noqa: E402
     with_hosted_repository,
+    with_repository_before,
     without_local_repository,
 )
 
@@ -60,7 +66,8 @@ def forget_install_medium() -> None:
 
 def use_hosted_repository() -> None:
     """Trust the package signing key, then take Osiris's packages from the
-    hosted repository instead of the install medium's.
+    hosted repository instead of the install medium's, and Thoth's from its
+    own, listed above it (see osiris/provision/pacman_conf.py).
 
     Without the keyring, which the osiris package installs, pacman would
     refuse every package from it, so the medium's repository is only removed.
@@ -72,10 +79,12 @@ def use_hosted_repository() -> None:
     with open(PACMAN_CONF) as fh:
         text = fh.read()
     updated = with_hosted_repository(text, REPOSITORY, REPOSITORY_SERVER)
+    updated = with_repository_before(updated, THOTH, THOTH_SERVER, REPOSITORY)
     if updated != text:
         with open(PACMAN_CONF, "w") as fh:
             fh.write(updated)
         print(f"  pacman takes [{REPOSITORY}] from {REPOSITORY_SERVER}")
+        print(f"  and [{THOTH}] from {THOTH_SERVER}, listed first")
 
 
 def main() -> None:
