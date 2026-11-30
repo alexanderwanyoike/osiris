@@ -66,7 +66,9 @@ def forget_install_medium() -> None:
 def use_hosted_repository() -> None:
     """Trust the package signing key, then take Osiris's packages from the
     hosted repository instead of the install medium's, and Thoth's from its
-    own, listed above it (see osiris/provision/pacman_conf.py).
+    own. [thoth] goes above [osiris]: [osiris] carries a copy of thoth for
+    machines that have no [thoth] yet, which would otherwise hide every
+    Thoth-only release.
 
     Without the keyring, which the osiris package installs, pacman would
     refuse every package from it, so the medium's repository is only removed.
