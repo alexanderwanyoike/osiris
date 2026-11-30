@@ -56,7 +56,13 @@ def with_hosted_repository(text: str, name: str, server: str) -> str:
 
 def with_repository_before(text: str, name: str, server: str, before: str) -> str:
     """`text` with a hosted `[name]` just above `[before]`, or at the end
-    without one. A `[name]` already there is left as it is."""
+    without one. A `[name]` already there is left as it is.
+
+    pacman takes a package from the first repository listed that has it, even
+    when one further down has a newer version. [osiris] carries a copy of
+    thoth for machines that have no [thoth] yet, so [thoth] goes above it, or
+    that copy would hide every Thoth-only release.
+    """
     if _has_section(text, name):
         return text
     lines = text.splitlines(keepends=True)
