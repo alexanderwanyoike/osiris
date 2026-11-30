@@ -8,9 +8,9 @@ from types import SimpleNamespace
 
 import main
 
-from osiris.harness.engine import ModelRef, PastTurn
-from osiris.harness.log import LOG_FILE, HarnessLog
 from osiris.platform import FakeFileSystem
+from thoth.engine import ModelRef, PastTurn
+from thoth.log import LOG_FILE, HarnessLog
 
 GPT = ModelRef("openai", "gpt-5.5")
 

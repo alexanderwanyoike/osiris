@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from osiris.harness.web import address
+from thoth.web import address
 
 
 @pytest.mark.parametrize(

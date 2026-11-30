@@ -1,8 +1,8 @@
-"""The sidebar of Expanded: past Conversations grouped by Project
-(docs/HARNESS-LAYOUT.md). Quiet on purpose: no counts or previews, only a
-spinner while Osiris works and a dot for an answer not yet seen.
+"""The sidebar of Expanded: past Conversations grouped by Project.
+Quiet on purpose: no counts or previews, only a spinner while Osiris works
+and a dot for an answer not yet seen.
 
-The grouping is decided in osiris/harness/history.py, where it is tested.
+The grouping is decided in thoth/history.py, where it is tested.
 """
 from collections.abc import Callable, Mapping
 from pathlib import Path
@@ -13,9 +13,9 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gtk, Pango  # noqa: E402
 
-from osiris.harness.engine import Past  # noqa: E402
-from osiris.harness.history import Project  # noqa: E402
-from osiris.harness.status import Status  # noqa: E402
+from thoth.engine import Past  # noqa: E402
+from thoth.history import Project  # noqa: E402
+from thoth.status import Status  # noqa: E402
 
 #: How far a Conversation is set in under its Project.
 INDENT = 26

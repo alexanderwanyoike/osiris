@@ -1,6 +1,6 @@
 name: An idea
 description: Something you want Osiris to do, or to do better.
-labels: ["enhancement", "needs-triage"]
+labels: ["enhancement"]
 body:
   - type: textarea
     id: want

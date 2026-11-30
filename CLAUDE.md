@@ -24,10 +24,8 @@ that rather than a base system you then configure by hand.
 
 The full design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Read it before making non-trivial decisions.
 
-The build order and priorities are in [docs/ROADMAP.md](docs/ROADMAP.md). Refer to it before starting new work.
-
 The project's language - Theme, Skin, Harness, Engine, Program and the rest - is
-defined in [CONTEXT.md](CONTEXT.md). Use those terms as defined there.
+defined in [docs/CONTEXT.md](docs/CONTEXT.md). Use those terms as defined there.
 
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) has the iteration loop, the bash
 accounting, and a list of traps that have each cost a day. Read it before
@@ -73,7 +71,8 @@ Osiris ships no GTK theme, no icon set and no desktop component of its own.
 Each would be a permanent maintenance cost against a moving upstream, and the
 packaged options are good. When a feature seems to need one of those, the
 answer is almost always to configure or generate against what upstream already
-ships. See docs/THEMING.md.
+ships. See docs/THEMING.md. The rule is about the desktop. TV mode is Osiris's
+own big-screen menu (docs/adr/0022).
 
 ### Never hand-roll critical system machinery
 
@@ -160,12 +159,10 @@ Two rules worth repeating here because they are silent when broken:
 
 ### Issue tracker
 
-GitHub Issues on alexanderwanyoike/osiris, one milestone per Unit. See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-The five triage states use their own names, beside `bug`, `enhancement` and `area:` labels. See `docs/agents/triage-labels.md`.
+GitHub Issues on alexanderwanyoike/osiris hold bug reports and ideas from
+people using Osiris; planned work is not filed there. See
+`docs/agents/issue-tracker.md`.
 
 ### Domain docs
 
-Single-context: `CONTEXT.md` and `docs/adr/` at the root. See `docs/agents/domain.md`.
+Single-context: `docs/CONTEXT.md` and `docs/adr/`. See `docs/agents/domain.md`.

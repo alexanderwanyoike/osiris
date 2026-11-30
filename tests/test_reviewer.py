@@ -81,7 +81,7 @@ def test_the_skills_it_is_adapted_from_are_credited_under_their_licences() -> No
 
 
 def test_the_reviewer_and_its_skill_are_given_to_the_engine() -> None:
-    from osiris.harness.reviewer import write_reviewer
+    from thoth.reviewer import write_reviewer
 
     files = FakeFileSystem()
     write_reviewer(files, HOME)
@@ -98,7 +98,7 @@ def test_the_reviewer_and_its_skill_are_given_to_the_engine() -> None:
 
 def test_a_reviewer_the_person_changed_is_kept() -> None:
     """What Osiris gives is the person's to change, and no upgrade undoes it."""
-    from osiris.harness.reviewer import write_reviewer
+    from thoth.reviewer import write_reviewer
 
     files = FakeFileSystem()
     files.write(ENGINE / "skills/review/SKILL.md", "my own review")

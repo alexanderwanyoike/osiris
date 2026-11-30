@@ -3,7 +3,9 @@ and whether it works, added, switched off and removed from here."""
 
 from __future__ import annotations
 
-from osiris.harness.connectors import Connector, State
+import pytest
+
+from thoth.connectors import Connector, State
 
 from .conftest import now, texts
 
@@ -229,7 +231,7 @@ def test_a_short_state_is_shown_whole_however_narrow_the_drawer() -> None:
 def test_a_server_needing_sign_in_signs_in_from_its_row_without_a_terminal() -> None:
     from connectors_page import ConnectorsPage
 
-    from osiris.harness.accounts import SignIn, SignInState
+    from thoth.accounts import SignIn, SignInState
 
     linear = Connector("linear", url="https://mcp.linear.app/mcp")
     started = SignIn("mcp_x", "att_1", "https://linear.app/oauth", "", False)
@@ -281,11 +283,14 @@ def test_what_a_server_runs_stays_on_one_line() -> None:
     assert shown.row("linear").get_subtitle_lines() == 1
 
 
-def test_a_connector_cannot_take_the_name_osiris_uses_for_its_own_tools() -> None:
+@pytest.mark.parametrize("name", ["osiris", "osiris_harness"])
+def test_a_connector_cannot_take_the_name_osiris_uses_for_its_own_tools(
+    name: str,
+) -> None:
     store = Store()
     shown = page(store)
     shown.add.emit("clicked")
-    shown.name.set_text("osiris")
+    shown.name.set_text(name)
     shown.reach.set_text("npx something")
     shown.done.emit("clicked")
     assert store.saved == {}

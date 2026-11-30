@@ -1,7 +1,6 @@
-"""The Canvas: what a Conversation made, beside it in Expanded
-(docs/HARNESS-LAYOUT.md): its Programs' files and its changes, each kind in a
-group of tabs, code read-only in the Theme's colours, editing handed to Code
-(ADR 0016).
+"""The Canvas: what a Conversation made, beside it in Expanded: its Programs'
+files and its changes, each kind in a group of tabs, code read-only in the
+Theme's colours, editing handed to Code (ADR 0016).
 """
 from collections.abc import Callable, Mapping
 from pathlib import Path
@@ -14,11 +13,11 @@ gi.require_version("Adw", "1")
 gi.require_version("GtkSource", "5")
 from gi.repository import Adw, Gio, Gtk, GtkSource, Pango  # noqa: E402
 
-from osiris.harness.engine import FileChange  # noqa: E402
-from osiris.harness.file_tree import Node, tree  # noqa: E402
-from osiris.harness.panels import Kind, Panels, Tab  # noqa: E402
-from osiris.harness.review import file_lines  # noqa: E402
-from osiris.harness.titles import title_of  # noqa: E402
+from thoth.engine import FileChange  # noqa: E402
+from thoth.file_tree import Node, tree  # noqa: E402
+from thoth.panels import Kind, Panels, Tab  # noqa: E402
+from thoth.review import file_lines  # noqa: E402
+from thoth.titles import title_of  # noqa: E402
 from osiris.programs.programs import Program  # noqa: E402
 
 #: The Conversation the Canvas is showing, when no other is named.

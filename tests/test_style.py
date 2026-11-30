@@ -9,8 +9,9 @@ from pathlib import Path
 
 import pytest
 
-from osiris.harness.markdown import InlineStyle
-from osiris.harness.style import (
+from osiris.model.colour import Colour
+from thoth.markdown import InlineStyle
+from thoth.style import (
     DEFAULT_SKIN,
     SCHEME_ID,
     SKINS,
@@ -20,7 +21,6 @@ from osiris.harness.style import (
     skin_name,
     source_scheme,
 )
-from osiris.model.colour import Colour
 
 THEMES = Path(__file__).resolve().parent.parent / "shell" / "themes"
 
@@ -150,14 +150,14 @@ class TestScheme:
 class TestCodeFont:
     def test_code_is_set_in_the_themes_terminal_font_with_its_ligatures(self) -> None:
         """The font ghostty uses, so code reads the same in both."""
-        from osiris.harness.style import code_font_css
+        from thoth.style import code_font_css
 
         css = code_font_css(OBSIDIAN)
         assert 'font-family: "FiraCode Nerd Font"' in css
         assert 'font-feature-settings: "calt", "liga"' in css
 
     def test_a_theme_naming_no_terminal_font_falls_back_to_monospace(self) -> None:
-        from osiris.harness.style import code_font_css
+        from thoth.style import code_font_css
 
         plain = {key: value for key, value in OBSIDIAN.items() if key != "ui"}
         assert 'font-family: "monospace"' in code_font_css(plain)
@@ -191,14 +191,14 @@ class TestSkinChoice:
 
 class TestTokens:
     def test_a_picked_token_is_the_accent_on_a_wash_of_it(self) -> None:
-        from osiris.harness.style import token_colours
+        from thoth.style import token_colours
 
         assert token_colours(OBSIDIAN) == ("#7c8aeb", "#2e3048")
 
 
 class TestContextRing:
     def test_the_ring_is_a_more_vivid_accent_turning_to_danger(self) -> None:
-        from osiris.harness.style import ring_colours
+        from thoth.style import ring_colours
 
         colours = OBSIDIAN["colors"]
         ring = ring_colours(OBSIDIAN)
@@ -209,7 +209,7 @@ class TestContextRing:
         assert abs(full[2] - danger[2]) < 2 and full[1] > danger[1]
 
     def test_the_ring_stays_vivid_on_its_way_to_danger(self) -> None:
-        from osiris.harness.style import ring_colours
+        from thoth.style import ring_colours
 
         colours = OBSIDIAN["colors"]
         least = min(Colour(colours[k]).oklch[1] for k in ("accent", "danger"))
@@ -220,7 +220,7 @@ class TestContextRing:
     def test_the_rings_track_shows_on_the_card_and_its_fill_on_the_track(
         self, theme: dict[str, dict[str, str]]
     ) -> None:
-        from osiris.harness.style import ring_colours
+        from thoth.style import ring_colours
 
         card = Colour(theme["colors"]["surfaceMuted"])
         ring = ring_colours(theme)

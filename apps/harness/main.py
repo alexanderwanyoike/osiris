@@ -14,7 +14,7 @@ The app stays resident, like the theme switcher: started at login or by D-Bus
 with --gapplication-service, and Super+A runs
 `gapplication action dev.osiris.Harness show`.
 
-The conversation logic lives in osiris/harness, where it is tested; this file
+The conversation logic lives in thoth, where it is tested; this file
 only draws it. The Engine's events arrive on a thread and are handed to the
 main loop one at a time.
 """
@@ -37,6 +37,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 for candidate in ("/usr/share/osiris/lib", REPO):
     if os.path.isdir(os.path.join(candidate, "osiris")):
+        sys.path.insert(0, candidate)
+        break
+for candidate in ("/usr/share/thoth/lib", REPO):
+    if os.path.isdir(os.path.join(candidate, "thoth")):
         sys.path.insert(0, candidate)
         break
 # render.py and look.py sit beside this file.
@@ -65,12 +69,14 @@ from sidebar import Sidebar  # noqa: E402
 from skills_tab import SkillsTab  # noqa: E402
 from terminal import Terminal  # noqa: E402
 
+from osiris.apps import tools_command  # noqa: E402
 from osiris.apps.user_css import UserCss  # noqa: E402
-from osiris.apps.tool_server import NAME as TOOLS  # noqa: E402
 
-from osiris.harness import admin  # noqa: E402
-from osiris.harness.changes import credit_shell_commits, file_changes  # noqa: E402
-from osiris.harness.connectors import (  # noqa: E402
+from thoth import admin  # noqa: E402
+from thoth.changes import credit_shell_commits, file_changes  # noqa: E402
+from thoth.connectors import (  # noqa: E402
+    HARNESS_TOOLS,
+    OWN_TOOLS as TOOLS,
     Connector,
     Servers,
     State as ConnectorState,
@@ -78,34 +84,35 @@ from osiris.harness.connectors import (  # noqa: E402
     read_connectors,
     remove_connector,
     save_connector,
+    theirs,
 )
-from osiris.harness.conversation import Conversation, State, Turn  # noqa: E402
-from osiris.harness.harness import Answer, Asking, Harness  # noqa: E402
-from osiris.harness.history import (  # noqa: E402
+from thoth.conversation import Conversation, State, Turn  # noqa: E402
+from thoth.harness import Answer, Asking, Harness  # noqa: E402
+from thoth.history import (  # noqa: E402
     CODE_DIR,
     group,
     misplaced,
     project_program,
 )
-from osiris.harness.log import LOG_FILE, HarnessLog  # noqa: E402
-from osiris.harness.media.key import fal_key, remove_fal_key, save_fal_key  # noqa: E402
-from osiris.harness.media.limit_setting import daily_limit, set_daily_limit  # noqa: E402
-from osiris.harness.notice import notice_of  # noqa: E402
-from osiris.harness.proposals import Proposal, skill_file, skill_path  # noqa: E402
-from osiris.harness.rail import ticks  # noqa: E402
-from osiris.harness.saved_rules import SavedRule  # noqa: E402
-from osiris.harness.skill_rules import (  # noqa: E402
+from thoth.log import LOG_FILE, HarnessLog  # noqa: E402
+from thoth.media.key import fal_key, remove_fal_key, save_fal_key  # noqa: E402
+from thoth.media.limit_setting import daily_limit, set_daily_limit  # noqa: E402
+from thoth.notice import notice_of  # noqa: E402
+from thoth.proposals import Proposal, skill_file, skill_path  # noqa: E402
+from thoth.rail import ticks  # noqa: E402
+from thoth.saved_rules import SavedRule  # noqa: E402
+from thoth.skill_rules import (  # noqa: E402
     SkillInfo,
     choose_skill,
     origin_of,
     skill_choice,
 )
-from osiris.harness.context import slices  # noqa: E402
-from osiris.harness.titles import title_of  # noqa: E402
-from osiris.harness.where import branch, project_name  # noqa: E402
-from osiris.harness.widgets_place import GAP, place  # noqa: E402
-from osiris.harness.picker import Entry, Reference, Skills, project_files  # noqa: E402
-from osiris.harness.engine import (  # noqa: E402
+from thoth.context import slices  # noqa: E402
+from thoth.titles import title_of  # noqa: E402
+from thoth.where import branch, project_name  # noqa: E402
+from thoth.widgets_place import GAP, place  # noqa: E402
+from thoth.picker import Entry, Reference, Skills, project_files  # noqa: E402
+from thoth.engine import (  # noqa: E402
     Failed,
     Finished,
     FormAnswer,
@@ -115,17 +122,18 @@ from osiris.harness.engine import (  # noqa: E402
     ToolCalled,
     ToolFinished,
 )
-from osiris.harness.opencode import OpencodeAccounts, OpencodeEngine, locate  # noqa: E402
-from osiris.harness.review import comment  # noqa: E402
-from osiris.harness.reviewer import write_reviewer  # noqa: E402
-from osiris.harness.rules import switch_on_task_list, write_starting_rules  # noqa: E402
-from osiris.harness.status import Status, status_of  # noqa: E402
-from osiris.harness.style import ring_colours, token_colours  # noqa: E402
-from osiris.harness.settings import Models, load_models, save_models  # noqa: E402
-from osiris.harness.trust import auto_mode_on, turn_auto_mode  # noqa: E402
-from osiris.harness.unread import Unread  # noqa: E402
+from thoth.opencode import OpencodeAccounts, OpencodeEngine, locate  # noqa: E402
+from thoth.review import comment  # noqa: E402
+from thoth.reviewer import write_reviewer  # noqa: E402
+from thoth.rules import switch_on_task_list, write_starting_rules  # noqa: E402
+from thoth.status import Status, status_of  # noqa: E402
+from thoth.style import ring_colours, token_colours  # noqa: E402
+from thoth.settings import Models, load_models, save_models  # noqa: E402
+from thoth.trust import auto_mode_on, turn_auto_mode  # noqa: E402
+from thoth.unread import Unread  # noqa: E402
 from osiris.programs.programs import ProgramError, Programs  # noqa: E402
 from osiris.provision.upgrade import Upgrade  # noqa: E402
+from osiris.records.tools import RECORD_FILE, ToolRecord  # noqa: E402
 from osiris.platform import (  # noqa: E402
     CommandError,
     HttpError,
@@ -146,7 +154,7 @@ RECONNECT_SECONDS = 3
 #: The widest the conversation grows, in pixels, however wide the drawer.
 READABLE = 820
 #: Narrower than this the drawer is Compact: the sidebar folds away behind its
-#: toggle (CONTEXT.md, docs/HARNESS-LAYOUT.md).
+#: toggle (CONTEXT.md).
 COMPACT_BELOW = "max-width: 760sp"
 #: Narrower than this there is no room for the Canvas; the cards under each
 #: answer carry the same things.
@@ -155,7 +163,7 @@ NO_CANVAS_BELOW = "max-width: 1100sp"
 UNTITLED = "New conversation"
 
 #: Run by the Engine for every session; it acts through the theme engine.
-TOOL_SERVER = os.path.join(HERE, "tool_server.py")
+HARNESS_TOOL_SERVER = os.path.join(HERE, "harness_tools.py")
 
 DRAWER_BUS = "dev.osiris.HarnessDrawer"
 DRAWER_PATH = "/dev/osiris/HarnessDrawer"
@@ -627,7 +635,7 @@ class Drawer(Gtk.ApplicationWindow):
         self.canvas_toggle.set_active(True)
 
     def _canvas_toggled(self, toggle) -> None:
-        # As in the prototype: the Canvas takes the sidebar's room.
+        # The Canvas takes the sidebar's room.
         self._show_canvas_if_toggled()
         self.sidebar_toggle.set_active(not toggle.get_active())
 
@@ -1347,7 +1355,7 @@ class Application(Adw.Application):
             except ProgramError:
                 # A folder in ~/Code the person made themselves.
                 files = []
-            connected = (offered_servers(servers.connector_states(directory), TOOLS)
+            connected = (offered_servers(servers.connector_states(directory))
                          + servers.resources(directory)) if servers else []
             offered = skills.skills(directory) if skills else []
             return {"@": project_files(directory, files) + connected,
@@ -1384,7 +1392,7 @@ class Application(Adw.Application):
             window = next((m.context for m in accounts.models() if m.ref == model),
                           0) if accounts and model and use else 0
             return (branch(SubprocessRunner(sink=lambda _line: None), directory),
-                    {name: s for name, s in states.items() if name != TOOLS},
+                    theirs(states),
                     use, window)
 
         def found(gathered) -> None:
@@ -1633,8 +1641,8 @@ class Application(Adw.Application):
         set_daily_limit(self.files, self.home, images)
 
     def set_auto_mode(self, on: bool) -> None:
-        """Keep the person's choice; the tool server tells the model when it
-        starts, so it is restarted."""
+        """Keep the person's choice; the Harness's own tools tell the model when
+        they start, so the tool servers are restarted."""
         turn_auto_mode(self.files, self.home, on=on)
         if self.drawer is not None:
             self.drawer.refresh()
@@ -1770,10 +1778,13 @@ class Application(Adw.Application):
                 # A restarted service has a new password, so the Harness is
                 # rebuilt around the new connection; the next question opens
                 # a new session.
-                self.log = HarnessLog(files, me.home / LOG_FILE)
+                self.log = HarnessLog(files, me.home / LOG_FILE, records=(
+                    ToolRecord(files, me.home / RECORD_FILE),))
                 self.harness = Harness(engine, self.log, self.models.default,
                                        directory=me.home,
-                                       tools=(TOOLS, [sys.executable, TOOL_SERVER]),
+                                       tools=((TOOLS, tools_command.command(files, sys.executable, Path(REPO))),
+                                              (HARNESS_TOOLS,
+                                               [sys.executable, HARNESS_TOOL_SERVER])),
                                        auto_mode=lambda: auto_mode_on(
                                            self.files, self.home))
                 self.accounts = OpencodeAccounts(UrllibClient(), service)

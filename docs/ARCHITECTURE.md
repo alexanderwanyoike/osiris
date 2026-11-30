@@ -67,7 +67,7 @@ colours. See [THEMING.md](THEMING.md).
 ### The Harness
 
 `apps/harness/` - a resident GTK4 drawer on the right edge, opened with `Super+A` or
-a panel button and placed by a Cinnamon extension, over `osiris/harness`, which
+a panel button and placed by a Cinnamon extension, over `thoth`, which
 rents its Engine from opencode's per-user service, keeps the Harness log and
 acts as the Engine's permission rules allow, asking the person on a card or
 answering in auto mode (ADR 0020). See
@@ -88,7 +88,7 @@ Steps: region, target disk, account, confirm, progress, restart.
 is declarative and has no bash hooks. Both true, and irrelevant: **mkosi has no
 ISO output format.** `Format=` accepts directory, tar, cpio, disk, uki, esp,
 oci, sysext, confext, portable, addon and none. It builds bootable disk images,
-which are not bootable removable media. P1.1 as written was not implementable.
+which are not bootable removable media.
 
 archiso is the tool for this. The "no bash we author" rule survives intact:
 

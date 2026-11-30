@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from osiris.harness.media.model_setting import MODEL_FILE, save_model, saved_model
 from osiris.platform import FakeFileSystem, RealFileSystem
+from thoth.media.model_setting import MODEL_FILE, save_model, saved_model
 
 HOME = Path("/home/tester")
 

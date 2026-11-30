@@ -8,13 +8,13 @@ from collections.abc import Mapping
 
 import pytest
 
-from osiris.harness.media.error import MediaError
-from osiris.harness.media.fal import RUN, FalImages
-from osiris.harness.media.model_setting import DEFAULT_IMAGE_MODEL
-from osiris.harness.media.model_spec import ModelSpec
-from osiris.harness.media.wide_size import FULL_HD
 from osiris.platform import FakeHttpClient, HttpError
 from osiris.platform.http import Body
+from thoth.media.error import MediaError
+from thoth.media.fal import RUN, FalImages
+from thoth.media.model_setting import DEFAULT_IMAGE_MODEL
+from thoth.media.model_spec import ModelSpec
+from thoth.media.wide_size import FULL_HD
 
 PICTURE = b"a picture"
 KEY = "a-secret-key"

@@ -2,7 +2,7 @@
 tick per question, evenly spaced in a centred column.
 
 Which ticks are lit, current and tinted, and where the column stands, are
-decided in osiris/harness/rail.py; this lays the ticks out, grows the one
+decided in thoth/rail.py; this lays the ticks out, grows the one
 pointed at and its neighbours, shows its card, and passes on a click.
 """
 from collections.abc import Callable
@@ -14,7 +14,7 @@ gi.require_version("Gsk", "4.0")
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gdk, Graphene, Gsk, Gtk  # noqa: E402
 
-from osiris.harness.rail import Tick, column  # noqa: E402
+from thoth.rail import Tick, column  # noqa: E402
 
 #: The strip's width, which is each tick's reach for the pointer (WCAG 2.5.8
 #: asks 24px of a target).

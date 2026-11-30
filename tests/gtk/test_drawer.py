@@ -8,8 +8,8 @@ import gi
 gi.require_version("Adw", "1")
 from gi.repository import Adw, GLib, Gtk  # noqa: E402
 
-from osiris.harness.conversation import Conversation  # noqa: E402
-from osiris.harness.settings import Models  # noqa: E402
+from thoth.conversation import Conversation  # noqa: E402
+from thoth.settings import Models  # noqa: E402
 
 from .conftest import texts, widgets  # noqa: E402
 
@@ -282,7 +282,7 @@ def test_the_top_bar_names_the_conversation() -> None:
 
 
 def test_a_held_action_is_drawn_with_the_apps_approval_card() -> None:
-    from osiris.harness.activity import Step
+    from thoth.activity import Step
 
     window, _ = drawer()
     turn = window.app.conversation.asked("list /etc")
@@ -292,7 +292,7 @@ def test_a_held_action_is_drawn_with_the_apps_approval_card() -> None:
 
 
 def test_what_the_model_asks_is_drawn_with_the_apps_form_card() -> None:
-    from osiris.harness.engine import FormAsked, FormField
+    from thoth.engine import FormAsked, FormField
 
     window, _ = drawer()
     turn = window.app.conversation.asked("make it lavender at dusk")
@@ -357,7 +357,7 @@ def test_stop_keeps_waiting_messages_in_the_composer_and_sends_none() -> None:
 
 
 def test_the_answer_a_delivered_message_steered_stops_working() -> None:
-    from osiris.harness.engine import Delivered
+    from thoth.engine import Delivered
 
     window = waiting_drawer()
     assert window.views[0].working.ticking
@@ -407,7 +407,7 @@ def test_the_sidebar_is_beside_the_conversation_and_has_a_toggle() -> None:
 def test_choosing_a_past_conversation_in_the_sidebar_opens_it() -> None:
     from pathlib import Path
 
-    from osiris.harness.engine import Past
+    from thoth.engine import Past
 
     window, _ = drawer()
     past = Past("ses_theme", "Make me a calm theme", Path("/home/tester"), 1.0)
@@ -492,7 +492,7 @@ def test_in_a_narrow_drawer_choosing_a_conversation_folds_the_list_away() -> Non
 
     from gi.repository import GLib
 
-    from osiris.harness.engine import Past
+    from thoth.engine import Past
 
     window, _ = drawer()
     window.set_default_size(440, 800)
@@ -584,8 +584,8 @@ def test_a_canvas_opened_in_a_narrow_drawer_is_shown_once_it_is_wide() -> None:
 
 def test_an_answers_changes_are_left_to_the_canvas_toolbar() -> None:
     """No icon by its time: Changes is opened from the Canvas (#195)."""
-    from osiris.harness.conversation import State
-    from osiris.harness.log import Change
+    from thoth.conversation import State
+    from thoth.log import Change
 
     window, _ = drawer()
     turn = window.app.conversation.asked("add --times")
@@ -627,7 +627,7 @@ def test_the_canvas_toolbar_sits_in_the_top_bar_and_opens_the_canvas() -> None:
 def test_what_is_picked_in_the_message_box_goes_with_the_question() -> None:
     from gi.repository import Gdk
 
-    from osiris.harness.picker import Entry, Reference
+    from thoth.picker import Entry, Reference
 
     readme = Entry("file", "/home/tester/Code/timer/README.md", "README.md", "")
     window, _ = drawer()
@@ -643,7 +643,7 @@ def test_what_is_picked_in_the_message_box_goes_with_the_question() -> None:
 def test_what_is_picked_in_the_message_box_goes_with_a_message_sent_now() -> None:
     from gi.repository import Gdk
 
-    from osiris.harness.picker import Entry, Reference
+    from thoth.picker import Entry, Reference
 
     readme = Entry("file", "/home/tester/Code/timer/README.md", "README.md", "")
     window, _ = drawer()
@@ -658,8 +658,8 @@ def test_what_is_picked_in_the_message_box_goes_with_a_message_sent_now() -> Non
 def test_tokens_in_the_message_box_follow_the_theme() -> None:
     import main
 
-    from osiris.harness.style import token_colours
     from tests.test_style import DAWN, OBSIDIAN
+    from thoth.style import token_colours
 
     app = FakeApp()
     app.look.theme = OBSIDIAN
@@ -676,9 +676,9 @@ def test_tokens_in_the_message_box_follow_the_theme() -> None:
 def test_the_context_ring_follows_the_theme() -> None:
     import main
 
-    from osiris.harness.context import Slice
-    from osiris.harness.style import ring_colours
     from tests.test_style import DAWN, OBSIDIAN
+    from thoth.context import Slice
+    from thoth.style import ring_colours
 
     app = FakeApp()
     app.look.theme = OBSIDIAN
@@ -693,7 +693,7 @@ def test_the_context_ring_follows_the_theme() -> None:
 
 
 def test_opening_the_picker_fetches_what_it_offers_afresh() -> None:
-    from osiris.harness.picker import Entry
+    from thoth.picker import Entry
 
     window, _ = drawer()
     window.present()
@@ -704,9 +704,9 @@ def test_opening_the_picker_fetches_what_it_offers_afresh() -> None:
 
 
 def test_settings_hold_the_persons_connectors_beside_their_providers() -> None:
-    from osiris.harness.connectors import Connector, State
     from tests.gtk.conftest import now, texts
     from tests.gtk.test_providers_page import FakeAccounts
+    from thoth.connectors import Connector, State
 
     window, _ = drawer()
     app = window.app
@@ -816,7 +816,7 @@ def test_with_room_beside_the_messages_the_widgets_float_there() -> None:
 
 
 def test_with_less_room_the_messages_move_over_for_the_widgets() -> None:
-    from osiris.harness.widgets_place import GAP
+    from thoth.widgets_place import GAP
 
     window = shown_widgets(1000)
     card = window.conversation_panel.get_size_request()[0]
@@ -838,8 +838,8 @@ def test_the_drawer_shows_no_widgets_however_wide() -> None:
 
 
 def test_with_the_canvas_open_the_widgets_stay_while_there_is_room() -> None:
-    from osiris.harness.widgets_place import GAP
     from tests.gtk.test_composer_picker import settle
+    from thoth.widgets_place import GAP
 
     window = shown_widgets(2400)
     window.canvas.set_visible(True)
@@ -876,9 +876,9 @@ def test_the_conversation_panel_is_filled_as_it_comes_on_screen() -> None:
 
 
 def test_the_messages_are_never_under_the_cards_however_wide_they_draw() -> None:
-    from osiris.harness.context import Slice
-    from osiris.harness.widgets_place import GAP
     from tests.gtk.test_composer_picker import settle
+    from thoth.context import Slice
+    from thoth.widgets_place import GAP
 
     window = shown_widgets(1000)
     # A context grid is the widest thing a card holds.
@@ -893,9 +893,9 @@ def test_the_messages_are_never_under_the_cards_however_wide_they_draw() -> None
 
 
 def test_settings_hold_the_skills_beside_the_connectors() -> None:
-    from osiris.harness.skill_rules import SkillInfo
     from tests.gtk.conftest import now, texts
     from tests.gtk.test_providers_page import FakeAccounts
+    from thoth.skill_rules import SkillInfo
 
     window, _ = drawer()
     app = window.app
@@ -917,9 +917,9 @@ def test_opening_the_model_menu_lists_the_models_the_accounts_reach() -> None:
     Provider named (#222)."""
     from types import SimpleNamespace
 
-    from osiris.harness.accounts import ModelInfo, Provider
-    from osiris.harness.engine import ModelRef
     from tests.gtk.conftest import now
+    from thoth.accounts import ModelInfo, Provider
+    from thoth.engine import ModelRef
 
     sol = ModelInfo(ModelRef("openai", "gpt-6-sol"), "GPT-6 Sol", family="gpt-6")
     pickle = ModelInfo(ModelRef("opencode", "big-pickle"), "Big Pickle")
@@ -969,7 +969,7 @@ def test_allow_everything_sits_beside_the_message_box_and_turns_auto_mode() -> N
 
 
 def test_allow_everything_follows_a_change_made_in_settings() -> None:
-    """Without turning it again, which would restart the tool server."""
+    """Without turning it again, which would restart the tool servers."""
     window, _ = drawer()
     turned: list[bool] = []
     window.app.set_auto_mode = turned.append
@@ -1015,8 +1015,8 @@ def test_allow_everything_sits_next_to_the_model_menu() -> None:
 def test_the_model_menu_stays_inside_the_drawer_with_a_long_provider() -> None:
     """Centred on its button and as wide as a long Provider makes it, the menu
     ran past the drawer's edge."""
-    from osiris.harness.accounts import ModelInfo
-    from osiris.harness.engine import ModelRef
+    from thoth.accounts import ModelInfo
+    from thoth.engine import ModelRef
 
     pickle = ModelInfo(ModelRef("opencode", "big-pickle"), "Big Pickle")
     window, _ = drawer()

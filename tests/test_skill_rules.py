@@ -3,7 +3,7 @@ Engine's own config."""
 
 from __future__ import annotations
 
-from osiris.harness.skill_rules import choice_of, chosen
+from thoth.skill_rules import choice_of, chosen
 
 CAREFUL = [
     {"action": "*", "resource": "*", "effect": "ask"},
@@ -43,9 +43,9 @@ def test_a_choice_is_kept_in_the_engines_config_and_read_back() -> None:
     import json
     from pathlib import Path
 
-    from osiris.harness.engine_config import ENGINE_CONFIG
-    from osiris.harness.skill_rules import choose_skill, skill_choice
     from osiris.platform import FakeFileSystem
+    from thoth.engine_config import ENGINE_CONFIG
+    from thoth.skill_rules import choose_skill, skill_choice
 
     home = Path("/home/tester")
     files = FakeFileSystem()
@@ -58,7 +58,7 @@ def test_a_choice_is_kept_in_the_engines_config_and_read_back() -> None:
 def test_where_a_skill_came_from_is_said_by_its_path() -> None:
     from pathlib import Path
 
-    from osiris.harness.skill_rules import origin_of
+    from thoth.skill_rules import origin_of
 
     home = Path("/home/tester")
     project = home / "Code" / "timer"

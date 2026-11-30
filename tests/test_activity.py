@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from osiris.harness.activity import Step, elapsed, summary
+from thoth.activity import Step, elapsed, summary
 
 
 @pytest.mark.parametrize(
@@ -63,11 +63,6 @@ def test_a_step_on_several_files_names_the_first_and_counts_the_rest() -> None:
         ("commit_program", "Saving a change", "Saved a change"),
         ("check_program", "Checking the program", "Checked the program"),
         ("make_wallpaper", "Making a wallpaper", "Made a wallpaper"),
-        (
-            "make_picture_theme",
-            "Making a theme from a picture",
-            "Made a theme from a picture",
-        ),
     ],
 )
 def test_an_osiris_tool_is_named_by_what_it_does(
@@ -75,6 +70,22 @@ def test_an_osiris_tool_is_named_by_what_it_does(
 ) -> None:
     step = Step(f"osiris_{tool}", ("*",))
     assert (step.doing, step.record) == (doing, record)
+
+
+@pytest.mark.parametrize(
+    "action",
+    [
+        "osiris_harness_make_picture_theme",
+        # A Conversation from before the picture tools moved.
+        "osiris_make_picture_theme",
+    ],
+)
+def test_a_picture_theme_is_named_by_what_it_does(action: str) -> None:
+    step = Step(action, ("*",))
+    assert (step.doing, step.record) == (
+        "Making a theme from a picture",
+        "Made a theme from a picture",
+    )
 
 
 @pytest.mark.parametrize("action", ["bash", "shell"])
@@ -137,6 +148,7 @@ def test_a_folder_outside_the_project_is_named_by_its_last_two_parts() -> None:
         ("todowrite", "Using todowrite", "Used todowrite"),
         ("doom_loop", "Using doom loop", "Used doom loop"),
         ("osiris_delete_theme", "Using delete theme", "Used delete theme"),
+        ("osiris_harness_propose_skill", "Using propose skill", "Used propose skill"),
     ],
 )
 def test_an_action_osiris_has_no_words_for_is_named_by_its_own(

@@ -10,7 +10,7 @@ import pytest
 from gi.repository import Gdk, Gtk
 from sidebar import Sidebar
 
-from osiris.harness.engine import Past
+from thoth.engine import Past
 
 from .conftest import APPS, widgets
 

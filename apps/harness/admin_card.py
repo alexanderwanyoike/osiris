@@ -1,7 +1,7 @@
 """The admin password card: sudo, run by Osiris in this Conversation, asks for
 the administrator password (ADR 0018).
 
-What the command is and how it is labelled is decided in osiris/harness/admin.py,
+What the command is and how it is labelled is decided in thoth/admin.py,
 where it is tested. The password goes from the entry to on_allow and nowhere
 else; the entry is emptied as it goes.
 """
@@ -12,7 +12,7 @@ import gi
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk, Pango  # noqa: E402
 
-from osiris.harness.admin import Request  # noqa: E402
+from thoth.admin import Request  # noqa: E402
 
 
 class AdminCard(Gtk.Box):

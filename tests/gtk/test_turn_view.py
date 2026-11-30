@@ -10,14 +10,14 @@ from datetime import datetime
 from gi.repository import GLib, Gtk
 from render import TurnView
 
-from osiris.harness.activity import Step
-from osiris.harness.admin import Request
-from osiris.harness.conversation import State, Turn
-from osiris.harness.detail import FOLD
-from osiris.harness.engine import FormAsked, FormField
-from osiris.harness.harness import Asking
-from osiris.harness.log import Change
-from osiris.harness.markdown import InlineStyle
+from thoth.activity import Step
+from thoth.admin import Request
+from thoth.conversation import State, Turn
+from thoth.detail import FOLD
+from thoth.engine import FormAsked, FormField
+from thoth.harness import Asking
+from thoth.log import Change
+from thoth.markdown import InlineStyle
 
 from .conftest import find, shown, texts, widgets
 
@@ -268,7 +268,7 @@ def test_a_command_waiting_for_the_password_shows_its_card_under_the_answer() ->
 
 
 def test_the_engines_task_list_shows_each_step_and_how_far_it_has_got() -> None:
-    from osiris.harness.tasks import Progress, Task
+    from thoth.tasks import Progress, Task
 
     tasks = [
         Task("Create c.txt", Progress.DONE),
@@ -289,7 +289,7 @@ def test_the_engines_task_list_shows_each_step_and_how_far_it_has_got() -> None:
 
 
 def test_the_task_list_stays_once_the_answer_ends() -> None:
-    from osiris.harness.tasks import Progress, Task
+    from thoth.tasks import Progress, Task
 
     turn = Turn(
         "make two files",
@@ -434,7 +434,7 @@ def test_an_answer_has_no_row_of_text_buttons_for_going_back_or_changes() -> Non
 
 
 def test_a_skill_proposed_while_answering_has_its_card_under_the_answer() -> None:
-    from osiris.harness.proposals import Proposal
+    from thoth.proposals import Proposal
 
     tidy = Proposal("tidy-imports", "Sort imports", "Run ruff.")
     turn = Turn("tidy my imports", "Done.", State.DONE, proposals=[tidy])

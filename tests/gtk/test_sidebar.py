@@ -8,9 +8,9 @@ from pathlib import Path
 from gi.repository import Gtk
 from sidebar import Sidebar
 
-from osiris.harness.engine import Past
-from osiris.harness.history import Project
-from osiris.harness.status import Status
+from thoth.engine import Past
+from thoth.history import Project
+from thoth.status import Status
 
 from .conftest import texts, widgets
 

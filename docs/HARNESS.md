@@ -1,13 +1,11 @@
 # The Harness
 
-The AI built into Osiris (the terms are in [CONTEXT.md](../CONTEXT.md); the
+The AI built into Osiris (the terms are in [CONTEXT.md](CONTEXT.md); the
 decision is [ADR 0015](adr/0015-harness-owns-tools-rents-engine.md)). Osiris owns
 what the Harness may do, how it shows its work and what it keeps; model access
 and the agent loop are rented from an **Engine**, opencode first.
 
 ## What exists today
-
-The first slice of ROADMAP P3.5:
 
 - **Super+A**, or the button at the far right of the top panel, slides the
   Harness in as a drawer on the right edge: the conversation above, the line to
@@ -39,12 +37,12 @@ The first slice of ROADMAP P3.5:
   Conversation, goes when its answer ends, and every answer is logged
   (`replied`).
 - **Unless the person allows everything.** A switch beside the message box,
-  the same one as in Settings, turns on auto mode (`osiris.harness.trust`):
+  the same one as in Settings, turns on auto mode (`thoth.trust`):
   the Harness answers every request once without a card, logged as `allowed`
-  by `auto mode`, and restarts the tool server so the model is told. A deny
-  rule still refuses, since the Engine never asks about it, and a command
-  using sudo still asks for the password. It is off until the person turns it
-  on.
+  by `auto mode`, and restarts the tool servers, so the Harness's own tools
+  tell the model what it may now run. A deny rule still refuses, since the
+  Engine never asks about it, and a command using sudo still asks for the
+  password. It is off until the person turns it on.
 - **It asks for the administrator password in the Conversation.** When a
   command it runs uses `sudo`, an admin password card appears under the
   answer: "Osiris needs your password to run:" and the exact command, a shell
@@ -128,7 +126,8 @@ The first slice of ROADMAP P3.5:
   `skill` permission rule of its own in the Engine's config, after the rules
   it overrides since the last match wins; one turned off is not offered under
   `/`. After a long or hard task Osiris may propose a skill with its
-  `propose_skill` tool, which writes nothing: the proposal is logged, and a
+  `propose_skill` tool, one of the Harness's own tools (`osiris_harness`),
+  which writes nothing: the proposal is logged, and a
   card under the answer shows it in full with Keep it and No thanks. Only
   Keep it writes it, as `~/.config/opencode/skills/<name>/SKILL.md`; a name
   that is not plain lower-case words joined by hyphens is refused, so it
@@ -148,12 +147,12 @@ The first slice of ROADMAP P3.5:
   question. Every step it took, allowed or refused, is kept under the answer,
   whether the person allowed it, auto mode did, or the Engine's rules ran it
   without asking (named by the tool's `session.tool.input.started`; an Osiris
-  tool run from opencode's tool catalogue is the one the tool server logs as
+  tool run from opencode's tool catalogue is the one its tool server logs as
   it runs it, `ran`, however the model's code reached it),
   folded away as "Used 4 tools", each in the past tense ("Edited
   pomodoro/main.py") or as "Not allowed to run ls /etc". Each step opens to
   what it asked for and what came back, drawn for its kind
-  (`osiris/harness/detail.py`): a command's line, output and a failed exit
+  (`thoth/detail.py`): a command's line, output and a failed exit
   status; an edit as a diff of the change the model asked for; what a read or
   search looked at and found; a web search's query or a fetch's address; any
   other tool's name and inputs in words. Output past twelve lines is folded
@@ -161,7 +160,7 @@ The first slice of ROADMAP P3.5:
 - **It shows its plan.** For work in several steps the model keeps a task list
   with opencode's `todowrite` tool, and the answer shows it as it changes:
   each task marked to do, under way, done or dropped
-  (`osiris/harness/tasks.py`), kept once the answer ends. Each call carries the
+  (`thoth/tasks.py`), kept once the answer ends. Each call carries the
   whole list (`{"todos": [{"content", "status"}]}`, statuses `pending`,
   `in_progress`, `completed`, `cancelled`), so the latest is what is shown; a
   `todowrite` call is not listed as a step. The tool is behind opencode's
@@ -184,13 +183,13 @@ The first slice of ROADMAP P3.5:
   on screen (#195): the commits the Harness log
   records with the question, each read with
   `git show` (`Programs.patch`) and split into files named under their Program
-  (`osiris/harness/changes.py`), each with its lines added and removed, opening
+  (`thoth/changes.py`), each with its lines added and removed, opening
   to its diff, coloured by the Theme's code scheme. Because the log outlives
   the Engine's steps, a Conversation reopened from history offers them too, and
   a Program made from a plain Conversation, which opencode tracks no changes
   for outside a git Project, still has them. Lines picked in a diff and a
   comment typed under it are sent to Thoth as a question naming the file and
-  its lines as they are now (`osiris/harness/review.py`), queued if Thoth is
+  its lines as they are now (`thoth/review.py`), queued if Thoth is
   busy.
 - **The Harness log** keeps everything: each question before it is sent, each
   answer with the model that gave it and its tokens, every tool call whether or
@@ -200,6 +199,13 @@ The first slice of ROADMAP P3.5:
 
   ```
   ~/.local/share/osiris/harness/log.jsonl
+  ```
+
+  What the Osiris tools run and change goes to their own record, which Osiris
+  keeps, and the Harness reads it as part of the log in time order:
+
+  ```
+  ~/.local/share/osiris/tools/record.jsonl
   ```
 
 - **Providers.** The model named in the drawer's header opens the Providers
@@ -231,29 +237,37 @@ apps/harness/providers.py     the Providers page
 apps/harness/skins/           Bubbles, Transcript and Studio
 apps/harness/harness-drawer@osiris   Cinnamon extension: right edge, full height, slide
 apps/harness/harness@osiris   Cinnamon applet: the panel button
-osiris/harness/conversation   what the drawer shows, from the Engine's events
-osiris/harness/activity       each step of an answer in plain words, and time spent
-osiris/harness/markdown       answers as blocks, inline text as escaped Pango markup
-osiris/harness/style          colour variables and code scheme from a Theme; Skin choice
-osiris/harness/harness        its sessions: the log, and requests held for the person
-osiris/harness/rules          the careful starting rules, written into the Engine's config
-osiris/harness/unread         the Conversations with an answer not yet seen, kept
-osiris/harness/notice         what the desktop is told when an answer ends unread
-osiris/harness/tiers          Action tiers: a hint on each Osiris tool, a look or undoable
-osiris/harness/log            the Harness log
-osiris/harness/engine         the Engine port and its events
-osiris/harness/accounts       the Accounts port: Providers, signing in, models
-osiris/harness/settings       the Default and Fallback models, as plain text
-osiris/harness/opencode       the opencode 2.0 adapter
-osiris/harness/admin          admin password requests: who may ask, for what, shown where
+thoth/conversation   what the drawer shows, from the Engine's events
+thoth/activity       each step of an answer in plain words, and time spent
+thoth/markdown       answers as blocks, inline text as escaped Pango markup
+thoth/style          colour variables and code scheme from a Theme; Skin choice
+thoth/harness        its sessions: the log, and requests held for the person
+thoth/rules          the careful starting rules, written into the Engine's config
+thoth/unread         the Conversations with an answer not yet seen, kept
+thoth/notice         what the desktop is told when an answer ends unread
+thoth/log            the Harness log, read with the Osiris tools' record
+osiris/records/tools          the Osiris tools' record, which Osiris keeps
+thoth/engine         the Engine port and its events
+thoth/accounts       the Accounts port: Providers, signing in, models
+thoth/settings       the Default and Fallback models, as plain text
+thoth/opencode       the opencode 2.0 adapter
+thoth/admin          admin password requests: who may ask, for what, shown where
 osiris/platform/processes     the Processes port: who a running process is, from /proc
 apps/harness/admin_card.py    the admin password card
 apps/harness/askpass.py       the askpass helper sudo runs, and its own dialog
 osiris/platform/http          the HTTP port the adapter talks through
-osiris/apps/tool_server       the Osiris tools as an MCP server, each with its tier
+osiris/apps/tool_server       the Osiris tools as an MCP server, each with its Action tier
+thoth/apps/harness_tools     the Harness's own tools, such as proposing a skill, and what
+                              auto mode lets run
+osiris/apps/session_tools     a tool server that knows which session made each call
+thoth/apps/picture_tools     the picture tools, among the Harness's own
 osiris/themes/actions         what the tools do with Themes, behind osiris/themes/store
-apps/harness/tool_server.py   runs the tool server on stdio over the theme engine
-apps/harness/theme_store.py   the theme engine as a ThemeStore, for acting
+apps/tools/main.py            runs the Osiris tools on stdio over the theme engine
+osiris/apps/tools_command     how the Osiris tools are started and where they are: osiris-tools
+                              and /usr/share/osiris/tools, or a checkout's copy where Osiris is
+                              not installed (so on the VM, run the provisioner to try a change)
+apps/harness/harness_tools.py runs the Harness's own tools on stdio, with FAL and the theme engine
+apps/tools/theme_store.py     the theme engine as a ThemeStore, for acting
 provision/harness.py          installs the drawer, extension, applet, D-Bus activation, autostart,
                               the askpass helper and the agent's sudo
 ```
@@ -270,9 +284,16 @@ it to the Engine when it connects, with opencode's runtime MCP API, so nothing
 is written into the person's own opencode configuration. opencode forgets a
 runtime server when it unloads a folder left idle
 (`experimental.location_idle_timeout`, an hour by default), so before each
-question the Harness asks whether `osiris` still runs there and attaches it
-again if not. The timeout is left as it is, since turning it off would keep
-every folder's servers running until the Engine restarts.
+question the Harness asks whether `osiris` and `osiris_harness` still run
+there and attaches again only the one that does not. The timeout is left as
+it is, since turning it off would keep every folder's servers running until
+the Engine restarts.
+
+The picture tools in the table below (`find_image_models`,
+`set_default_image_model` and `make_picture_theme`, and
+`paint_theme_wallpaper`) are among the Harness's own tools, `osiris_harness`
+(see `thoth/apps/picture_tools.py` for why). They change Themes through
+`osiris/themes/actions` as the Osiris tools do.
 
 | Tool | Action tier | What it does | Logged step to reverse it |
 |---|---|---|---|
@@ -284,8 +305,9 @@ every folder's servers running until the Engine restarts.
 | `set_default_image_model` | an undoable change | makes a model FAL offers the person's default for pictures, or goes back to the shipped one | restores the choice it replaced |
 
 opencode runs MCP tools from its code mode (`tools.osiris.apply_theme(...)`),
-and checks each call as the action `osiris_<tool>`. The starting rules allow
-`osiris_*`, so they run without a card, because each tool only looks or makes a
+and checks each call as the action `osiris_<tool>`; the Harness's own tools
+run as `osiris_harness`, so theirs are `osiris_harness_<tool>`. The starting
+rules allow `osiris_*`, which covers both, so they run without a card, because each tool only looks or makes a
 reversible change. The exception is the money `make_picture_theme` spends from
 the person's FAL account, which cannot be returned and has no limit unless they
 set a daily one in Settings. The tier is a hint to the model, not a decision.
@@ -293,8 +315,9 @@ The model never writes a
 colour: the seed is a hex colour whose hue alone counts, and harmony and mood
 are fixed choices.
 
-Each change the tool server makes is written to the Harness log with the step
-that would reverse it. When an answer finishes, the drawer reads the changes
+Each change a tool server makes is written with the step that would reverse
+it: the Harness's own tools to the Harness log, the Osiris tools to their
+record. When an answer finishes, the drawer reads the changes
 logged since the question and shows them.
 
 ### Admin passwords
@@ -328,7 +351,7 @@ has.
 
 ### How answers are drawn
 
-Answers are Markdown. `osiris/harness/markdown.py` parses them with
+Answers are Markdown. `thoth/markdown.py` parses them with
 markdown-it-py (CommonMark with tables and strikethrough, raw HTML off) into
 blocks: headings, paragraphs, lists, quotes, tables, rules and fenced code.
 Inline text becomes Pango markup with everything from the model escaped, so
@@ -343,7 +366,7 @@ growing is redrawn.
 The drawer follows the split CONTEXT.md draws: the **Theme** is colour, the
 **Skin** is shape.
 
-- From the current Theme, `osiris/harness/style.py` produces the colour
+- From the current Theme, `thoth/style.py` produces the colour
   variables a Skin may use (`@harness_bg`, `@harness_accent` and the rest) and
   a GtkSourceView scheme, `osiris`, with syntax in the palette's terminal
   colours so code looks as it will in ghostty. It is written to
@@ -355,7 +378,7 @@ The drawer follows the split CONTEXT.md draws: the **Theme** is colour, the
   for what acts). `tests/test_skins.py` fails any
   Skin that names a colour of its own or leaves part of the drawer unstyled.
 - The Skin is chosen by name in `~/.config/osiris/harness/skin`; anything else
-  means Studio. Choosing Skins in Appearance comes with Skin sets (P3.4).
+  means Studio.
 - The drawer watches the theme engine's current-theme file and the Skin file,
   so switching either retints or reshapes it while it is open.
 
@@ -417,7 +440,7 @@ opencode 2's rules are a list of `{action, resource, effect}`, each `allow`,
 config it allows everything but reading `.env` files, and does not ask before
 paths outside the folder. So on every start the Harness adds careful starting
 rules to each of two configs that has no `permissions` key
-(`osiris/harness/rules.py`):
+(`thoth/rules.py`):
 
 - `~/.config/opencode/opencode.json`: ask by default; allow reading, globbing
   and searching, web lookups, questions, skills, subagents, opencode's tool
@@ -475,7 +498,7 @@ changes to the answers still there.
 An answer that ends, finished or failed, while the person is not looking at
 it leaves its Conversation unread: the drawer was put away, or another
 Conversation was on screen. One the person stopped is not. Each row in the
-sidebar says how its Conversation stands (`osiris/harness/status.py`):
+sidebar says how its Conversation stands (`thoth/status.py`):
 "Waiting for you" while an approval or admin password card is open, "Working"
 while it answers, "Done" with the title in bold while an answer is unread.
 The desktop gets a notification, "Osiris replied" or "Osiris could not

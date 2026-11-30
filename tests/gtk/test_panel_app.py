@@ -5,13 +5,13 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from osiris.harness.accounts import ModelInfo
-from osiris.harness.connectors import State
-from osiris.harness.context import ContextUse
-from osiris.harness.engine import ModelRef
-from osiris.harness.harness import Harness
-from osiris.harness.log import Change
 from tests.test_harness import GPT, HOME
+from thoth.accounts import ModelInfo
+from thoth.connectors import State
+from thoth.context import ContextUse
+from thoth.engine import ModelRef
+from thoth.harness import Harness
+from thoth.log import Change
 
 from .test_side_by_side import app
 

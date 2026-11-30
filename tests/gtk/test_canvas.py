@@ -10,9 +10,9 @@ gi.require_version("Adw", "1")
 from canvas import Canvas  # noqa: E402
 from gi.repository import Gtk  # noqa: E402
 
-from osiris.harness.panels import Kind  # noqa: E402
 from osiris.programs.manifest import parse  # noqa: E402
 from osiris.programs.programs import Program  # noqa: E402
+from thoth.panels import Kind  # noqa: E402
 
 from .conftest import find, texts, widgets  # noqa: E402
 
@@ -94,7 +94,7 @@ PATCH = (
 
 
 def changed() -> tuple[Canvas, list[tuple[str, tuple[int, int], str]]]:
-    from osiris.harness.engine import FileChange
+    from thoth.engine import FileChange
 
     comments: list[tuple[str, tuple[int, int], str]] = []
     widget, _ = canvas()
@@ -472,7 +472,7 @@ def test_the_terminal_groups_header_opens_another_terminal() -> None:
 
 
 def test_a_changed_file_shows_its_name_its_folder_and_coloured_counts() -> None:
-    from osiris.harness.engine import FileChange
+    from thoth.engine import FileChange
 
     widget, _ = canvas()
     widget.show_changes(

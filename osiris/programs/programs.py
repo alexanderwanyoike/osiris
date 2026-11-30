@@ -1,5 +1,5 @@
 """Programs kept as git Projects in ~/Code and installed as a copy of one
-commit (ADR 0017, docs/PROGRAMS.md).
+commit (ADR 0017).
 
 The Harness creates, commits and checks; the person tries, installs and
 uninstalls. Every git and build command goes through the runner as argv: git

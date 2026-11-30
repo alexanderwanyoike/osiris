@@ -2,7 +2,7 @@
 context and its changes, as cards floating on its left.
 
 What fills the context and how a connector's state is said are decided in
-osiris/harness; this draws them.
+thoth; this draws them.
 """
 from collections.abc import Callable
 
@@ -13,9 +13,9 @@ from gi.repository import Gtk, Pango  # noqa: E402
 
 from context_ring import ContextRing  # noqa: E402
 
-from osiris.harness.connectors import State, said_of  # noqa: E402
-from osiris.harness.context import Slice, grid  # noqa: E402
-from osiris.harness.style import RingColours  # noqa: E402
+from thoth.connectors import State, said_of  # noqa: E402
+from thoth.context import Slice, grid  # noqa: E402
+from thoth.style import RingColours  # noqa: E402
 
 #: Each card's width: the widgets keep it, cutting what is longer.
 CARD = 260

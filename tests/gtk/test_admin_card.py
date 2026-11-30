@@ -6,7 +6,7 @@ from __future__ import annotations
 from admin_card import AdminCard
 from gi.repository import Gtk
 
-from osiris.harness.admin import Request, request_of
+from thoth.admin import Request, request_of
 
 from .conftest import find, texts, widgets
 

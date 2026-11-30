@@ -2,7 +2,7 @@
 what it says, and whether Osiris may use it.
 
 Where a skill came from and how a choice is kept are decided in
-osiris/harness/skill_rules.py; this draws them and passes on a choice.
+thoth/skill_rules.py; this draws them and passes on a choice.
 """
 from collections.abc import Callable
 
@@ -12,7 +12,7 @@ gi.require_version("Adw", "1")
 gi.require_version("Gtk", "4.0")
 from gi.repository import Adw, Gtk  # noqa: E402
 
-from osiris.harness.skill_rules import SkillInfo  # noqa: E402
+from thoth.skill_rules import SkillInfo  # noqa: E402
 
 #: The choices for a skill, in the order offered, and how each is said.
 CHOICES = ["on", "ask", "off"]

@@ -4,6 +4,7 @@ can call."""
 from __future__ import annotations
 
 import asyncio
+import inspect
 import json
 from pathlib import Path
 from typing import Any
@@ -13,15 +14,15 @@ from mcp.server.context import ServerRequestContext
 from mcp.server.mcpserver import Context, MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
-from osiris.apps.tool_server import TIERS, instructions, server
-from osiris.harness.log import LOG_FILE, Change, HarnessLog
-from osiris.harness.tiers import Tier
+from osiris.apps.tool_server import INSTRUCTIONS, server
 from osiris.platform import FakeFileSystem, FakeRunner
 from osiris.platform.process import Result
 from osiris.programs.manifest import MANIFEST_FILE
 from osiris.programs.programs import Programs
+from osiris.skins.store import FakeSkinStore
 from osiris.themes.store import FakeThemeStore
 from osiris.themes.wallpapers import UserWallpapers
+from thoth.log import LOG_FILE, Change, HarnessLog
 
 HARBOUR = {
     "label": "Harbour",
@@ -93,45 +94,39 @@ def test_the_server_offers_the_theme_and_program_actions_and_nothing_else() -> N
         "commit_program",
         "check_program",
         "make_wallpaper",
-        "propose_skill",
     }
 
 
-def test_listing_and_checking_are_looks_and_the_rest_undoable_changes() -> None:
-    assert TIERS == {
-        "list_themes": Tier.LOOK,
-        "create_theme": Tier.UNDOABLE,
-        "make_theme_pair": Tier.UNDOABLE,
-        "make_other_half": Tier.UNDOABLE,
-        "apply_theme": Tier.UNDOABLE,
-        "list_programs": Tier.LOOK,
-        "create_program": Tier.UNDOABLE,
-        "commit_program": Tier.UNDOABLE,
-        "check_program": Tier.LOOK,
-        "make_wallpaper": Tier.UNDOABLE,
-        "make_picture_theme": Tier.UNDOABLE,
-        "paint_theme_wallpaper": Tier.UNDOABLE,
-        "find_image_models": Tier.LOOK,
-        "set_default_image_model": Tier.UNDOABLE,
-        "list_skins": Tier.LOOK,
-        "create_skin": Tier.UNDOABLE,
-        "check_skin": Tier.LOOK,
-        "wear_skin": Tier.UNDOABLE,
-        "import_gtk_theme": Tier.UNDOABLE,
-        "install_icon_set": Tier.UNDOABLE,
-        "install_fonts": Tier.UNDOABLE,
-        # It changes nothing: the person reads it and decides.
-        "propose_skill": Tier.LOOK,
-    }
+#: The tools marked as looks.
+LOOKS = {
+    "list_themes",
+    "list_programs",
+    "check_program",
+    "list_skins",
+    "check_skin",
+}
 
 
-def test_only_listing_is_marked_as_a_look() -> None:
-    offered = tools(FakeThemeStore())
-    assert offered["list_themes"].annotations.read_only_hint is True
-    assert offered["list_programs"].annotations.read_only_hint is True
-    assert offered["check_program"].annotations.read_only_hint is True
-    for change in ("create_theme", "apply_theme", "create_program", "commit_program"):
-        assert offered[change].annotations.read_only_hint is False
+def every_tool() -> dict[str, Any]:
+    files = FakeFileSystem()
+    subject = server(
+        FakeThemeStore(),
+        new_programs(files),
+        new_log(),
+        new_wallpapers(files),
+        skins=FakeSkinStore(),
+    )
+    return {tool.name: tool for tool in asyncio.run(subject.list_tools())}
+
+
+def test_every_tool_tells_the_model_whether_it_only_looks() -> None:
+    offered = every_tool()
+    assert len(offered) == 17
+    assert offered.keys() >= LOOKS
+    for name, tool in offered.items():
+        looks = name in LOOKS
+        assert tool.annotations.read_only_hint is looks, name
+        assert tool.annotations.destructive_hint is (None if looks else False), name
 
 
 def test_a_model_is_offered_exactly_the_harmonies_and_moods_osiris_knows() -> None:
@@ -353,7 +348,7 @@ def test_the_model_is_told_windows_are_gtk_and_libadwaita_and_nothing_else() -> 
 
 
 def test_the_model_does_not_promise_an_undo() -> None:
-    assert "can undo" not in instructions(auto_mode=False)
+    assert "can undo" not in INSTRUCTIONS
 
 
 def test_the_model_is_told_the_person_knows_it_as_osiris() -> None:
@@ -449,47 +444,20 @@ def test_the_model_is_told_how_a_wallpaper_shader_is_written() -> None:
         assert needed in described
 
 
-def test_the_model_is_told_what_waits_for_the_person_and_what_auto_mode_lets_run() -> (
-    None
-):
-    """Commands now ask rather than being out of reach (ADR 0020)."""
-    from osiris.apps.tool_server import instructions
-
-    careful = instructions(auto_mode=False)
-    assert "you cannot run commands" not in careful
-    assert "asks the person" in careful
-    auto = instructions(auto_mode=True)
-    assert "auto mode" in auto
-    assert "rules forbid" in auto
+def test_the_osiris_tools_paint_nothing_and_say_nothing_of_its_cost() -> None:
+    """The Harness's own tools paint; the Osiris tools only name
+    paint_theme_wallpaper in a whole look."""
+    told = " ".join(INSTRUCTIONS.split())
+    assert "costs the person money" not in told
+    assert "find_image_models" not in told
+    assert "pictures" not in inspect.signature(server).parameters
 
 
-def test_a_proposed_skill_is_logged_for_the_question_being_answered() -> None:
-    from osiris.harness.proposals import Proposal
-
-    log = new_log()
-    log.write("sent", session="ses_1", text="tidy my imports")
-    call(
-        FakeThemeStore(),
-        "propose_skill",
-        {"name": "tidy-imports", "description": "Sort imports", "body": "Run ruff."},
-        log,
-    )
-    assert log.proposals_by_question("ses_1") == [
-        [Proposal("tidy-imports", "Sort imports", "Run ruff.")]
-    ]
-
-
-def test_a_skill_with_a_name_that_could_lead_elsewhere_is_refused() -> None:
-    log = new_log()
-    log.write("sent", session="ses_1", text="tidy my imports")
-    with pytest.raises(ToolError, match="cannot name a skill"):
-        call(
-            FakeThemeStore(),
-            "propose_skill",
-            {"name": "../evil", "description": "x", "body": "x"},
-            log,
-        )
-    assert log.proposals_by_question("ses_1") == [[]]
+def test_the_osiris_tools_say_nothing_of_what_asks_or_of_auto_mode() -> None:
+    """That is the Harness's to say, in its own tools' instructions."""
+    told = server(FakeThemeStore(), new_programs(), new_log(), new_wallpapers())
+    assert "asks the person" not in (told.instructions or "")
+    assert "auto mode" not in (told.instructions or "")
 
 
 def test_every_tool_the_server_runs_is_logged_for_its_question() -> None:
@@ -497,23 +465,3 @@ def test_every_tool_the_server_runs_is_logged_for_its_question() -> None:
     log.write("sent", session="ses_1", text="list my themes")
     call(FakeThemeStore(), "list_themes", {}, log)
     assert log.ran_by_question("ses_1") == [["osiris_list_themes"]]
-
-
-def test_a_skill_is_never_proposed_under_a_name_already_taken() -> None:
-    """Keeping it would write over the person's own, or Osiris's reviewer."""
-    log = new_log()
-    log.write("sent", session="ses_1", text="propose a review skill")
-    subject = server(
-        FakeThemeStore(),
-        new_programs(),
-        log,
-        new_wallpapers(),
-        skill_taken=lambda name: name == "review",
-    )
-    with pytest.raises(ToolError, match="already"):
-        asyncio.run(
-            subject.call_tool(
-                "propose_skill", {"name": "review", "description": "x", "body": "x"}
-            )
-        )
-    assert log.proposals_by_question("ses_1") == [[]]

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from osiris.harness.style import SKINS, VARIABLES
+from thoth.style import SKINS, VARIABLES
 
 SKIN_DIR = Path(__file__).resolve().parent.parent / "apps" / "harness" / "skins"
 

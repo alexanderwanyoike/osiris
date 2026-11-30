@@ -6,12 +6,12 @@ from pathlib import Path
 
 import pytest
 
-from osiris.harness.media.limit_setting import (
+from osiris.platform import FakeFileSystem, RealFileSystem
+from thoth.media.limit_setting import (
     LIMIT_FILE,
     daily_limit,
     set_daily_limit,
 )
-from osiris.platform import FakeFileSystem, RealFileSystem
 
 HOME = Path("/home/tester")
 

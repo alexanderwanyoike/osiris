@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
-from osiris.harness.log import LOG_FILE
-from osiris.harness.saved_rules import SavedRule
 from tests.test_harness import HOME
+from thoth.log import LOG_FILE
+from thoth.saved_rules import SavedRule
 
 from .test_side_by_side import app
 
@@ -25,8 +25,7 @@ def test_taking_back_a_rule_removes_it_at_the_engine_and_logs_it() -> None:
     stand_in.remove_saved_rule(NPM)
     assert removed == ["rule_1"]
     logged = [
-        json.loads(line)
-        for line in stand_in.log._files.read(HOME / LOG_FILE).splitlines()
+        json.loads(line) for line in stand_in.files.read(HOME / LOG_FILE).splitlines()
     ]
     assert {
         "kind": "rule-removed",

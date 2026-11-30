@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from osiris.harness.engine import Failed, Finished, Stopped
-from osiris.harness.unread import UNREAD_FILE, Unread
 from osiris.platform import FakeFileSystem
+from thoth.engine import Failed, Finished, Stopped
+from thoth.unread import UNREAD_FILE, Unread
 
 HOME = Path("/home/tester")
 

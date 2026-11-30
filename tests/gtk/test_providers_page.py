@@ -7,9 +7,9 @@ from dataclasses import dataclass, field
 from gi.repository import Gtk
 from providers import ProvidersPage
 
-from osiris.harness.accounts import Method, ModelInfo, Provider, SignIn, SignInState
-from osiris.harness.engine import ModelRef
 from tests.gtk.conftest import find, now, shown, texts, widgets
+from thoth.accounts import Method, ModelInfo, Provider, SignIn, SignInState
+from thoth.engine import ModelRef
 
 KEY = Method(id=None, kind="key", label="API key")
 CHATGPT = Method(id="chatgpt-token-sharing", kind="oauth", label="Sign in with ChatGPT")

@@ -7,8 +7,8 @@ import json
 from fnmatch import fnmatchcase
 from pathlib import Path
 
-from osiris.harness.rules import switch_on_task_list, write_starting_rules
 from osiris.platform import FakeFileSystem
+from thoth.rules import switch_on_task_list, write_starting_rules
 
 HOME = Path("/home/tester")
 ENGINE = HOME / ".config/opencode/opencode.json"
