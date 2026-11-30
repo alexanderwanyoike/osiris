@@ -71,11 +71,15 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", "0")
             self.end_headers()
             return
-        if self.path == "/picture":
+        served = {
+            "/picture": PICTURE,
+            "/agent": self.headers.get("User-Agent", "").encode(),
+        }
+        if self.path in served:
             self.send_response(200)
-            self.send_header("Content-Length", str(len(PICTURE)))
+            self.send_header("Content-Length", str(len(served[self.path])))
             self.end_headers()
-            self.wfile.write(PICTURE)
+            self.wfile.write(served[self.path])
             return
         self._reply(200, {"auth": self.headers.get("Authorization")})
 
@@ -177,6 +181,11 @@ class TestUrllibClient:
 
     def test_a_download_comes_back_as_bytes(self, server: str) -> None:
         assert UrllibClient().download(f"{server}/picture", limit=100) == PICTURE
+
+    def test_a_download_names_osiris_as_its_client(self, server: str) -> None:
+        """The download site refuses urllib's default User-Agent (Cloudflare
+        error 1010), which every release fetches thoth from."""
+        assert UrllibClient().download(f"{server}/agent", limit=100) == b"Osiris"
 
     def test_a_download_over_its_limit_is_refused(self, server: str) -> None:
         with pytest.raises(HttpError) as raised:

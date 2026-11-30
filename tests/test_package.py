@@ -63,28 +63,19 @@ def test_the_dock_is_plank_reloaded() -> None:
     assert "plank" not in names
 
 
-def test_the_harness_engine_comes_from_arch() -> None:
-    """The Harness rents opencode (ADR 0015), which Arch packages in extra."""
-    assert "opencode" in package.depends()
-    assert "opencode" not in package.BUNDLED
+def test_osiris_depends_on_thoth() -> None:
+    """How a machine already installed picks Thoth up on its next upgrade."""
+    assert "thoth" in package.depends()
 
 
-def test_the_harness_can_render_answers() -> None:
-    """Markdown is parsed by markdown-it-py and code drawn by GtkSourceView 5,
-    both in Arch's extra repository."""
-    names = package.depends()
-    assert "python-markdown-it-py" in names
-    assert "gtksourceview5" in names
-
-
-def test_the_canvas_terminal_is_vte_for_gtk_4_as_arch_ships_it() -> None:
-    """#196: the embeddable GTK 4 terminal, in Arch's extra repository."""
-    assert "vte4" in package.depends()
-
-
-def test_the_canvas_browser_is_webkitgtk_for_gtk_4_as_arch_ships_it() -> None:
-    """#197: the GTK 4 web engine, in Arch's extra repository."""
-    assert "webkitgtk-6.0" in package.depends()
+@pytest.mark.parametrize(
+    "name",
+    ["opencode", "python-markdown-it-py", "gtksourceview5", "vte4", "webkitgtk-6.0"],
+)
+def test_what_only_thoth_runs_on_comes_with_thoth(name: str) -> None:
+    """The Engine, the answers' Markdown and code, the Canvas terminal and
+    browser are Thoth's; its package depends on them, so Osiris does not."""
+    assert name not in package.depends()
 
 
 def test_the_osiris_tool_server_speaks_mcp_with_the_sdk_arch_ships() -> None:
@@ -183,10 +174,10 @@ def test_skins_can_be_compiled_on_the_machine() -> None:
     assert "sassc" in package.depends()
 
 
-def test_the_harness_package_is_carried() -> None:
-    """provision/harness.py imports thoth from the shipped source tree, so
-    without it every install and upgrade stops in osiris-setup."""
-    assert "thoth" in package.PAYLOAD
+def test_thoth_is_left_to_the_thoth_package() -> None:
+    """The thoth package carries Thoth's code, and osiris-setup no longer runs
+    it, so a copy in Osiris's tree would be a stale one."""
+    assert "thoth" not in package.PAYLOAD
 
 
 def test_the_shipped_skinpacks_are_carried() -> None:

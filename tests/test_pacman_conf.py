@@ -15,6 +15,7 @@ from archinstall.lib.models.mirrors import (
 
 from osiris.provision.pacman_conf import (
     with_hosted_repository,
+    with_repository_before,
     without_local_repository,
 )
 
@@ -94,3 +95,32 @@ def test_a_system_without_the_repository_gains_it() -> None:
 def test_naming_the_hosted_repository_twice_changes_nothing() -> None:
     once = with_hosted_repository(STOCK, "osiris", HOSTED)
     assert with_hosted_repository(once, "osiris", HOSTED) == once
+
+
+THOTH_SERVER = "https://osiris-downloads.alphaneuron.net/thoth/$arch"
+
+
+def test_thoth_is_listed_above_osiris() -> None:
+    """pacman takes a package from the first repository that has it, so the
+    copy of thoth in [osiris] must never hide a newer one in [thoth]."""
+    text = with_hosted_repository(STOCK, "osiris", HOSTED)
+    updated = with_repository_before(text, "thoth", THOTH_SERVER, "osiris")
+    assert updated == STOCK + (
+        f"\n[thoth]\nSigLevel = Required DatabaseOptional\nServer = {THOTH_SERVER}\n"
+        f"\n[osiris]\nSigLevel = Required DatabaseOptional\nServer = {HOSTED}\n"
+    )
+
+
+def test_a_thoth_section_already_there_is_left_alone() -> None:
+    """Wherever the person put it, and however they configured it."""
+    text = with_hosted_repository(STOCK, "osiris", HOSTED) + (
+        "\n[thoth]\nSigLevel = Never\nServer = https://mirror.example.org/$arch\n"
+    )
+    assert with_repository_before(text, "thoth", THOTH_SERVER, "osiris") == text
+
+
+def test_without_osiris_thoth_is_added_at_the_end() -> None:
+    updated = with_repository_before(STOCK, "thoth", THOTH_SERVER, "osiris")
+    assert updated == STOCK + (
+        f"\n[thoth]\nSigLevel = Required DatabaseOptional\nServer = {THOTH_SERVER}\n"
+    )

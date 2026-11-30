@@ -22,6 +22,8 @@ from osiris.platform.redirects import SameOriginCredentials
 Body = object | None
 _OPENER = urllib.request.build_opener(SameOriginCredentials)
 _DIRECT = urllib.request.build_opener(NoRedirects)
+# Cloudflare, in front of Osiris's downloads, refuses urllib's default.
+_DOWNLOAD_HEADERS = {"User-Agent": "Osiris"}
 
 
 class HttpError(RuntimeError):
@@ -119,7 +121,10 @@ class UrllibClient:
         try:
             with (
                 _as_http_error(),
-                _DIRECT.open(url, timeout=self._timeout) as response,
+                _DIRECT.open(
+                    urllib.request.Request(url, headers=_DOWNLOAD_HEADERS),
+                    timeout=self._timeout,
+                ) as response,
             ):
                 data: bytes = response.read(limit + 1)
                 promised = response.headers.get("Content-Length", "")
