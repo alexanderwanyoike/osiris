@@ -58,3 +58,28 @@ def with_hosted_repository(text: str, name: str, server: str) -> str:
         cleaned.rstrip("\n")
         + f"\n\n[{name}]\nSigLevel = Required DatabaseOptional\nServer = {server}\n"
     )
+
+
+def with_repository_before(text: str, name: str, server: str, before: str) -> str:
+    """`text` with a hosted `[name]` just above `[before]`, or at the end
+    without one. A `[name]` already there is left as it is."""
+    if _has_section(text, name):
+        return text
+    lines = text.splitlines(keepends=True)
+    for index, line in enumerate(lines):
+        header = _SECTION.match(line)
+        if header is not None and header.group("name") == before:
+            section = _hosted_section(name, server) + "\n"
+            return "".join([*lines[:index], section, *lines[index:]])
+    return text.rstrip("\n") + "\n\n" + _hosted_section(name, server)
+
+
+def _has_section(text: str, name: str) -> bool:
+    return any(
+        (header := _SECTION.match(line)) and header.group("name") == name
+        for line in text.splitlines()
+    )
+
+
+def _hosted_section(name: str, server: str) -> str:
+    return f"[{name}]\nSigLevel = Required DatabaseOptional\nServer = {server}\n"
