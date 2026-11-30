@@ -71,18 +71,15 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", "0")
             self.end_headers()
             return
-        if self.path == "/agent":
-            agent = self.headers.get("User-Agent", "").encode()
+        served = {
+            "/picture": PICTURE,
+            "/agent": self.headers.get("User-Agent", "").encode(),
+        }
+        if self.path in served:
             self.send_response(200)
-            self.send_header("Content-Length", str(len(agent)))
+            self.send_header("Content-Length", str(len(served[self.path])))
             self.end_headers()
-            self.wfile.write(agent)
-            return
-        if self.path == "/picture":
-            self.send_response(200)
-            self.send_header("Content-Length", str(len(PICTURE)))
-            self.end_headers()
-            self.wfile.write(PICTURE)
+            self.wfile.write(served[self.path])
             return
         self._reply(200, {"auth": self.headers.get("Authorization")})
 
