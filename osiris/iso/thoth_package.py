@@ -58,10 +58,11 @@ def filename(database: bytes) -> str:
 
 
 def _package_file(name: str) -> str:
-    """``name``, if it is a package file's plain name: the database is not
-    signed, and the file is written under it before its signature is checked."""
-    if not name.endswith(".pkg.tar.zst") or PurePosixPath(name).name != name:
-        raise NoThothPackage(f"not a package file name: {name!r}")
+    """``name``, if it is a thoth package file's plain name: the database is
+    not signed, and the file is written under it beside Osiris's own."""
+    plain = PurePosixPath(name).name == name
+    if not (plain and name.startswith(f"{THOTH}-") and name.endswith(".pkg.tar.zst")):
+        raise NoThothPackage(f"not a {THOTH} package file name: {name!r}")
     return name
 
 
