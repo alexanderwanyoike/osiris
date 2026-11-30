@@ -41,10 +41,9 @@ from osiris.provision.pacman_conf import (  # noqa: E402
 )
 
 # Order matters: themes.py composites the logo that branding.py installs into
-# the wallpapers, harness.py's bar imports the package themes.py installs, and
-# grub.py needs the fonts the packages brought in.
-SCRIPTS = ("cinnamon.py", "apps.py", "branding.py", "themes.py", "harness.py",
-           "grub.py")
+# the wallpapers, and grub.py needs the fonts the packages brought in. Thoth is
+# set up by thoth-setup, from the thoth package.
+SCRIPTS = ("cinnamon.py", "apps.py", "branding.py", "themes.py", "grub.py")
 
 PACMAN_CONF = "/etc/pacman.conf"
 REPOSITORY = "osiris"
