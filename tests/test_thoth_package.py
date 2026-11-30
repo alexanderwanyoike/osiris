@@ -18,8 +18,7 @@ def database(*entries: tuple[str, str, str]) -> bytes:
     with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
         for name, version, filename in entries:
             desc = (
-                f"%FILENAME%\n{filename}\n\n%NAME%\n{name}\n\n"
-                f"%VERSION%\n{version}\n\n"
+                f"%FILENAME%\n{filename}\n\n%NAME%\n{name}\n\n%VERSION%\n{version}\n\n"
             ).encode()
             info = tarfile.TarInfo(f"{name}-{version}/desc")
             info.size = len(desc)
@@ -30,7 +29,6 @@ def database(*entries: tuple[str, str, str]) -> bytes:
 def test_the_package_file_is_read_from_the_database() -> None:
     data = database(("thoth", "0.1.0-1", "thoth-0.1.0-1-any.pkg.tar.zst"))
     assert thoth_package.filename(data) == "thoth-0.1.0-1-any.pkg.tar.zst"
-
 
 
 def test_a_database_without_thoth_is_refused() -> None:
