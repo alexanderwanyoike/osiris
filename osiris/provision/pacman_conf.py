@@ -51,7 +51,7 @@ def with_hosted_repository(text: str, name: str, server: str) -> str:
     cleaned = without_local_repository(text, name)
     if _has_section(cleaned, name):
         return cleaned
-    return cleaned.rstrip("\n") + "\n\n" + _hosted_section(name, server)
+    return _appended(cleaned, _hosted_section(name, server))
 
 
 def with_repository_before(text: str, name: str, server: str, before: str) -> str:
@@ -65,7 +65,7 @@ def with_repository_before(text: str, name: str, server: str, before: str) -> st
         if header is not None and header.group("name") == before:
             section = _hosted_section(name, server) + "\n"
             return "".join([*lines[:index], section, *lines[index:]])
-    return text.rstrip("\n") + "\n\n" + _hosted_section(name, server)
+    return _appended(text, _hosted_section(name, server))
 
 
 def _has_section(text: str, name: str) -> bool:
@@ -73,6 +73,10 @@ def _has_section(text: str, name: str) -> bool:
         (header := _SECTION.match(line)) and header.group("name") == name
         for line in text.splitlines()
     )
+
+
+def _appended(text: str, section: str) -> str:
+    return text.rstrip("\n") + "\n\n" + section
 
 
 def _hosted_section(name: str, server: str) -> str:
