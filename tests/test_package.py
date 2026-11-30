@@ -63,6 +63,11 @@ def test_the_dock_is_plank_reloaded() -> None:
     assert "plank" not in names
 
 
+def test_osiris_depends_on_thoth() -> None:
+    """How a machine already installed picks Thoth up on its next upgrade."""
+    assert "thoth" in package.depends()
+
+
 def test_the_harness_engine_comes_from_arch() -> None:
     """The Harness rents opencode (ADR 0015), which Arch packages in extra."""
     assert "opencode" in package.depends()
