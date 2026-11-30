@@ -27,7 +27,6 @@ SOURCE_DIR = "/usr/share/osiris/source"
 #: Directories of the repository that make up that tree.
 PAYLOAD = (
     "osiris",
-    "thoth",
     "provision",
     "apps",
     "branding",
