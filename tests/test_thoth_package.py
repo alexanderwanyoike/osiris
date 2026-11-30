@@ -56,8 +56,10 @@ def test_the_package_and_its_signature_are_fetched_from_thoth() -> None:
     )
 
 
-@pytest.mark.parametrize("name", ["../thoth-0.1.0-1-any.pkg.tar.zst", "/tmp/x", ""])
-def test_a_filename_that_is_not_a_plain_file_is_refused(name: str) -> None:
+@pytest.mark.parametrize(
+    "name", ["../thoth-0.1.0-1-any.pkg.tar.zst", "/tmp/x", "", "osiris.gpg"]
+)
+def test_a_filename_that_is_not_a_package_file_is_refused(name: str) -> None:
     """[thoth]'s database is not signed, and the release writes the file
     under this name before it checks the signature."""
     with pytest.raises(thoth_package.NoThothPackage):
