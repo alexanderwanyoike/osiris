@@ -45,7 +45,7 @@ body:
     id: version
     attributes:
       label: Which Osiris?
-      description: Run `pacman -Q osiris` in a terminal and paste what it prints. If you could not install, the name of the ISO you used, such as osiris-0.5.0-x86_64.iso.
+      description: Run `pacman -Q osiris` in a terminal and paste what it prints. If you could not install, the name of the ISO you used, such as osiris-0.6.0-x86_64.iso.
   - type: dropdown
     id: machine
     attributes:
