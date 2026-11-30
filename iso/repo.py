@@ -72,12 +72,13 @@ def add_thoth(repository: str) -> None:
     checks against the Osiris key. Only the package: the medium's repository
     is unsigned, and the release signs every package in it after the build."""
     fetched = thoth_package.fetch(UrllibClient(), "x86_64")
-    with tempfile.TemporaryDirectory() as scratch:
-        keyring = os.path.join(scratch, "osiris.gpg")
+    with tempfile.TemporaryDirectory() as keys, tempfile.TemporaryDirectory() as files:
+        keyring = os.path.join(keys, "osiris.gpg")
         # gpgv reads binary keyrings; the shipped one is armored.
         run("gpg", "--dearmor", "--yes", "--output", keyring,
             os.path.join(REPO, package.KEYRING_SOURCE))
-        path = os.path.join(scratch, fetched.filename)
+        # In its own folder: no name the database gives can replace the key.
+        path = os.path.join(files, fetched.filename)
         with open(path, "wb") as fh:
             fh.write(fetched.package)
         with open(f"{path}.sig", "wb") as fh:
