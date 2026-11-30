@@ -21,7 +21,7 @@ LIMIT = 64 * 1024 * 1024
 
 
 class NoThothPackage(LookupError):
-    """[thoth]'s database lists no thoth package."""
+    """[thoth]'s database lists no thoth package file Osiris can take."""
 
 
 @dataclass(frozen=True)
@@ -53,13 +53,15 @@ def filename(database: bytes) -> str:
                 continue
             fields = _fields(extracted.read().decode())
             if fields.get("NAME") == THOTH:
-                return _plain(fields.get("FILENAME", ""))
+                return _package_file(fields.get("FILENAME", ""))
     raise NoThothPackage(f"no {THOTH} package in the database")
 
 
-def _plain(name: str) -> str:
-    if not name or name in {".", ".."} or PurePosixPath(name).name != name:
-        raise NoThothPackage(f"not a plain file name: {name!r}")
+def _package_file(name: str) -> str:
+    """``name``, if it is a package file's plain name: the database is not
+    signed, and the file is written under it before its signature is checked."""
+    if not name.endswith(".pkg.tar.zst") or PurePosixPath(name).name != name:
+        raise NoThothPackage(f"not a package file name: {name!r}")
     return name
 
 
