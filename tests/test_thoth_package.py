@@ -1,0 +1,30 @@
+"""The thoth package each Osiris release carries, fetched from [thoth]."""
+
+from __future__ import annotations
+
+import io
+import tarfile
+
+from osiris.iso import thoth_package
+
+
+def database(*entries: tuple[str, str, str]) -> bytes:
+    """A repository database as repo-add writes it: a gzipped tar holding a
+    `desc` per package, named by each package's name and version."""
+    buffer = io.BytesIO()
+    with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
+        for name, version, filename in entries:
+            desc = (
+                f"%FILENAME%\n{filename}\n\n%NAME%\n{name}\n\n"
+                f"%VERSION%\n{version}\n\n"
+            ).encode()
+            info = tarfile.TarInfo(f"{name}-{version}/desc")
+            info.size = len(desc)
+            archive.addfile(info, io.BytesIO(desc))
+    return buffer.getvalue()
+
+
+def test_the_package_file_is_read_from_the_database() -> None:
+    data = database(("thoth", "0.1.0-1", "thoth-0.1.0-1-any.pkg.tar.zst"))
+    assert thoth_package.filename(data) == "thoth-0.1.0-1-any.pkg.tar.zst"
+
