@@ -9,12 +9,36 @@ from __future__ import annotations
 
 import io
 import tarfile
+from dataclasses import dataclass
 
-from osiris.iso.package import THOTH
+from osiris.iso.package import THOTH, THOTH_SERVER
+from osiris.platform.http import HttpClient
+
+#: Far above any thoth package (0.1.0 is 156 KB), so a wrong file at the
+#: address cannot fill the build's memory.
+LIMIT = 64 * 1024 * 1024
 
 
 class NoThothPackage(LookupError):
     """[thoth]'s database lists no thoth package."""
+
+
+@dataclass(frozen=True)
+class Fetched:
+    filename: str
+    package: bytes
+    signature: bytes
+
+
+def fetch(http: HttpClient, arch: str) -> Fetched:
+    """The latest thoth package for ``arch``, with its detached signature."""
+    folder = THOTH_SERVER.replace("$arch", arch)
+    name = filename(http.download(f"{folder}/{THOTH}.db", limit=LIMIT))
+    return Fetched(
+        filename=name,
+        package=http.download(f"{folder}/{name}", limit=LIMIT),
+        signature=http.download(f"{folder}/{name}.sig", limit=LIMIT),
+    )
 
 
 def filename(database: bytes) -> str:
