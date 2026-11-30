@@ -8,6 +8,7 @@ import tarfile
 import pytest
 
 from osiris.iso import thoth_package
+from osiris.platform.http import FakeHttpClient
 
 
 def database(*entries: tuple[str, str, str]) -> bytes:
@@ -37,3 +38,21 @@ def test_a_database_without_thoth_is_refused() -> None:
     data = database(("other", "1.0-1", "other-1.0-1-any.pkg.tar.zst"))
     with pytest.raises(thoth_package.NoThothPackage):
         thoth_package.filename(data)
+
+
+def test_the_package_and_its_signature_are_fetched_from_thoth() -> None:
+    folder = "https://osiris-downloads.alphaneuron.net/thoth/x86_64"
+    name = "thoth-0.1.0-1-any.pkg.tar.zst"
+    http = FakeHttpClient(
+        downloads={
+            f"{folder}/thoth.db": database(("thoth", "0.1.0-1", name)),
+            f"{folder}/{name}": b"package",
+            f"{folder}/{name}.sig": b"signature",
+        }
+    )
+    fetched = thoth_package.fetch(http, "x86_64")
+    assert (fetched.filename, fetched.package, fetched.signature) == (
+        name,
+        b"package",
+        b"signature",
+    )
