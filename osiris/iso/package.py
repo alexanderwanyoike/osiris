@@ -154,7 +154,8 @@ RUNTIME = (
 
 
 def depends() -> list[str]:
-    return sorted({*DESKTOP, *APPLICATIONS, *RUNTIME, *TOOLCHAINS})
+    # thoth: an installed machine gains the package through its osiris upgrade.
+    return sorted({*DESKTOP, *APPLICATIONS, *RUNTIME, *TOOLCHAINS, THOTH})
 
 
 def pkgbuild(version: str, release: int = 1, requires: Sequence[str] = ()) -> str:
