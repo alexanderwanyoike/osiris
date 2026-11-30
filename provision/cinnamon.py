@@ -26,7 +26,7 @@ from themes import DRIFT_EXTENSION, TRANSITION  # noqa: E402
 
 from osiris.provision.seeding import pins_dock  # noqa: E402
 
-# The Harness's drawer extension and panel button, enabled here by the names its
+# Thoth's drawer extension and panel button, enabled here by the names its
 # own setup, thoth-setup, installs them under.
 DRAWER_EXTENSION = "harness-drawer@osiris"
 PANEL_BUTTON = "harness@osiris"
