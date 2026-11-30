@@ -5,6 +5,8 @@ from __future__ import annotations
 import io
 import tarfile
 
+import pytest
+
 from osiris.iso import thoth_package
 
 
@@ -28,3 +30,10 @@ def test_the_package_file_is_read_from_the_database() -> None:
     data = database(("thoth", "0.1.0-1", "thoth-0.1.0-1-any.pkg.tar.zst"))
     assert thoth_package.filename(data) == "thoth-0.1.0-1-any.pkg.tar.zst"
 
+
+
+def test_a_database_without_thoth_is_refused() -> None:
+    """A release must not go out without the package machines upgrade onto."""
+    data = database(("other", "1.0-1", "other-1.0-1-any.pkg.tar.zst"))
+    with pytest.raises(thoth_package.NoThothPackage):
+        thoth_package.filename(data)
