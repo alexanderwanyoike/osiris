@@ -97,16 +97,16 @@ def test_naming_the_hosted_repository_twice_changes_nothing() -> None:
     assert with_hosted_repository(once, "osiris", HOSTED) == once
 
 
-THOTH = "https://osiris-downloads.alphaneuron.net/thoth/$arch"
+THOTH_SERVER = "https://osiris-downloads.alphaneuron.net/thoth/$arch"
 
 
 def test_thoth_is_listed_above_osiris() -> None:
     """pacman takes a package from the first repository that has it, so the
     copy of thoth in [osiris] must never hide a newer one in [thoth]."""
     text = with_hosted_repository(STOCK, "osiris", HOSTED)
-    updated = with_repository_before(text, "thoth", THOTH, "osiris")
+    updated = with_repository_before(text, "thoth", THOTH_SERVER, "osiris")
     assert updated == STOCK + (
-        f"\n[thoth]\nSigLevel = Required DatabaseOptional\nServer = {THOTH}\n"
+        f"\n[thoth]\nSigLevel = Required DatabaseOptional\nServer = {THOTH_SERVER}\n"
         f"\n[osiris]\nSigLevel = Required DatabaseOptional\nServer = {HOSTED}\n"
     )
 
@@ -116,11 +116,11 @@ def test_a_thoth_section_already_there_is_left_alone() -> None:
     text = with_hosted_repository(STOCK, "osiris", HOSTED) + (
         "\n[thoth]\nSigLevel = Never\nServer = https://mirror.example.org/$arch\n"
     )
-    assert with_repository_before(text, "thoth", THOTH, "osiris") == text
+    assert with_repository_before(text, "thoth", THOTH_SERVER, "osiris") == text
 
 
 def test_without_osiris_thoth_is_added_at_the_end() -> None:
-    updated = with_repository_before(STOCK, "thoth", THOTH, "osiris")
+    updated = with_repository_before(STOCK, "thoth", THOTH_SERVER, "osiris")
     assert updated == STOCK + (
-        f"\n[thoth]\nSigLevel = Required DatabaseOptional\nServer = {THOTH}\n"
+        f"\n[thoth]\nSigLevel = Required DatabaseOptional\nServer = {THOTH_SERVER}\n"
     )
