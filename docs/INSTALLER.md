@@ -51,10 +51,10 @@ An install, in order:
    package cannot ship as plain files: desktop defaults, themes, the boot
    splash, the GRUB theme. It also points the new system's pacman.conf at the
    hosted Osiris repository in place of the medium's, or every later update
-   would fail on it, and adds Thoth's repository above it.
+   would fail on it. It puts `[thoth]` above `[osiris]` in that file.
 6. archinstall runs `thoth-setup`, which sets Thoth up from the `thoth`
-   package. The package's pacman hook runs it too, in step 4, but Osiris's
-   library is not in place yet, so there it stops without doing anything.
+   package. In step 4 the package's pacman hook runs it too, but too early.
+   Osiris's library is not in place yet, so it stops and does nothing.
 
 ## The internet connection
 
@@ -178,9 +178,9 @@ the bootloader and drivers stages, each run fills half of what is left of
 the stage, so every run moves the bar and none fills it; the number of runs
 varies with the machine. The base system and the desktop are one run each,
 which fills the stage. The bar never goes backwards, and a line that says
-nothing about progress changes nothing. `osiris-setup`'s output is captured
-by archinstall and never printed, so Applying Osiris holds still until the
-fstab is written.
+nothing about progress changes nothing. archinstall captures the output of
+`osiris-setup` and `thoth-setup` and never prints it, so Applying Osiris holds
+still through both, until the fstab is written.
 
 **The slides** are `apps/installer/slides/slides.json`, a list of pictures
 and one sentence each, as data (ADR 0004). The pictures are links to
@@ -201,12 +201,14 @@ sudo python3 iso/profile.py
 `iso/repo.py` builds the `osiris` package with makepkg and indexes it with
 repo-add into `build/repo`, along with the packages Osiris bundles from pinned
 PKGBUILDs in `iso/bundled/` because no official repository has them (Plank
-Reloaded). It also adds the newest `thoth` package from Thoth's repository,
-once the package's signature checks, so this step needs the network too.
-`iso/profile.py` copies archiso's releng profile, adds the `osiris` package,
-the installer and that repository, and runs mkarchiso. It needs the `archiso` package, root and a network connection: it
-clones oh-my-zsh for the live session (see below). Writes `build/out/osiris-<version>-x86_64.iso` and
-leaves the generated profile in `build/iso-profile`.
+Reloaded). It also fetches the newest `thoth` package from Thoth's repository
+and adds it after it verifies the package's signature. So this step needs the
+network too. `iso/profile.py` copies archiso's releng profile, adds the
+`osiris` package, the installer and that repository, and runs mkarchiso. It
+needs the `archiso` package, root and a network connection, as it clones
+oh-my-zsh for the live session (see below). It writes
+`build/out/osiris-<version>-x86_64.iso` and leaves the generated profile in
+`build/iso-profile`.
 
 ```
 python3 iso/profile.py --generate-only     # write the profile, build nothing
@@ -258,13 +260,14 @@ runs `iso/live_session.py` inside the live root the moment that package lands.
 That runs `osiris-setup --live` - the install's own provisioning, minus the
 GRUB theme and the initramfs, which the medium does not need - then creates a
 passwordless `live` account that LightDM logs in. Every boot gets the desktop
-an install produces, already provisioned. Thoth needs no step of its own here:
-its package's hook (`zz-osiris-thoth-setup.hook`) sorts after the live one
+an install produces, already provisioned. Thoth needs no step of its own here.
+Its package's hook (`zz-osiris-thoth-setup.hook`) sorts after the live one
 (`80-osiris-live.hook`), so it runs once Osiris's library is in place.
-Install Osiris is pinned first on the dock and sits on the desktop; it runs the installer through `pkexec`, with
-a polkit action that lets the active session do so without a password.
+Install Osiris is pinned first on the dock and sits on the desktop; it runs the
+installer through `pkexec`, with a polkit action that lets the active session
+do so without a password.
 
-The hook's `Exec=` is that Python program, as argv. releng's own last hook
+The live hook's `Exec=` is that Python program, as argv. releng's own last hook
 deletes every hook marked "remove from airootfs" once the build's packages are
 in, so it never runs again on the medium. It runs in a chroot without name
 resolution, so `iso/profile.py` clones oh-my-zsh on the build host first.

@@ -104,10 +104,10 @@ archiso is the tool for this. The "no bash we author" rule survives intact:
   whose `Exec=` is a Python program run as argv.
 
 **The medium boots into the live desktop**, provisioned at build time from the
-same `osiris` package and `osiris-setup` an install uses, so trying Osiris and
-installing it show the same system. The installer is launched from it, and a
-second boot entry starts the installer alone on bare X for machines where the
-desktop does not come up. See [INSTALLER.md](INSTALLER.md#decisions-worth-knowing).
+same `osiris` and `thoth` packages, `osiris-setup` and `thoth-setup` an install
+uses, so trying Osiris and installing it show the same system. The installer is
+launched from it, and a second boot entry starts the installer alone on bare X
+for machines where the desktop does not come up. See [INSTALLER.md](INSTALLER.md#decisions-worth-knowing).
 
 **Running as root** is deliberate. The installer is started as root as a
 whole, through `pkexec` from the live desktop. The alternative is a privilege
