@@ -79,8 +79,8 @@ A GTK4 + libadwaita wizard in Python (`apps/installer/`), running as root on a
 live ISO. It collects settings and hands them to archinstall as a
 configuration file; archinstall partitions, installs the base system, drivers
 and bootloader, then installs the `osiris` package and runs `osiris-setup`
-inside the new system. The installer contains no install logic of its own. See
-[INSTALLER.md](INSTALLER.md).
+and `thoth-setup` inside the new system. The installer contains no install
+logic of its own. See [INSTALLER.md](INSTALLER.md).
 
 Steps: region, target disk, account, confirm, progress, restart.
 
