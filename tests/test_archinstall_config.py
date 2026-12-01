@@ -60,8 +60,6 @@ class TestTheWholeConfigIsAcceptedByArchinstall:
     def test_thoth_is_set_up_after_osiris(
         self, device: BDevice, tmp_path: Path
     ) -> None:
-        """pacman's hook runs thoth-setup too early on an install: it needs
-        the library that osiris-setup puts in place."""
         parsed, _ = round_trip(
             config.build(a_request(device), config.Target(device, True)), tmp_path
         )

@@ -1,8 +1,9 @@
 """The thoth package each Osiris release carries, fetched from [thoth].
 
 A machine upgrading onto Thoth has no [thoth] section until setup runs after
-that upgrade, so the package is also put in [osiris]; and the install medium's
-repository needs it to install offline. [thoth]'s database names its file.
+that upgrade, so the package is also put in [osiris]. The install medium's
+repository needs it too, because osiris depends on it. [thoth]'s database names
+its file.
 """
 
 from __future__ import annotations
