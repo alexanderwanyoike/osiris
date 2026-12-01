@@ -56,7 +56,16 @@ class TestTheWholeConfigIsAcceptedByArchinstall:
         assert parsed.disk_config is not None
         assert parsed.hostname == "osiris"
         assert parsed.packages == [config.OSIRIS_PACKAGE]
-        assert parsed.custom_commands == [config.SETUP_COMMAND]
+
+    def test_thoth_is_set_up_after_osiris(
+        self, device: BDevice, tmp_path: Path
+    ) -> None:
+        """pacman's hook runs thoth-setup too early on an install: it needs
+        the library that osiris-setup puts in place."""
+        parsed, _ = round_trip(
+            config.build(a_request(device), config.Target(device, True)), tmp_path
+        )
+        assert parsed.custom_commands == ["osiris-setup", "thoth-setup"]
 
 
 class TestDiskLayout:
