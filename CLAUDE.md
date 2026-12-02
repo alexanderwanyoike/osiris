@@ -24,7 +24,7 @@ that rather than a base system you then configure by hand.
 
 The full design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Read it before making non-trivial decisions.
 
-The project's language - Theme, Skin, Harness, Engine, Program and the rest - is
+The project's language - Theme, Skin, Program and the rest - is
 defined in [docs/CONTEXT.md](docs/CONTEXT.md). Use those terms as defined there.
 
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) has the iteration loop, the bash

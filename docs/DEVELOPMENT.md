@@ -26,13 +26,9 @@ Reinstalling the theme system after an edit:
 python3 /home/<user>/osiris/provision/themes.py --repo /home/<user>/osiris
 ```
 
-That installs the osiris package. The Harness's own setup installs the thoth
-package, so after an edit under `thoth/`, or on a VM set up before the package
-existed, run it too:
-
-```
-python3 /home/<user>/osiris/provision/harness.py --repo /home/<user>/osiris
-```
+That installs the osiris package. Thoth is developed in its own repository,
+[alexanderwanyoike/thoth](https://github.com/alexanderwanyoike/thoth), which
+says how to work on it against a VM.
 
 ### Guest networking
 

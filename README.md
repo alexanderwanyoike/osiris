@@ -35,6 +35,8 @@ Osiris is in early development (alpha).
 Press Super+A, or the button at the right of the panel, and a sidebar opens.
 This is Osiris's agent: you type what you want, and it does it, using the AI
 model you connected.
+Its code is called Thoth, and it is developed in its own repository,
+[alexanderwanyoike/thoth](https://github.com/alexanderwanyoike/thoth).
 
 Ask for an app, say a Pomodoro timer, and the agent writes one. A card under
 its answer lets you try it, then install it into your applications menu, and
@@ -179,10 +181,10 @@ mypy and import-linter in CI, and the GTK apps are tested headless under Xvfb.
 |---|---|
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | The stack and why each piece was chosen |
 | [THEMING.md](docs/THEMING.md) | How Themes work, how to write one, how the creator works |
-| [HARNESS.md](docs/HARNESS.md) | The agent (the Harness, in the code): its tools, what it may do, and why |
+| [Thoth](https://github.com/alexanderwanyoike/thoth) | The agent you ask for things, Thoth, in its own repository: its tools, what it may do, and why |
 | [INSTALLER.md](docs/INSTALLER.md) | Building the ISO, the install flow, the guardrails |
 | [DEVELOPMENT.md](docs/DEVELOPMENT.md) | Working on Osiris: the VM, the loop, the traps |
-| [CONTEXT.md](docs/CONTEXT.md) | The project's language: Theme, Skin, Harness, Program and the rest |
+| [CONTEXT.md](docs/CONTEXT.md) | The project's language: Theme, Skin, Program and the rest |
 | [docs/adr/](docs/adr) | The architecture decisions, one per file |
 
 ## Contributing
