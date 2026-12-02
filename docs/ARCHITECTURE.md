@@ -70,7 +70,7 @@ Thoth, the agentic development environment the person sees as Osiris, is built
 and released from its own repository,
 [alexanderwanyoike/thoth](https://github.com/alexanderwanyoike/thoth), and
 reaches a machine as the `thoth` package from its own pacman repository,
-`[thoth]`. Thoth uses Osiris's code and never the reverse: an import contract
+`[thoth]`. Thoth uses Osiris's code and never the reverse, and an import contract
 here forbids importing `thoth`. Osiris reaches Thoth only by its D-Bus name,
 `dev.osiris.Harness`, from Appearance and the `Super+A` key. Osiris ships the
 Osiris tools, the tool server Thoth registers so its model can change Themes,

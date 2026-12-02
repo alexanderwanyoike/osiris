@@ -11,7 +11,8 @@ Osiris is a Linux desktop you can ask for things, built on three ideas. Weigh
 every feature against them:
 
 - **AI first.** Asking is how things get done: Osiris (Thoth, in its code) builds
-  the Programs a person needs and changes the desktop for them.
+  the Programs a person needs and changes the desktop for them. Thoth is built in
+  its own repository, [alexanderwanyoike/thoth](https://github.com/alexanderwanyoike/thoth).
 - **Coherent.** Everything looks and works as one system, including the
   Programs Osiris builds, which follow the Theme.
 - **Yours.** What Osiris builds is the person's: real code in `~/Code` with its
