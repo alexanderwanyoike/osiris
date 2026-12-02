@@ -1,7 +1,0 @@
-{
-    "uuid": "harness@osiris",
-    "name": "Ask Osiris",
-    "description": "Opens and closes the Osiris drawer.",
-    "icon": "sidebar-show-right-symbolic",
-    "max-instances": 1
-}
