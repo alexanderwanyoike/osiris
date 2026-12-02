@@ -1,6 +1,6 @@
 """Where the Harness's Skin tools act: a port onto the Theme engine's Skins.
 
-The real store is the engine in shell/themes, adapted in apps/harness; this
+The real store is the engine in shell/themes, adapted in apps/tools; this
 module holds the contract and an in-memory stand-in for tests.
 """
 
