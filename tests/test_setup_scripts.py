@@ -23,6 +23,7 @@ def scripts() -> list[str]:
 
 
 def test_osiris_setup_leaves_thoth_to_thoth_setup() -> None:
-    """The thoth package's pacman hook runs thoth-setup after osiris-setup."""
+    """On an upgrade the thoth package's pacman hook runs thoth-setup after
+    osiris-setup. On an install archinstall does."""
     assert "harness.py" not in scripts()
     assert "themes.py" in scripts()

@@ -79,8 +79,8 @@ A GTK4 + libadwaita wizard in Python (`apps/installer/`), running as root on a
 live ISO. It collects settings and hands them to archinstall as a
 configuration file; archinstall partitions, installs the base system, drivers
 and bootloader, then installs the `osiris` package and runs `osiris-setup`
-inside the new system. The installer contains no install logic of its own. See
-[INSTALLER.md](INSTALLER.md).
+and `thoth-setup` inside the new system. The installer contains no install
+logic of its own. See [INSTALLER.md](INSTALLER.md).
 
 Steps: region, target disk, account, confirm, progress, restart.
 
@@ -104,10 +104,10 @@ archiso is the tool for this. The "no bash we author" rule survives intact:
   whose `Exec=` is a Python program run as argv.
 
 **The medium boots into the live desktop**, provisioned at build time from the
-same `osiris` package and `osiris-setup` an install uses, so trying Osiris and
-installing it show the same system. The installer is launched from it, and a
-second boot entry starts the installer alone on bare X for machines where the
-desktop does not come up. See [INSTALLER.md](INSTALLER.md#decisions-worth-knowing).
+same `osiris` and `thoth` packages, `osiris-setup` and `thoth-setup` an install
+uses, so trying Osiris and installing it show the same system. The installer is
+launched from it, and a second boot entry starts the installer alone on bare X
+for machines where the desktop does not come up. See [INSTALLER.md](INSTALLER.md#decisions-worth-knowing).
 
 **Running as root** is deliberate. The installer is started as root as a
 whole, through `pkexec` from the live desktop. The alternative is a privilege

@@ -2,9 +2,10 @@
 
 Osiris does not install itself. archinstall partitions, formats, installs the
 base system and the drivers, creates the user and installs the bootloader;
-then it installs the `osiris` package and runs `osiris-setup` inside the new
-system. See ADR 0012. What happens here is the hand-over: find out what the
-machine has, describe the install in archinstall's terms, run it, and clean up.
+then it installs the `osiris` package and runs `osiris-setup` and `thoth-setup`
+inside the new system. See ADR 0012. What happens here is the hand-over: find
+out what the machine has, describe the install in archinstall's terms, run it,
+and clean up.
 """
 
 from __future__ import annotations

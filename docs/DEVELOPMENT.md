@@ -100,8 +100,9 @@ releng file with variable assignments appended by `iso/profile.py`, and the
 `osiris` package's PKGBUILD is emitted by `osiris/iso/package.py`: assignments
 and one `cp`. Neither carries logic of ours; the source is Python, the same
 arrangement as a compiler emitting assembly. archinstall wraps `osiris-setup`
-in a one-line script of its own when it runs it, which is archinstall's bash,
-not ours. Services are enabled with symlinks into `*.target.wants/`.
+and `thoth-setup` each in a one-line script of its own when it runs them, which
+is archinstall's bash, not ours. Services are enabled with symlinks into
+`*.target.wants/`.
 
 **22 lines of zsh ship as `/etc/skel/.zshrc`,** authored in
 `provision/apps.py`. That is the user's interactive shell configuration, which

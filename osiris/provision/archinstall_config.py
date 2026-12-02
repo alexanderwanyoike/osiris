@@ -86,6 +86,11 @@ OSIRIS_PACKAGE = "osiris"
 #: script, but there is no shell logic of ours in it.
 SETUP_COMMAND = "osiris-setup"
 
+#: Run after SETUP_COMMAND, which puts in place the Osiris library it needs.
+#: On an install, the thoth package's pacman hook runs it too early. It finds
+#: no library, so it stops and does nothing.
+THOTH_SETUP_COMMAND = "thoth-setup"
+
 #: Where a shared EFI system partition is mounted. Not /boot: the kernels and
 #: initramfs images stay on Osiris's own root, so an ESP made by Windows at
 #: 100MB is not filled up, and only GRUB's few files go onto it.
@@ -348,7 +353,7 @@ def build(request: InstallRequest, target: Target) -> ArchConfig:
             ],
         ),
         packages=[OSIRIS_PACKAGE],
-        custom_commands=[SETUP_COMMAND],
+        custom_commands=[SETUP_COMMAND, THOTH_SETUP_COMMAND],
     )
 
 
