@@ -14,17 +14,17 @@ from mcp.server.mcpserver.exceptions import ToolError
 from osiris.apps.tool_server import INSTRUCTIONS, server
 from osiris.platform import FakeFileSystem, FakeRunner
 from osiris.programs.programs import Programs
+from osiris.records.tools import RECORD_FILE, ToolRecord
 from osiris.skins.imports import UnusableDownload
 from osiris.skins.store import FakeSkinStore
 from osiris.themes.store import FakeThemeStore
 from osiris.themes.wallpapers import UserWallpapers
-from thoth.log import LOG_FILE, HarnessLog
 
 HOME = Path("/home/tester")
 
 
 def call(
-    skins: FakeSkinStore, name: str, arguments: dict[str, Any], log: HarnessLog
+    skins: FakeSkinStore, name: str, arguments: dict[str, Any], log: ToolRecord
 ) -> Any:
     subject = server(
         FakeThemeStore(),
@@ -40,8 +40,12 @@ def text(result: Any) -> str:
     return "".join(getattr(part, "text", "") for part in result.content)
 
 
-def new_log() -> HarnessLog:
-    return HarnessLog(FakeFileSystem(), HOME / LOG_FILE)
+def new_log() -> ToolRecord:
+    return ToolRecord(FakeFileSystem(), HOME / RECORD_FILE)
+
+
+def undos(record: ToolRecord) -> list[dict[str, Any] | None]:
+    return [entry["undo"] for entry in record.entries() if entry["kind"] == "changed"]
 
 
 def test_a_new_skin_starts_from_a_base_and_is_undone_by_deleting_it() -> None:
@@ -50,7 +54,7 @@ def test_a_new_skin_starts_from_a_base_and_is_undone_by_deleting_it() -> None:
         call(skins, "create_skin", {"label": "Old Forest", "base": "colloid"}, log)
     )
     assert "old-forest" in answer and "AGENTS.md" in answer
-    assert log.last_changes()[-1].undo == {
+    assert undos(log)[-1] == {
         "action": "delete_skin",
         "name": "old-forest",
     }
@@ -67,7 +71,7 @@ def test_wearing_is_undone_by_wearing_the_skin_it_replaced() -> None:
     skins, log = FakeSkinStore(), new_log()
     call(skins, "wear_skin", {"name": "colloid"}, log)
     assert skins.worn() == "colloid"
-    assert log.last_changes()[-1].undo == {"action": "wear_skin", "name": "osiris"}
+    assert undos(log)[-1] == {"action": "wear_skin", "name": "osiris"}
 
 
 def test_checking_names_every_problem_or_none() -> None:
@@ -100,7 +104,7 @@ def test_downloads_come_in_through_osiris_and_can_be_undone() -> None:
     call(skins, "import_gtk_theme", {"path": "/tmp/Yaru-Green.tar.xz"}, log)
     call(skins, "install_icon_set", {"path": "/tmp/buuf.tar.xz"}, log)
     call(skins, "install_fonts", {"paths": ["/tmp/FiraCode.zip"]}, log)
-    assert [change.undo["action"] for change in log.last_changes()[-3:]] == [
+    assert [undo["action"] for undo in undos(log)[-3:] if undo] == [
         "delete_skin",
         "remove_icon_sets",
         "remove_fonts",

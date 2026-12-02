@@ -6,6 +6,7 @@ from __future__ import annotations
 import asyncio
 import inspect
 import json
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -19,10 +20,10 @@ from osiris.platform import FakeFileSystem, FakeRunner
 from osiris.platform.process import Result
 from osiris.programs.manifest import MANIFEST_FILE
 from osiris.programs.programs import Programs
+from osiris.records.tools import RECORD_FILE, ToolRecord
 from osiris.skins.store import FakeSkinStore
 from osiris.themes.store import FakeThemeStore
 from osiris.themes.wallpapers import UserWallpapers
-from thoth.log import LOG_FILE, Change, HarnessLog
 
 HARBOUR = {
     "label": "Harbour",
@@ -37,8 +38,23 @@ HOME = Path("/home/tester")
 POMODORO = HOME / "Code" / "pomodoro"
 
 
-def new_log() -> HarnessLog:
-    return HarnessLog(FakeFileSystem(), HOME / LOG_FILE)
+def new_log() -> ToolRecord:
+    return ToolRecord(FakeFileSystem(), HOME / RECORD_FILE)
+
+
+@dataclass(frozen=True)
+class Change:
+    summary: str
+    undo: dict[str, Any] | None
+    program: str | None = None
+
+
+def changes(record: ToolRecord) -> list[Change]:
+    return [
+        Change(entry["summary"], entry["undo"], entry.get("program"))
+        for entry in record.entries()
+        if entry["kind"] == "changed"
+    ]
 
 
 def new_programs(
@@ -69,7 +85,7 @@ def call(
     store: FakeThemeStore,
     name: str,
     arguments: dict[str, Any],
-    log: HarnessLog | None = None,
+    log: ToolRecord | None = None,
     programs: Programs | None = None,
     wallpapers: UserWallpapers | None = None,
 ) -> Any:
@@ -164,7 +180,7 @@ def test_the_server_logs_only_warnings_into_the_engines_output() -> None:
 def test_making_a_theme_is_logged_as_a_change_undone_by_deleting_it() -> None:
     log = new_log()
     call(FakeThemeStore(), "create_theme", HARBOUR, log)
-    assert log.last_changes() == [
+    assert changes(log) == [
         Change("Made Harbour", {"action": "delete_theme", "name": "harbour"})
     ]
 
@@ -175,7 +191,7 @@ def test_a_theme_pair_made_through_the_server_is_undone_half_by_half() -> None:
     van = {k: v for k, v in HARBOUR.items() if k != "dark"} | {"label": "Van"}
     call(store, "make_theme_pair", van, log)
     assert [theme["name"] for theme in store.themes()] == ["van", "van-night"]
-    assert log.last_changes() == [
+    assert changes(log) == [
         Change("Made Van", {"action": "delete_theme", "name": "van"}),
         Change("Made Van Night", {"action": "delete_theme", "name": "van-night"}),
     ]
@@ -185,7 +201,7 @@ def test_the_other_half_made_through_the_server_is_undone_by_deleting_it() -> No
     log, store = new_log(), FakeThemeStore()
     call(store, "create_theme", HARBOUR, log)
     call(store, "make_other_half", {"name": "harbour"}, log)
-    assert log.last_changes()[-1] == Change(
+    assert changes(log)[-1] == Change(
         "Made Harbour Day", {"action": "delete_theme", "name": "harbour-day"}
     )
 
@@ -207,11 +223,11 @@ def test_a_change_is_logged_with_the_conversation_that_asked_for_it() -> None:
     subject = server(
         FakeThemeStore(),
         new_programs(),
-        HarnessLog(files, HOME / LOG_FILE),
+        ToolRecord(files, HOME / RECORD_FILE),
         new_wallpapers(),
     )
     asyncio.run(subject.call_tool("create_theme", HARBOUR, asked_by("ses_A", subject)))
-    entry = json.loads(files.read(HOME / LOG_FILE).splitlines()[-1])
+    entry = json.loads(files.read(HOME / RECORD_FILE).splitlines()[-1])
     assert entry["kind"] == "changed"
     assert entry["session"] == "ses_A"
 
@@ -226,7 +242,7 @@ def test_applying_is_logged_as_a_change_undone_by_the_theme_it_replaced() -> Non
         current="nord",
     )
     call(store, "apply_theme", {"name": "harbour"}, log)
-    assert log.last_changes() == [
+    assert changes(log) == [
         Change("Applied Harbour", {"action": "apply_theme", "name": "nord"})
     ]
 
@@ -237,14 +253,14 @@ def test_a_first_theme_applied_has_nothing_to_return_to() -> None:
         themes=[{"name": "harbour", "label": "Harbour", "dark": True}]
     )
     call(store, "apply_theme", {"name": "harbour"}, log)
-    assert log.last_changes() == [Change("Applied Harbour", None)]
+    assert changes(log) == [Change("Applied Harbour", None)]
 
 
 def test_a_refused_action_changes_nothing_and_logs_no_change() -> None:
     log = new_log()
     with pytest.raises(ToolError):
         call(FakeThemeStore(), "apply_theme", {"name": "harbour"}, log)
-    assert log.last_changes() == []
+    assert changes(log) == []
 
 
 def test_a_model_is_told_a_seed_is_a_hex_colour_before_it_tries() -> None:
@@ -265,7 +281,7 @@ def test_making_a_program_is_logged_as_a_change_undone_by_the_trash() -> None:
         },
         log,
     )
-    assert log.last_changes() == [
+    assert changes(log) == [
         Change(
             "Made Pomodoro",
             {"action": "trash_program", "name": "pomodoro"},
@@ -296,7 +312,7 @@ def test_a_commit_is_logged_as_a_change_undone_by_reverting_it() -> None:
         log,
         new_programs(files, runner),
     )
-    assert log.last_changes() == [
+    assert changes(log) == [
         Change(
             "Pomodoro: Add a pause button",
             {"action": "revert_commit", "name": "pomodoro", "commit": "abc123"},
@@ -406,7 +422,7 @@ def test_making_a_wallpaper_wears_it_and_logs_each_step_to_undo() -> None:
     )
     call(store, "make_wallpaper", {"label": "Rain", "shader": RAIN}, log)
     assert store.current() == "nord-rain"
-    assert log.last_changes() == [
+    assert changes(log) == [
         Change(
             "Made the Rain wallpaper", {"action": "delete_wallpaper", "name": "rain"}
         ),
@@ -460,8 +476,9 @@ def test_the_osiris_tools_say_nothing_of_what_asks_or_of_auto_mode() -> None:
     assert "auto mode" not in (told.instructions or "")
 
 
-def test_every_tool_the_server_runs_is_logged_for_its_question() -> None:
+def test_every_tool_the_server_runs_is_recorded() -> None:
     log = new_log()
-    log.write("sent", session="ses_1", text="list my themes")
     call(FakeThemeStore(), "list_themes", {}, log)
-    assert log.ran_by_question("ses_1") == [["osiris_list_themes"]]
+    assert [e["tool"] for e in log.entries() if e["kind"] == "ran"] == [
+        "osiris_list_themes"
+    ]
