@@ -34,7 +34,7 @@ that exist.
 | Bootloader | GRUB (UEFI or BIOS), installed by archinstall, with a themed menu | systemd-boot has no theme engine, and os-prober finds other installed systems |
 | Login manager | LightDM + lightdm-slick-greeter | Branded, themeable, and it works with an X11 Cinnamon session |
 | Terminal | ghostty | GTK4, and the only candidate that renders font ligatures - VTE terminals cannot |
-| Harness engine | opencode 2.0, as a per-user service | Model access and the agent loop are rented; Osiris owns policy, the log and the surfaces. See [HARNESS.md](HARNESS.md) and ADR 0015. |
+| Agentic development environment | Thoth, from its own repository and pacman repository | Thoth rents its Engine from opencode (ADR 0015). See [Thoth](#thoth). |
 
 ## Components
 
@@ -64,14 +64,17 @@ ordinary theme change that GTK, Muffin, Cinnamon and Plank already handle.
 the desktop per theme, plus a creator that derives a full palette from three
 colours. See [THEMING.md](THEMING.md).
 
-### The Harness
+### Thoth
 
-`apps/harness/` - a resident GTK4 drawer on the right edge, opened with `Super+A` or
-a panel button and placed by a Cinnamon extension, over `thoth`, which
-rents its Engine from opencode's per-user service, keeps the Harness log and
-acts as the Engine's permission rules allow, asking the person on a card or
-answering in auto mode (ADR 0020). See
-[HARNESS.md](HARNESS.md).
+Thoth, the agentic development environment the person sees as Osiris, is built
+and released from its own repository,
+[alexanderwanyoike/thoth](https://github.com/alexanderwanyoike/thoth), and
+reaches a machine as the `thoth` package from its own pacman repository,
+`[thoth]`. Thoth uses Osiris's code and never the reverse, and an import contract
+here forbids importing `thoth`. Osiris reaches Thoth only by its D-Bus name,
+`dev.osiris.Harness`, from Appearance and the `Super+A` key. Osiris ships the
+Osiris tools, the tool server Thoth registers so its model can change Themes,
+Skins and Programs (`apps/tools/`).
 
 ### The installer
 
@@ -79,8 +82,8 @@ A GTK4 + libadwaita wizard in Python (`apps/installer/`), running as root on a
 live ISO. It collects settings and hands them to archinstall as a
 configuration file; archinstall partitions, installs the base system, drivers
 and bootloader, then installs the `osiris` package and runs `osiris-setup`
-inside the new system. The installer contains no install logic of its own. See
-[INSTALLER.md](INSTALLER.md).
+and `thoth-setup` inside the new system. The installer contains no install
+logic of its own. See [INSTALLER.md](INSTALLER.md).
 
 Steps: region, target disk, account, confirm, progress, restart.
 
@@ -104,10 +107,10 @@ archiso is the tool for this. The "no bash we author" rule survives intact:
   whose `Exec=` is a Python program run as argv.
 
 **The medium boots into the live desktop**, provisioned at build time from the
-same `osiris` package and `osiris-setup` an install uses, so trying Osiris and
-installing it show the same system. The installer is launched from it, and a
-second boot entry starts the installer alone on bare X for machines where the
-desktop does not come up. See [INSTALLER.md](INSTALLER.md#decisions-worth-knowing).
+same `osiris` and `thoth` packages, `osiris-setup` and `thoth-setup` an install
+uses, so trying Osiris and installing it show the same system. The installer is
+launched from it, and a second boot entry starts the installer alone on bare X
+for machines where the desktop does not come up. See [INSTALLER.md](INSTALLER.md#decisions-worth-knowing).
 
 **Running as root** is deliberate. The installer is started as root as a
 whole, through `pkexec` from the live desktop. The alternative is a privilege

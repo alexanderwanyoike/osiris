@@ -27,7 +27,6 @@ SOURCE_DIR = "/usr/share/osiris/source"
 #: Directories of the repository that make up that tree.
 PAYLOAD = (
     "osiris",
-    "thoth",
     "provision",
     "apps",
     "branding",
@@ -40,6 +39,11 @@ SETUP = "/usr/bin/osiris-setup"
 #: Where installed systems take Osiris's packages from: the R2 bucket the
 #: release workflow publishes to. pacman fills in $arch.
 REPOSITORY_SERVER = "https://osiris-downloads.alphaneuron.net/repo/$arch"
+
+#: Thoth's own repository, which its releases publish to. Named here as plain
+#: strings, as Osiris never imports Thoth.
+THOTH = "thoth"
+THOTH_SERVER = "https://osiris-downloads.alphaneuron.net/thoth/$arch"
 
 #: The key every package in the hosted repository is signed with. Its public
 #: half ships as a pacman keyring, which setup has pacman-key populate.
@@ -126,10 +130,9 @@ APPLICATIONS = (
 # checks a wallpaper package's shader before the desktop compiles it, and
 # mesa-utils' glxinfo says whether a GPU is there to draw it at all. grub
 # supplies grub-mkfont and grub-mkconfig for the boot menu theme, and os-prober
-# lets that menu list the other systems on a dual-boot machine. opencode is
-# the Harness's Engine (ADR 0015); markdown-it-py parses its answers and
-# GtkSourceView draws the code in them; the Osiris tool server speaks MCP with
-# the official SDK.
+# lets that menu list the other systems on a dual-boot machine. The Osiris
+# tool server speaks MCP with the official SDK. What only Thoth runs on comes
+# with the thoth package.
 #
 # Programs are written in Python, C or C++, Rust, Go or JavaScript (CONTEXT.md),
 # so their toolchains ship. Node.js is its Active LTS line, which Arch packages
@@ -143,13 +146,13 @@ RUNTIME = (
     "python-pillow", "python-numpy", "python-cairo", "glslang", "mesa-utils",
     "dconf", "glib2",
     "grub", "os-prober", "plymouth", "mkinitcpio",
-    "opencode", "python-markdown-it-py", "gtksourceview5", "python-mcp", "vte4",
-    "webkitgtk-6.0",
+    "python-mcp",
 )  # fmt: skip
 
 
 def depends() -> list[str]:
-    return sorted({*DESKTOP, *APPLICATIONS, *RUNTIME, *TOOLCHAINS})
+    # thoth: an installed machine gains the package through its osiris upgrade.
+    return sorted({*DESKTOP, *APPLICATIONS, *RUNTIME, *TOOLCHAINS, THOTH})
 
 
 def pkgbuild(version: str, release: int = 1, requires: Sequence[str] = ()) -> str:

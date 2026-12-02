@@ -23,9 +23,6 @@ if not Gtk.init_check():
     pytest.skip("no display to draw on", allow_module_level=True)
 
 APPS = Path(__file__).resolve().parents[2] / "apps"
-sys.path.insert(0, str(APPS / "harness"))
-# Appended, not inserted: both apps have a main.py, and the harness tests
-# import the harness's.
 sys.path.append(str(APPS / "installer"))
 sys.path.append(str(APPS / "appearance"))
 sys.path.append(str(APPS / "switcher"))
