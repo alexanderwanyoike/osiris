@@ -114,7 +114,7 @@ ignore_imports =
     osiris.apps.session_tools -> mcp
 
 [importlinter:contract:osiris-uses-no-harness]
-name = Osiris uses none of the Harness's code
+name = Osiris uses none of Thoth's code
 type = forbidden
 source_modules =
     osiris

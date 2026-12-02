@@ -20,7 +20,7 @@ def imported(path: Path) -> set[str]:
     return modules
 
 
-def test_no_osiris_entry_point_imports_the_harness() -> None:
+def test_no_osiris_entry_point_imports_thoth() -> None:
     """import-linter sees only the osiris package; Osiris's own apps, ISO
     build and setup scripts sit outside it."""
     root = PROVISION.parent
