@@ -46,7 +46,8 @@ An install, in order:
    with slick-greeter, Plymouth and zram swap.
 4. archinstall installs the `osiris` package from the repository on the medium.
    Its dependencies bring in Cinnamon, Plank, rofi, ghostty and the rest, and
-   the `thoth` package, also from the medium.
+   the `thoth` package, also from the medium. Thoth is built in its own
+   repository, [alexanderwanyoike/thoth](https://github.com/alexanderwanyoike/thoth).
 5. archinstall runs `osiris-setup` inside the new system. It applies what a
    package cannot ship as plain files: desktop defaults, themes, the boot
    splash, the GRUB theme. It also points the new system's pacman.conf at the
