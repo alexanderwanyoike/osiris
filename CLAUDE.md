@@ -18,10 +18,11 @@ every feature against them:
 - **Yours.** What Osiris builds is the person's: real code in `~/Code` with its
   history, their choice of model, and choices no upgrade overwrites.
 
-The scope is deliberately narrow. Osiris writes no GTK theme, no icon set and
-no compositor; it orchestrates the ones that exist. What it adds is coherence -
-one theme choice retints nine surfaces at once - and an install that produces
-that rather than a base system you then configure by hand.
+The scope is deliberately narrow, with one desktop on Arch. Osiris writes its
+own components where they make a better experience, and configures packaged ones
+where those are good enough (docs/adr/0023). What it adds is coherence - one
+theme choice retints nine surfaces at once - and an install that produces that
+rather than a base system you then configure by hand.
 
 The full design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Read it before making non-trivial decisions.
 
@@ -65,15 +66,6 @@ Project-wide: no emojis in code, configs, docs, commit messages, or PR descripti
 ### Research before implementation
 
 Do not guess technical details. Use WebSearch for documentation, syntax, supported features. Verify assumptions before writing code. Examples: "does this config file support tilde expansion," "what is the exact pacman syntax for X," "what tool flag does Y."
-
-### Orchestrate, do not implement
-
-Osiris ships no GTK theme, no icon set and no desktop component of its own.
-Each would be a permanent maintenance cost against a moving upstream, and the
-packaged options are good. When a feature seems to need one of those, the
-answer is almost always to configure or generate against what upstream already
-ships. See docs/THEMING.md. The rule is about the desktop. TV mode is Osiris's
-own big-screen menu (docs/adr/0022).
 
 ### Never hand-roll critical system machinery
 

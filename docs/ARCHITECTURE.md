@@ -17,10 +17,10 @@ launcher, the dock, the folder icons and the wallpaper together, instead of
 leaving nine things to match by hand. And it adds an install that produces
 that, rather than a base system you then spend an evening configuring.
 
-The scope is deliberately small. Osiris does not write a GTK theme, an icon set,
-a compositor or a file manager, because each of those is a permanent
-maintenance cost against an upstream that keeps moving. It orchestrates the ones
-that exist.
+The scope is deliberately small. Osiris writes its own components where they
+make a better experience, and configures packaged ones where those are good
+enough (ADR 0023). It never writes what can erase a disk or leave a machine
+unbootable (ADR 0012).
 
 ## Stack
 

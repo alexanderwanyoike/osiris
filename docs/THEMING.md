@@ -7,8 +7,9 @@ This describes the system as built, with the terms in
 
 ## Principle
 
-**Osiris does not implement a theming engine. It orchestrates the ones that
-already exist.**
+**Today Osiris themes the desktop by configuring the theming that already
+exists.** ADR 0023 lets a feature replace any part of this with Osiris's own
+where that looks or works better.
 
 GTK, the icon theme spec, fontconfig and Cinnamon all have working theming.
 Writing our own would mean maintaining a GTK3 theme, a GTK4/libadwaita theme, a
