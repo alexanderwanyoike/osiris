@@ -14,7 +14,7 @@ no longer a cost the project cannot carry.
 
 The ceiling that ADR 0005 accepted has become the problem. Osiris cannot look
 or work in a way that no packaged component allows, and its newest surfaces
-(TV mode, the web OS, the Programs Thoth builds) are things no upstream ships.
+(TV mode, a planned web OS, the Programs Thoth builds) are things no upstream ships.
 
 Upstream also moves at human speed. GTK's contribution policy asks that
 AI-assisted changes stay narrow, and gives them stricter review. Osiris cannot
@@ -23,7 +23,7 @@ depend on upstream changes to get what it needs.
 ## Decision
 
 Osiris writes its own components when that gives the person a better
-experience. This includes widgets, themes, frontends and a web OS. Using a
+experience. This includes widgets, themes, frontends and a whole web OS. Using a
 packaged component is a choice made for each feature, by what serves the
 person best. It is not a rule.
 
@@ -42,4 +42,5 @@ This record does not order a rewrite. The configuration that exists today
 stays until a feature replaces it with something better.
 
 Records that cite ADR 0005 (0013, 0014, 0016, 0022) explain past decisions.
-They are not reasons to refuse a component now.
+They are not reasons to refuse a component now. ADR 0012 also cites 0005, but
+it stands on its own and stays in force.
