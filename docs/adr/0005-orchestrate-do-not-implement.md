@@ -1,6 +1,6 @@
 # 5. Orchestrate existing components, do not write our own
 
-**Status:** Accepted
+**Status:** Superseded by 0023
 
 ## Context
 
@@ -51,3 +51,8 @@ needed an icon theme; Papirus already had the icons.
 
 This record is about the desktop. TV mode is Osiris's own big-screen menu, a
 web frontend and a small backend that Osiris writes (ADR 0022).
+
+## Note: superseded by ADR 0023
+
+AI agents changed the cost this record weighed. Osiris now writes its own
+components where they make a better experience (ADR 0023).
