@@ -167,9 +167,9 @@ Osiris is alpha. Missing so far:
 
 ## How it is built
 
-Osiris doesn't write its own window theme, icon set or desktop components. It
-uses existing ones (Cinnamon, Plank, rofi, ghostty, adw-gtk3, Papirus) and
-configures them to match. Installing, partitioning and the bootloader are done
+Osiris configures existing components (Cinnamon, Plank, rofi, ghostty,
+adw-gtk3, Papirus) to match, and writes its own where that gives a better
+experience. Installing, partitioning and the bootloader are done
 by Arch's own tools (archinstall, archiso, pacman), not by Osiris code.
 
 The code is Python, with no shell scripts. It is tested with pytest, ruff,
