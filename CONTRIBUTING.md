@@ -76,10 +76,10 @@ A change that needs an exception to any of them says why in the pull request.
   `osiris/`, where it is tested.
 - **No bash that we author.** Python only, and every process is spawned as an
   argv list: no `shell=True`, no `bash -c`.
-- **Orchestrate, do not implement.** If a feature seems to need a GTK theme, an
-  icon set or a desktop component of our own, the answer is almost always to
-  configure what upstream already ships. Anything that could erase a disk or
-  leave a machine unbootable is done by Arch's own tools.
+- **Never hand-roll critical system machinery.** Anything that could erase a
+  disk or leave a machine unbootable is done by Arch's own tools (ADR 0012).
+  Other components Osiris may write itself when they make a better experience
+  (ADR 0023).
 - **No emojis** in code, docs, commit messages or pull requests.
 
 ## Pull request description

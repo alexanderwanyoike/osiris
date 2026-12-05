@@ -7,11 +7,12 @@ This describes the system as built, with the terms in
 
 ## Principle
 
-**Osiris does not implement a theming engine. It orchestrates the ones that
-already exist.**
+**Today Osiris themes the desktop by configuring the theming that already
+exists.** ADR 0023 lets a feature replace any part of this with Osiris's own
+where that looks or works better.
 
 GTK, the icon theme spec, fontconfig and Cinnamon all have working theming.
-Writing our own would mean maintaining a GTK3 theme, a GTK4/libadwaita theme, a
+We configure them because, when this was built, writing our own meant maintaining a GTK3 theme, a GTK4/libadwaita theme, a
 Cinnamon shell theme and an icon set - four moving targets that break on every
 upstream release. Distributions that try this spend most of their time on it.
 
@@ -205,9 +206,8 @@ Themes ship as `osiris-themes`, separate from `osiris-desktop`:
   guarantees every shipped theme actually applies
 - a user can remove it and keep their own themes in `~/.config/osiris/themes/`
 
-We ship **no GTK or icon themes of our own**. Every one comes from Arch's
-repositories. This is the single most important decision here: authoring a GTK
-theme is a permanent maintenance cost, and the packaged options are good.
+Today every GTK and icon theme comes from Arch's repositories. ADR 0023 allows
+Osiris to write its own where that looks or works better.
 
 ## Switching
 
