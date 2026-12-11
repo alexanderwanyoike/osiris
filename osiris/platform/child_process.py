@@ -1,6 +1,11 @@
 """Programs that run alongside Osiris and talk over their pipes.
 
 ``ChildProcesses`` is the port. ``SubprocessChildren`` is the real adapter.
+Each child is started through util-linux's ``setpriv --pdeathsig``, so it is
+stopped when its parent stops, with no ``preexec_fn``, which is unsafe once
+threads run. The kernel sends that signal when the *thread* that started the
+child ends, not the whole process, so start a child from a thread that lives
+as long as the child should.
 """
 
 from __future__ import annotations
@@ -64,7 +69,7 @@ class SubprocessChildren:
     ) -> ChildProcess:
         return ChildProcess(
             subprocess.Popen(
-                argv,
+                ["setpriv", "--pdeathsig", "TERM", "--", *argv],
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 env=env,
