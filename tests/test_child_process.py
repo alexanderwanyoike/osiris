@@ -3,11 +3,15 @@ pipes, and stopped on request or with the parent."""
 
 from __future__ import annotations
 
+import os
+import subprocess
 import sys
+import time
+from pathlib import Path
 
 from osiris.platform.child_process import SubprocessChildren
 
-ECHO = ("import sys\nfor line in sys.stdin:\n    print(line, end='', flush=True)\n")
+ECHO = "import sys\nfor line in sys.stdin:\n    print(line, end='', flush=True)\n"
 
 
 def test_a_child_is_started_written_to_read_from_and_stopped() -> None:
@@ -17,3 +21,41 @@ def test_a_child_is_started_written_to_read_from_and_stopped() -> None:
     assert child.stdout.readline() == b"hello\n"
     child.stop()
     assert not child.running
+
+
+PARENT = """
+import sys, time
+from osiris.platform.child_process import SubprocessChildren
+child = SubprocessChildren().start(sys.executable, "-c", "import time; time.sleep(60)")
+print(child.pid, flush=True)
+time.sleep(60)
+"""
+
+
+def _alive(pid: int) -> bool:
+    """A zombie no one has reaped yet has ended too."""
+    try:
+        status = Path(f"/proc/{pid}/status").read_text()
+    except FileNotFoundError:
+        return False
+    return "State:\tZ" not in status
+
+
+def test_a_child_does_not_live_on_after_its_parent_stops() -> None:
+    parent = subprocess.Popen(
+        [sys.executable, "-c", PARENT],
+        stdout=subprocess.PIPE,
+        env={**os.environ, "PYTHONPATH": str(Path(__file__).parents[1])},
+    )
+    assert parent.stdout is not None
+    child = int(parent.stdout.readline())
+    parent.kill()
+    parent.wait()
+    deadline = time.monotonic() + 5
+    while _alive(child) and time.monotonic() < deadline:
+        time.sleep(0.05)
+    try:
+        assert not _alive(child)
+    finally:
+        if _alive(child):
+            os.kill(child, 9)
