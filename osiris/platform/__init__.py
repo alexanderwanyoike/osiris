@@ -10,6 +10,11 @@ straight for `subprocess.run` and `/etc`. The seam is what lets a test say
 "given pacstrap fails on the third call" without having a disk to ruin.
 """
 
+from osiris.platform.child_process import (
+    ChildProcess,
+    ChildProcesses,
+    SubprocessChildren,
+)
 from osiris.platform.filesystem import FakeFileSystem, FileSystem, RealFileSystem
 from osiris.platform.http import FakeHttpClient, HttpClient, HttpError, UrllibClient
 from osiris.platform.identity import FakeIdentity, Identity, SystemIdentity
@@ -23,6 +28,8 @@ from osiris.platform.process import (
 from osiris.platform.processes import Process, Processes, ProcFs
 
 __all__ = [
+    "ChildProcess",
+    "ChildProcesses",
     "CommandError",
     "CommandRunner",
     "FakeFileSystem",
@@ -38,6 +45,7 @@ __all__ = [
     "Processes",
     "RealFileSystem",
     "RecordedCall",
+    "SubprocessChildren",
     "SubprocessRunner",
     "SystemIdentity",
     "UrllibClient",
