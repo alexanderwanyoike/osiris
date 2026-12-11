@@ -35,7 +35,7 @@ forbidden_modules =
     os
 
 [importlinter:contract:subprocess-is-confined]
-name = Only the process adapter may spawn processes
+name = Only the process adapters may spawn processes
 type = forbidden
 source_modules =
     osiris.records
@@ -51,6 +51,7 @@ forbidden_modules =
     subprocess
 ignore_imports =
     osiris.platform.process -> subprocess
+    osiris.platform.child_process -> subprocess
 
 [importlinter:contract:no-gtk-below-apps]
 name = GTK stays in the application layer

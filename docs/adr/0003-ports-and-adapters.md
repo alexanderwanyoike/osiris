@@ -32,6 +32,7 @@ of the codebase depends on the protocol and is handed an implementation.
 
 ```
 CommandRunner   SubprocessRunner   FakeRunner
+ChildProcesses  SubprocessChildren
 FileSystem      RealFileSystem     FakeFileSystem
 Identity        SystemIdentity     FakeIdentity
 ```
@@ -40,8 +41,8 @@ Dependencies are passed to constructors. There is no service locator, no
 framework, and no global state: the composition happens in `__main__` and in
 tests, and nowhere else.
 
-`.importlinter` enforces that only `osiris.platform.process` may import
-`subprocess`, that the domain model imports neither it nor anything above it,
+`.importlinter` enforces that only `osiris.platform.process` and
+`osiris.platform.child_process` may import `subprocess`, that the domain model imports neither it nor anything above it,
 and that GTK appears only in the application layer.
 
 ## Consequences
