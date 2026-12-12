@@ -98,3 +98,12 @@ def test_stopping_a_child_stops_the_programs_it_started() -> None:
         if _alive(grandchild):
             with contextlib.suppress(ProcessLookupError):
                 os.kill(grandchild, 9)
+
+
+def test_a_child_that_has_ended_can_be_stopped() -> None:
+    child = SubprocessChildren().start(sys.executable, "-c", "pass")
+    deadline = time.monotonic() + 5
+    while child.running and time.monotonic() < deadline:
+        time.sleep(0.01)
+    child.stop()
+    assert not child.running
