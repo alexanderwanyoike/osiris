@@ -31,14 +31,15 @@ from osiris.iso.release import (  # noqa: E402
     version_from_tag,
 )
 
-# archiso and what iso/repo.py and iso/profile.py need, and what
-# iso/bundled/plank-reloaded needs to compile.
+# archiso and what iso/repo.py and iso/profile.py need, and what the packages
+# in iso/bundled/ need to build: Plank Reloaded, then the ACP library.
 BUILD_DEPENDS = (
     "archiso", "base-devel", "grub", "git", "rclone",
     "freetype2", "noto-fonts", "ttf-firacode-nerd", "python-pillow", "python-numpy",
     "gnome-common", "intltool", "vala", "meson", "ninja", "bamf", "libgee",
     "libwnck3", "libdbusmenu-gtk3", "libdbusmenu-glib", "gnome-menus",
     "libcanberra", "gtk3", "at-spi2-core", "libxfixes", "libxi",
+    "python-build", "python-installer", "python-pdm-backend", "python-pydantic",
 )
 # Larger parts mean fewer R2 operations for a 2.5 GB ISO.
 CHUNK = "64M"
