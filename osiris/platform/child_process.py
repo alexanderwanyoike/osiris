@@ -11,6 +11,8 @@ as long as the child should.
 
 from __future__ import annotations
 
+import os
+import signal
 import subprocess
 from collections.abc import Mapping
 from pathlib import Path
@@ -67,11 +69,13 @@ class PopenChild:
         return self._popen.poll() is None
 
     def stop(self) -> None:
-        self._popen.terminate()
+        # The child leads its own process group, so the programs it started
+        # are signalled with it.
+        os.killpg(self._popen.pid, signal.SIGTERM)
         try:
             self._popen.wait(_STOP_SECONDS)
         except subprocess.TimeoutExpired:
-            self._popen.kill()
+            os.killpg(self._popen.pid, signal.SIGKILL)
             self._popen.wait()
 
 
@@ -103,5 +107,6 @@ class SubprocessChildren:
                 stdout=subprocess.PIPE,
                 env=env,
                 cwd=cwd,
+                process_group=0,
             )
         )
