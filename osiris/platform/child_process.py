@@ -11,6 +11,7 @@ as long as the child should.
 
 from __future__ import annotations
 
+import contextlib
 import os
 import signal
 import subprocess
@@ -71,12 +72,16 @@ class PopenChild:
     def stop(self) -> None:
         # The child leads its own process group, so the programs it started
         # are signalled with it.
-        os.killpg(self._popen.pid, signal.SIGTERM)
+        self._signal(signal.SIGTERM)
         try:
             self._popen.wait(_STOP_SECONDS)
         except subprocess.TimeoutExpired:
-            os.killpg(self._popen.pid, signal.SIGKILL)
+            self._signal(signal.SIGKILL)
             self._popen.wait()
+
+    def _signal(self, number: signal.Signals) -> None:
+        with contextlib.suppress(ProcessLookupError):
+            os.killpg(self._popen.pid, number)
 
 
 @runtime_checkable
