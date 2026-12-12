@@ -1,7 +1,8 @@
 # Based on the AUR's python-agent-client-protocol (Rubin Simons), moved to the
 # PyPI release so the source is pinned by its hash, not by a git tag.
 # Pinned so an ISO build is reproducible. Built by iso/repo.py; see
-# osiris/iso/package.py. Upstream's tests need uv and its lock, so no check().
+# osiris/iso/package.py. No check(): its test tools would be one more set of
+# packages for the release container, and Thoth's tests exercise the library.
 
 pkgname=python-agent-client-protocol
 _name=agent_client_protocol
