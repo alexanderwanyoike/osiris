@@ -75,3 +75,26 @@ def test_a_child_does_not_live_on_after_its_parent_stops() -> None:
         if _alive(child):
             with contextlib.suppress(ProcessLookupError):
                 os.kill(child, 9)
+
+
+GRANDPARENT = """
+import subprocess, sys, time
+grandchild = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+print(grandchild.pid, flush=True)
+time.sleep(60)
+"""
+
+
+def test_stopping_a_child_stops_the_programs_it_started() -> None:
+    child = SubprocessChildren().start(sys.executable, "-c", GRANDPARENT)
+    grandchild = int(child.stdout.readline())
+    child.stop()
+    deadline = time.monotonic() + 5
+    while _alive(grandchild) and time.monotonic() < deadline:
+        time.sleep(0.05)
+    try:
+        assert not _alive(grandchild)
+    finally:
+        if _alive(grandchild):
+            with contextlib.suppress(ProcessLookupError):
+                os.kill(grandchild, 9)
