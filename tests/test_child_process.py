@@ -160,3 +160,20 @@ def test_a_child_that_stopped_reading_can_be_stopped() -> None:
     finally:
         if child.running:
             os.killpg(child.pid, 9)
+
+
+def test_a_child_whose_input_is_closed_can_be_stopped() -> None:
+    """An asyncio write transport closes the input when it is done."""
+    child = SubprocessChildren().start(
+        sys.executable, "-c", "import time; time.sleep(60)"
+    )
+    child.stdin.close()
+    child.stop()
+    assert not child.running
+
+
+def test_a_child_can_be_stopped_twice() -> None:
+    child = SubprocessChildren().start(sys.executable, "-c", ECHO)
+    child.stop()
+    child.stop()
+    assert not child.running
