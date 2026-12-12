@@ -70,6 +70,9 @@ class PopenChild:
         return self._popen.poll() is None
 
     def stop(self) -> None:
+        # The end of its input lets an ACP agent end on its own.
+        with contextlib.suppress(BrokenPipeError):
+            self._stdin.close()
         # The child leads its own process group, so the programs it started
         # are signalled with it.
         self._signal(signal.SIGTERM)
@@ -78,6 +81,7 @@ class PopenChild:
         except subprocess.TimeoutExpired:
             self._signal(signal.SIGKILL)
             self._popen.wait()
+        self._stdout.close()
 
     def _signal(self, number: signal.Signals) -> None:
         with contextlib.suppress(ProcessLookupError):
