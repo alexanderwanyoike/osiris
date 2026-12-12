@@ -105,6 +105,12 @@ is archinstall's bash, not ours. Services are enabled with symlinks into
 is shell by definition. The rule covers what we automate with, not what we
 configure.
 
+**Three lines of zsh ship as `/etc/zsh/zshenv`,** authored in
+`osiris/provision/local_bin.py`, which put `~/.local/bin` on every user's PATH.
+That too is shell configuration: LightDM starts the desktop through the login
+shell, which reads it. User services get the same folder from a plain
+`environment.d` file, not from shell.
+
 **systemd `ExecStart=` lines are argv, not shell.** systemd does not involve a
 shell unless asked to, and none of ours asks.
 
