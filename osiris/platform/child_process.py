@@ -88,9 +88,10 @@ class PopenChild:
         # The end of its input lets an ACP agent end on its own. What is still
         # buffered is dropped rather than flushed into a pipe the child may no
         # longer read; the file is closed even when that flush fails.
-        os.set_blocking(self._stdin.fileno(), False)
-        with contextlib.suppress(OSError):
-            self._stdin.close()
+        if not self._stdin.closed:
+            os.set_blocking(self._stdin.fileno(), False)
+            with contextlib.suppress(OSError):
+                self._stdin.close()
         # The child leads its own process group, so the programs it started
         # are signalled with it.
         self._signal(signal.SIGTERM)
