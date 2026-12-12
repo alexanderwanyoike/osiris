@@ -42,8 +42,9 @@ framework, and no global state: the composition happens in `__main__` and in
 tests, and nowhere else.
 
 `.importlinter` enforces that only `osiris.platform.process` and
-`osiris.platform.child_process` may import `subprocess`, that the domain model imports neither it nor anything above it,
-and that GTK appears only in the application layer.
+`osiris.platform.child_process` may import `subprocess`, that the domain model
+imports neither it nor anything above it, and that GTK appears only in the
+application layer.
 
 ## Consequences
 
