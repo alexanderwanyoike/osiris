@@ -7,6 +7,7 @@ import contextlib
 import os
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -138,3 +139,24 @@ def test_a_program_that_ignores_the_stop_signal_is_killed() -> None:
         if _alive(grandchild):
             with contextlib.suppress(ProcessLookupError):
                 os.kill(grandchild, 9)
+
+
+def test_a_child_that_stopped_reading_can_be_stopped() -> None:
+    child = SubprocessChildren().start(
+        sys.executable, "-c", "import time; time.sleep(60)"
+    )
+    descriptor = child.stdin.fileno()
+    os.set_blocking(descriptor, False)
+    with contextlib.suppress(BlockingIOError):
+        while True:
+            os.write(descriptor, b"x" * 65536)
+    os.set_blocking(descriptor, True)
+    child.stdin.write(b"left in the buffer")
+    stopping = threading.Thread(target=child.stop, daemon=True)
+    stopping.start()
+    stopping.join(10)
+    try:
+        assert not stopping.is_alive()
+    finally:
+        if child.running:
+            os.killpg(child.pid, 9)
