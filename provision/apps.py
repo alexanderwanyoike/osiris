@@ -4,6 +4,7 @@
 
 Covers the parts that are configuration rather than packages:
   * oh-my-zsh installed system-wide and zsh made the default login shell
+  * ~/.local/bin on every user's PATH, in zsh and in user services
   * ghostty: a config naming the theme the engine writes
   * fastfetch configured to show the Osiris logo
   * Chromium named the default browser
@@ -24,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import homes  # noqa: E402
 from run import run  # noqa: E402
 
-from osiris.provision import default_apps  # noqa: E402
+from osiris.provision import default_apps, local_bin  # noqa: E402
 from osiris.provision.seeding import moves_to_zsh  # noqa: E402
 from osiris.themes import terminal  # noqa: E402
 
@@ -107,6 +108,8 @@ def install_oh_my_zsh(offline: bool) -> None:
 
 def configure_shell() -> None:
     write("/etc/skel/.zshrc", ZSHRC)
+    write(local_bin.ZSHENV_PATH, local_bin.ZSHENV)
+    write(local_bin.ENVIRONMENT_D, local_bin.ENVIRONMENT)
     for user in desktop_users():
         target = f"{user.pw_dir}/.zshrc"
         if not os.path.exists(target):
