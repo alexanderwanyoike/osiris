@@ -94,10 +94,18 @@ def test_the_first_class_languages_toolchains_ship(toolchain: str) -> None:
 
 
 def test_every_bundled_package_is_built_and_depended_on() -> None:
+    """By osiris, or, for what only Thoth runs on, by the thoth package."""
     assert package.BUNDLED
     for name in package.BUNDLED:
         assert (REPOSITORY / "iso" / "bundled" / name / "PKGBUILD").is_file()
-        assert name in package.depends()
+        assert name in package.depends() or name in package.FOR_THOTH
+
+
+def test_the_acp_library_is_built_for_thoth() -> None:
+    """Thoth's ACP Engine imports it; Arch does not package it."""
+    assert "python-agent-client-protocol" in package.BUNDLED
+    assert "python-agent-client-protocol" in package.FOR_THOTH
+    assert "python-agent-client-protocol" not in package.depends()
 
 
 def hook() -> configparser.ConfigParser:
