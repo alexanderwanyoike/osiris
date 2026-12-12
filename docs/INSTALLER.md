@@ -202,14 +202,14 @@ sudo python3 iso/profile.py
 `iso/repo.py` builds the `osiris` package with makepkg and indexes it with
 repo-add into `build/repo`, along with the packages Osiris bundles from pinned
 PKGBUILDs in `iso/bundled/` because no official repository has them (Plank
-Reloaded, and the ACP library the `thoth` package depends on). It also fetches the newest `thoth` package from Thoth's repository
-and adds it after it verifies the package's signature. So this step needs the
-network too. `iso/profile.py` copies archiso's releng profile, adds the
-`osiris` package, the installer and that repository, and runs mkarchiso. It
-needs the `archiso` package, root and a network connection, as it clones
-oh-my-zsh for the live session (see below). It writes
-`build/out/osiris-<version>-x86_64.iso` and leaves the generated profile in
-`build/iso-profile`.
+Reloaded, and the ACP library for the `thoth` package). It also fetches the
+newest `thoth` package from Thoth's repository and adds it after it verifies
+the package's signature. So this step needs the network too. `iso/profile.py`
+copies archiso's releng profile, adds the `osiris` package, the installer and
+that repository, and runs mkarchiso. It needs the `archiso` package, root and a
+network connection, as it clones oh-my-zsh for the live session (see below). It
+writes `build/out/osiris-<version>-x86_64.iso` and leaves the generated profile
+in `build/iso-profile`.
 
 ```
 python3 iso/profile.py --generate-only     # write the profile, build nothing
