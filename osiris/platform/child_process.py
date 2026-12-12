@@ -6,7 +6,13 @@ Each child is started through util-linux's ``setpriv --pdeathsig``, so it is
 stopped when its parent stops, with no ``preexec_fn``, which is unsafe once
 threads run. The kernel sends that signal when the *thread* that started the
 child ends, not the whole process, so start a child from a thread that lives
-as long as the child should.
+as long as the child should. A parent that dies before setpriv has set the
+signal leaves the child running; for a systemd service, stopping the service
+still ends it, with the rest of the service's control group.
+
+The pipes are plain blocking files. An asyncio client wraps them with
+``loop.connect_read_pipe`` and ``connect_write_pipe``, and calls ``stop``,
+which can wait five seconds, through ``asyncio.to_thread``.
 """
 
 from __future__ import annotations
