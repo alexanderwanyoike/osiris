@@ -202,7 +202,7 @@ sudo python3 iso/profile.py
 `iso/repo.py` builds the `osiris` package with makepkg and indexes it with
 repo-add into `build/repo`, along with the packages Osiris bundles from pinned
 PKGBUILDs in `iso/bundled/` because no official repository has them (Plank
-Reloaded). It also fetches the newest `thoth` package from Thoth's repository
+Reloaded, and the ACP library the `thoth` package depends on). It also fetches the newest `thoth` package from Thoth's repository
 and adds it after it verifies the package's signature. So this step needs the
 network too. `iso/profile.py` copies archiso's releng profile, adds the
 `osiris` package, the installer and that repository, and runs mkarchiso. It
