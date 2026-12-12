@@ -107,3 +107,9 @@ def test_a_child_that_has_ended_can_be_stopped() -> None:
         time.sleep(0.01)
     child.stop()
     assert not child.running
+
+
+def test_stopping_a_child_closes_its_pipes() -> None:
+    child = SubprocessChildren().start(sys.executable, "-c", ECHO)
+    child.stop()
+    assert (child.stdin.closed, child.stdout.closed) == (True, True)
