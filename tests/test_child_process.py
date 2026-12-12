@@ -3,6 +3,7 @@ pipes, and stopped on request or with the parent."""
 
 from __future__ import annotations
 
+import contextlib
 import os
 import subprocess
 import sys
@@ -16,10 +17,12 @@ ECHO = "import sys\nfor line in sys.stdin:\n    print(line, end='', flush=True)\
 
 def test_a_child_is_started_written_to_read_from_and_stopped() -> None:
     child = SubprocessChildren().start(sys.executable, "-c", ECHO)
-    child.stdin.write(b"hello\n")
-    child.stdin.flush()
-    assert child.stdout.readline() == b"hello\n"
-    child.stop()
+    try:
+        child.stdin.write(b"hello\n")
+        child.stdin.flush()
+        assert child.stdout.readline() == b"hello\n"
+    finally:
+        child.stop()
     assert not child.running
 
 
@@ -36,9 +39,20 @@ def _alive(pid: int) -> bool:
     """A zombie no one has reaped yet has ended too."""
     try:
         status = Path(f"/proc/{pid}/status").read_text()
-    except FileNotFoundError:
+    except FileNotFoundError, ProcessLookupError:
         return False
     return "State:\tZ" not in status
+
+
+def _wait_past_setpriv(pid: int) -> None:
+    """setpriv sets the parent-death signal after Popen returns; a parent
+    killed before that leaves the child with no signal to get."""
+    deadline = time.monotonic() + 5
+    while time.monotonic() < deadline:
+        with contextlib.suppress(FileNotFoundError, ProcessLookupError):
+            if not Path(f"/proc/{pid}/cmdline").read_bytes().startswith(b"setpriv"):
+                return
+        time.sleep(0.01)
 
 
 def test_a_child_does_not_live_on_after_its_parent_stops() -> None:
@@ -49,6 +63,7 @@ def test_a_child_does_not_live_on_after_its_parent_stops() -> None:
     )
     assert parent.stdout is not None
     child = int(parent.stdout.readline())
+    _wait_past_setpriv(child)
     parent.kill()
     parent.wait()
     deadline = time.monotonic() + 5
@@ -58,4 +73,5 @@ def test_a_child_does_not_live_on_after_its_parent_stops() -> None:
         assert not _alive(child)
     finally:
         if _alive(child):
-            os.kill(child, 9)
+            with contextlib.suppress(ProcessLookupError):
+                os.kill(child, 9)
