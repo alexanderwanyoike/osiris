@@ -21,6 +21,8 @@ GENERATOR = Path(
 def test_zsh_puts_local_bin_first_and_once(tmp_path: Path) -> None:
     zshenv = tmp_path / "zshenv"
     zshenv.write_text(local_bin.ZSHENV)
+    # zsh -f still reads /etc/zsh/zshenv, so on an Osiris machine this passes
+    # with the line taken out; it goes red only where that file is absent.
     zsh = shutil.which("zsh")
     assert zsh is not None
     printed = subprocess.run(

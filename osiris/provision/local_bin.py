@@ -5,7 +5,8 @@ Osiris, which reads /etc/zsh/zshenv; so do terminals and anything the session
 starts, rofi included. systemd user services, Thoth's among them, read
 environment.d instead. Both are system files, so a user who upgrades gets the
 folder on PATH with no change to their own files. No package owns
-/etc/zsh/zshenv, so Osiris writes all of it.
+/etc/zsh/zshenv, so Osiris writes all of it, on every upgrade: an edit made
+there is lost.
 """
 
 ZSHENV_PATH = "/etc/zsh/zshenv"
