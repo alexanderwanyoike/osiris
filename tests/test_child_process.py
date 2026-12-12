@@ -113,3 +113,28 @@ def test_stopping_a_child_closes_its_pipes() -> None:
     child = SubprocessChildren().start(sys.executable, "-c", ECHO)
     child.stop()
     assert (child.stdin.closed, child.stdout.closed) == (True, True)
+
+
+IGNORES_TERM = (
+    "import signal, time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(60)"
+)
+
+STUBBORN = f"""
+import signal, subprocess, sys, time
+grandchild = subprocess.Popen([sys.executable, "-c", {IGNORES_TERM!r}])
+time.sleep(0.2)
+print(grandchild.pid, flush=True)
+time.sleep(60)
+"""
+
+
+def test_a_program_that_ignores_the_stop_signal_is_killed() -> None:
+    child = SubprocessChildren().start(sys.executable, "-c", STUBBORN)
+    grandchild = int(child.stdout.readline())
+    child.stop()
+    try:
+        assert not _alive(grandchild)
+    finally:
+        if _alive(grandchild):
+            with contextlib.suppress(ProcessLookupError):
+                os.kill(grandchild, 9)
