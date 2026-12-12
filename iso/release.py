@@ -40,6 +40,7 @@ BUILD_DEPENDS = (
     "libwnck3", "libdbusmenu-gtk3", "libdbusmenu-glib", "gnome-menus",
     "libcanberra", "gtk3", "at-spi2-core", "libxfixes", "libxi",
     "python-build", "python-installer", "python-pdm-backend", "python-pydantic",
+    "python-pydantic-core",
 )
 # Larger parts mean fewer R2 operations for a 2.5 GB ISO.
 CHUNK = "64M"
