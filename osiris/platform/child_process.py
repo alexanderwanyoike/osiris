@@ -21,12 +21,16 @@ import contextlib
 import os
 import signal
 import subprocess
+import time
 from collections.abc import Mapping
 from pathlib import Path
 from typing import IO, Protocol, runtime_checkable
 
 #: How long a child has to stop on its own before it is killed.
 _STOP_SECONDS = 5
+
+#: How long a killed child's group has to be gone before stop returns.
+_KILL_SECONDS = 1
 
 
 class ChildProcess(Protocol):
@@ -82,12 +86,26 @@ class PopenChild:
         # The child leads its own process group, so the programs it started
         # are signalled with it.
         self._signal(signal.SIGTERM)
-        try:
-            self._popen.wait(_STOP_SECONDS)
-        except subprocess.TimeoutExpired:
-            self._signal(signal.SIGKILL)
-            self._popen.wait()
+        self._wait_for_group(_STOP_SECONDS)
+        self._signal(signal.SIGKILL)
+        self._wait_for_group(_KILL_SECONDS)
+        self._popen.wait()
         self._stdout.close()
+
+    def _wait_for_group(self, seconds: float) -> None:
+        deadline = time.monotonic() + seconds
+        while self._group_alive() and time.monotonic() < deadline:
+            time.sleep(0.05)
+
+    def _group_alive(self) -> bool:
+        # The child's own exit does not end the group: a program it started
+        # may outlive it. Reaping the child first stops its zombie counting.
+        self._popen.poll()
+        try:
+            os.killpg(self._popen.pid, 0)
+        except ProcessLookupError:
+            return False
+        return True
 
     def _signal(self, number: signal.Signals) -> None:
         with contextlib.suppress(ProcessLookupError):
