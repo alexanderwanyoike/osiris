@@ -89,7 +89,7 @@ Every process is spawned as an argv array through `provision/run.py`, which
 hands it straight to `execve`. Redirection is done in Python. Nothing is
 interpolated into a command line, so nothing can be quoted wrongly.
 
-Three things are worth knowing, none of which is a loophole:
+Four things are worth knowing, none of which is a loophole:
 
 **Two generated files are bash.** archiso's `profiledef.sh` is upstream's
 releng file with variable assignments appended by `iso/profile.py`, and the
