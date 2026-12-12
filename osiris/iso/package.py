@@ -90,7 +90,11 @@ Exec = {SETUP}
 #:
 #: plank-reloaded is Plank, maintained: Plank 0.11.89, unreleased since 2019,
 #: aborts on some GTK theme changes, and an Osiris theme switch is one.
-BUNDLED: tuple[str, ...] = ("plank-reloaded",)
+BUNDLED: tuple[str, ...] = ("plank-reloaded", "python-agent-client-protocol")
+
+#: The bundled packages the thoth package depends on, not osiris: what only
+#: Thoth runs on comes with Thoth. Thoth's ACP Engine imports this library.
+FOR_THOTH: tuple[str, ...] = ("python-agent-client-protocol",)
 
 # What Osiris needs on top of the system archinstall builds. The kernel, the
 # base system, the bootloader, microcode, graphics drivers, NetworkManager,
