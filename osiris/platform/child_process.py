@@ -10,7 +10,9 @@ as long as the child should. The signal reaches only the child: a program it
 started is not signalled, and the kernel clears the setting across fork. A
 parent that dies before setpriv has set the signal leaves the child running
 too. For a systemd service, stopping the service ends all of them, with the
-rest of the service's control group; ``stop`` ends them in any case.
+rest of the service's control group; ``stop`` ends them in any case. Where
+nothing reaps orphans (systemd does), a zombie keeps the group alive and
+``stop`` takes its full six seconds.
 
 The pipes are plain blocking files. An asyncio client wraps them with
 ``loop.connect_read_pipe`` and ``connect_write_pipe``. To stop, it closes its
