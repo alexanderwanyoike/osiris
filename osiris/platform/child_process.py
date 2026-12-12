@@ -1,6 +1,7 @@
 """Programs that run alongside Osiris and talk over their pipes.
 
-``ChildProcesses`` is the port. ``SubprocessChildren`` is the real adapter.
+``ChildProcesses`` and the ``ChildProcess`` it gives are the port;
+``SubprocessChildren`` and its ``PopenChild`` are the real adapter.
 Each child is started through util-linux's ``setpriv --pdeathsig``, so it is
 stopped when its parent stops, with no ``preexec_fn``, which is unsafe once
 threads run. The kernel sends that signal when the *thread* that started the
@@ -19,14 +20,43 @@ from typing import IO, Protocol, runtime_checkable
 _STOP_SECONDS = 5
 
 
-class ChildProcess:
+class ChildProcess(Protocol):
     """One running child: write to ``stdin``, read from ``stdout``."""
 
+    @property
+    def stdin(self) -> IO[bytes]: ...
+
+    @property
+    def stdout(self) -> IO[bytes]: ...
+
+    @property
+    def pid(self) -> int: ...
+
+    @property
+    def running(self) -> bool: ...
+
+    def stop(self) -> None:
+        """Ask the child to end, and kill it if it does not in time."""
+        ...
+
+
+class PopenChild:
+    """A child started by ``SubprocessChildren``."""
+
     def __init__(self, popen: subprocess.Popen[bytes]) -> None:
+        if popen.stdin is None or popen.stdout is None:
+            raise ValueError("a child needs pipes for stdin and stdout")
         self._popen = popen
-        assert popen.stdin is not None and popen.stdout is not None
-        self.stdin: IO[bytes] = popen.stdin
-        self.stdout: IO[bytes] = popen.stdout
+        self._stdin: IO[bytes] = popen.stdin
+        self._stdout: IO[bytes] = popen.stdout
+
+    @property
+    def stdin(self) -> IO[bytes]:
+        return self._stdin
+
+    @property
+    def stdout(self) -> IO[bytes]:
+        return self._stdout
 
     @property
     def pid(self) -> int:
@@ -37,7 +67,6 @@ class ChildProcess:
         return self._popen.poll() is None
 
     def stop(self) -> None:
-        """Ask the child to end, and kill it if it does not in time."""
         self._popen.terminate()
         try:
             self._popen.wait(_STOP_SECONDS)
@@ -67,7 +96,7 @@ class SubprocessChildren:
         env: Mapping[str, str] | None = None,
         cwd: Path | None = None,
     ) -> ChildProcess:
-        return ChildProcess(
+        return PopenChild(
             subprocess.Popen(
                 ["setpriv", "--pdeathsig", "TERM", "--", *argv],
                 stdin=subprocess.PIPE,
